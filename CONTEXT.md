@@ -1,34 +1,8 @@
 # Context
 
-Status: NOT_INITIALIZED
+Status: CURRENT (30 Nov 2026, 13:41 SGT)
 
-> `CONTEXT.md` is current-only recovery state. Do not keep milestone history, old resource IDs, completed plans, or chat transcripts here. Use Git history, closed Issues/PRs, or `docs/history/` for history.
-
-## Project Identity
-
-- Project: `<project name>`
-- Primary Repository: `<owner/repo>`
-- Primary Directory: `<optional local path>`
-- Authorized Related Repositories: `<optional list>`
-
-## Current Truth
-
-- Repository created from `repo-starter`.
-- Initialization interview not yet completed.
-
-## Active Work
-
-- Issue: `<none>`
-- PR: `<none>`
-- Current milestone: `<none>`
-- Blocker: `<none>`
-
-## Next Action
-
-- Run the short `INIT.md` interview, then update project identity, `POLICY.md`, `SPEC.md`, `ENV.md`, README purpose, and the first useful milestone.
-
-## Restart
-
-A fresh ChatGPT/Codex session should begin with `AGENTS.md` and the active Issue/PR when one exists.
-
-Load `CONTEXT.md` only when current-state/recovery context is missing, stale, or needed to restore repository bindings. Then load any other conditional file required by the `AGENTS.md` read contract and continue.
+- Project: video-factory-2, `amitkarpe/video-factory-2` (private). Manager: VF2, Sonnet 5.5.
+- Goal 1 active: [Issue 1](https://github.com/amitkarpe/video-factory-2/issues/1). M1 setup in review; then stop and wait for M2 from the chief of staff.
+- Do not build the ARTEX video before the M2 fact sheet and brief are approved.
+- Known gaps: shell is not locked to the worktree; `tools/check_video.py` does not check overlap; `kit/opencode/worker.sh` caps 2 concurrent runs (Issue says 3) and defaults to a paid model, so always pass `--model`.

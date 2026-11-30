@@ -1,33 +1,30 @@
 # Goals
 
-The live page for this repository: what is being done now, what is next, and
-what the agent needs from the owner. The agent updates it at each milestone.
+The live page: what is being done now, what is next, what the manager needs from the owner.
 It records the goal; it grants no authority (`POLICY.md` does).
 
 ## Order
 
-Read this first, at every start ([Planning Protocol](https://github.com/amitkarpe/agents/blob/main/PLANNING.md)).
-Each goal is one Issue with 5 milestones, made from the `Goal` Issue template.
-
 | # | Goal | Issue | State |
 |---|---|---|---|
-| 1 | `<current goal>` | `<link>` | active |
-| 2 | `<next goal>` | `<link>` | ready (accepted) |
-| 3 | `<goal after>` | `<link>` | ready (accepted) |
-| later | `<later goals>` | `<links>` | idea |
+| 1 | Make the ARTEX explainer with free OpenCode workers and compare the two factories | [#1](https://github.com/amitkarpe/video-factory-2/issues/1) | active (M1 in review) |
 
-Release plan: `<v0.N.0 = goals …>`
+Accepted: Amit, 30 Nov 2026, about 13:20 to 13:28 SGT, on question cards, every choice the recommended one. The card choices are in Issue 1, "Amit's decisions". No exact quote of Amit is on record.
+
+## Milestones (Issue 1)
+
+| M | What | Owner | Proof | State |
+|---|---|---|---|---|
+| M1 | Setup: starter files, limits, check script, one PR | VF2 (Sonnet 5.5 manager) | [`docs/M1-PROOF.md`](docs/M1-PROOF.md), merged PR | in review |
+| M2 | Facts and brief | Chief of staff | Approved fact sheet and brief on Issue 1. **No video work before this** | waiting |
+| M3 | First video, 90 minutes | VF2 + free OpenCode workers | MP4 and sources | not started |
+| M4 | Check and fix, 30 minutes | VF2 + a separate checker worker | Same check list, honest report | not started |
+| M5 | Blind vote and one-page result | Chief of staff, Amit | Amit's vote, result page | not started |
 
 ## Questions for the owner
 
-Ask each as one clear question, with a recommended answer. Remove a question
-when it is answered, and record the answer in the right file.
-
-- `<none yet>`
+- None. Gaps found in M1 are on Issue 1 (the M1 note).
 
 ## Progress
 
-Newest first. Keep about 10 lines; older detail stays in Git history and
-closed PRs.
-
-- `<date>` — `<what was merged or proven, with a link>`
+- 30 Nov 2026, 13:41 SGT: M1 files written; limits and check script proven (see `docs/M1-PROOF.md`). PR next.
