@@ -135,9 +135,11 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
   <!-- 7 Three things to remember -->
   <div id="sc7" class="scene">
     <div class="kick">Three things to remember</div>
-    <div id="s7a" class="card" style="left:160px;top:130px;width:1600px;height:200px;opacity:0"><div class="h" style="font-size:52px">1. ARTEX is the engine. The safety comes from the lab around it.</div></div>
-    <div id="s7b" class="card" style="left:160px;top:360px;width:1600px;height:200px;opacity:0"><div class="h" style="font-size:52px">2. A finding is a lead until it is proven. The fix is done only when a rescan says negative.</div></div>
-    <div id="s7c" class="card" style="left:160px;top:590px;width:1600px;height:200px;opacity:0"><div class="h" style="font-size:52px">3. Because criminals used it, we keep it sealed: our own target, no internet, full evidence.</div></div>
+    <div id="s7a" class="card" style="left:160px;top:120px;width:1600px;height:180px;opacity:0"><div class="h" style="font-size:52px">1. ARTEX is the engine. The safety comes from the lab around it.</div></div>
+    <div id="s7b" class="card" style="left:160px;top:320px;width:1600px;height:180px;opacity:0"><div class="h" style="font-size:52px">2. A finding is a lead until it is proven. The fix is done only when a rescan says negative.</div></div>
+    <div id="s7c" class="card" style="left:160px;top:520px;width:1600px;height:180px;opacity:0"><div class="h" style="font-size:52px">3. Because criminals used it, we keep it sealed: our own target, no internet, full evidence.</div></div>
+    <img id="s7img" class="abs" src="assets/lab-lead-until-verified.png" style="left:240px;top:730px;width:1296px;height:115px;opacity:0" alt="Our lab's view">
+    <div id="s7label" class="abs" style="left:240px;top:855px;font:700 36px var(--font);color:var(--soft);opacity:0">Our lab's view</div>
   </div>
 
     <div class="caption" id="cap0" style="opacity:0">An AI that hacks on its own. The FBI warned about it.</div>
@@ -266,6 +268,8 @@ counter(7, S(7)-0.3);
 fin("#s7a", L("s7a"), .5, 20);
 fin("#s7b", L("s7b"), .5, 20);
 fin("#s7c", L("s7c"), .5, 20);
+fin("#s7img", L("s7b"), .5, 20);
+fin("#s7label", L("s7b")+0.1, .4);
 
 /* captions */
 CAPS.forEach((c,i)=>{
