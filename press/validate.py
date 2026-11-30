@@ -32,6 +32,9 @@ for w in L["forbidden_words"]:
 # padding check: a model that is short of words repeats a closing phrase or a whole sentence
 norm_say = [re.sub(r"[^a-z0-9 ]", "", l.get("say", "").lower()).split() for l in lines]
 if len({" ".join(w) for w in norm_say}) != len(norm_say): err("two lines say exactly the same thing: use another fact, not a repeat")
+for i, w in enumerate(norm_say):  # stutter: a phrase of 1 to 4 words said twice in a row
+    m = re.search(r"\b((?:\w+ ){0,3}\w+) \1\b", " ".join(w))
+    if m: err(f"line {lines[i].get('id')} repeats a phrase ({m.group(1)!r}): that is padding")
 tails = {}
 for w in norm_say:
     if len(w) > 3: tails[" ".join(w[-3:])] = tails.get(" ".join(w[-3:]), 0) + 1
