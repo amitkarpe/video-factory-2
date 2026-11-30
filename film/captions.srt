@@ -1,0 +1,123 @@
+1
+00:00:01,000 --> 00:00:04,541
+An AI that hacks on its own. The FBI warned about it.
+
+2
+00:00:05,141 --> 00:00:07,851
+Here is how it works, and how we keep it in a box.
+
+3
+00:00:08,451 --> 00:00:12,525
+ARTEX is an AI system that runs penetration tests on its own.
+
+4
+00:00:13,125 --> 00:00:17,883
+It is open source. It has a planner, workers, and one outside AI brain.
+
+5
+00:00:18,483 --> 00:00:22,835
+The original project was taken down in October 2026.
+
+6
+00:00:23,435 --> 00:00:25,824
+Copies made by other people still exist.
+
+7
+00:00:26,424 --> 00:00:28,365
+It starts with a goal and a fixed scope.
+
+8
+00:00:28,965 --> 00:00:33,168
+The planner reads both, then asks the outside AI brain for a plan.
+
+9
+00:00:33,768 --> 00:00:37,032
+The planner decides. It never touches the target itself.
+
+10
+00:00:37,632 --> 00:00:40,555
+By default, three workers each do one small step.
+
+11
+00:00:41,155 --> 00:00:43,011
+Each worker writes back what it saw.
+
+12
+00:00:43,611 --> 00:00:47,067
+In our lab, the target is one practice copy, running alone.
+
+13
+00:00:47,667 --> 00:00:50,440
+Results go back to the planner, and the loop repeats.
+
+14
+00:00:51,040 --> 00:00:54,112
+The only stop for a running task is its time budget.
+
+15
+00:00:54,712 --> 00:00:56,632
+A task can be paused or resumed.
+
+16
+00:00:57,232 --> 00:01:02,949
+In November 2026, the FBI warned that criminals used it in real attacks.
+
+17
+00:01:03,549 --> 00:01:06,557
+A running task stops only when its time budget ends.
+
+18
+00:01:07,157 --> 00:01:09,611
+So we keep it sealed, and never in the open.
+
+19
+00:01:10,211 --> 00:01:13,987
+Criminals used it in real attacks, so we treat it as dangerous.
+
+20
+00:01:14,587 --> 00:01:19,941
+Our lab builds it from a frozen copy of the source. We never download a ready-made image.
+
+21
+00:01:20,541 --> 00:01:24,168
+Our lab makes the console reachable only from the same machine.
+
+22
+00:01:24,768 --> 00:01:29,355
+Our lab lets the engine reach only the brain, and gives the target no internet.
+
+23
+00:01:29,955 --> 00:01:32,664
+Our lab runs one named practice target per run.
+
+24
+00:01:33,264 --> 00:01:37,787
+The console is reachable only from the same machine, so no one else gets in.
+
+25
+00:01:38,387 --> 00:01:42,120
+One safe run: scope locked, look around, try the weak spot.
+
+26
+00:01:42,720 --> 00:01:46,560
+Proof recorded, then a rescan of the fixed copy says negative.
+
+27
+00:01:47,160 --> 00:01:49,293
+Then the whole run is torn down to zero.
+
+28
+00:01:49,893 --> 00:01:53,072
+A script checks the proof, then a human checks the evidence.
+
+29
+00:01:53,672 --> 00:01:56,936
+ARTEX is just the engine. Safety comes from the lab.
+
+30
+00:01:57,536 --> 00:01:59,776
+A finding is a lead until proven.
+
+31
+00:02:00,376 --> 00:02:01,656
+So we keep it sealed.

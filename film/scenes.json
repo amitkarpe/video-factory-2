@@ -1,0 +1,9 @@
+[
+  {"scene": 1, "title": "Hook", "first_line": "s1a", "start": 0.0, "end": 8.051},
+  {"scene": 2, "title": "What it is", "first_line": "s2a", "start": 8.051, "end": 26.024},
+  {"scene": 3, "title": "How it works", "first_line": "s3a", "start": 26.024, "end": 56.832},
+  {"scene": 4, "title": "Why it is dangerous", "first_line": "s4a", "start": 56.832, "end": 74.187},
+  {"scene": 5, "title": "How our lab seals it", "first_line": "s5a", "start": 74.187, "end": 97.987},
+  {"scene": 6, "title": "One safe example", "first_line": "s6a", "start": 97.987, "end": 113.272},
+  {"scene": 7, "title": "Three things to remember", "first_line": "s7a", "start": 113.272, "end": 123.656}
+]
