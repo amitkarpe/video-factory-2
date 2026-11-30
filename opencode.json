@@ -87,6 +87,11 @@
       "action": "worktree_remove",
       "resource": "*",
       "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "/Users/apple/git/worktrees/*",
+      "effect": "deny"
     }
   ],
   "automations": false,
