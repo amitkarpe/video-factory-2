@@ -227,11 +227,11 @@ def chart(scene, data, cues, kicker=""):
     # title appears with first cue
     # bars
     bar_xs = 660
-    bar_area_w = 900
+    bar_area_w = 760
     for i, b in enumerate(bars):
         label = b.get("label", "")
         value = b.get("value", 0)
-        bw = int(value / maxv * 900) if maxv else 0
+        bw = int(value / maxv * 760) if maxv else 0
         n = len(bars)
         gap = 36
         h = min(110, int((590 - gap * (n - 1)) / n)) if n else 70
