@@ -10,6 +10,8 @@ spec.json = {"title": str, "voice": {...}, "lead_in": 1.0, "gap": 0.6, "tail": 2
 Free models write this file. They only fill words and numbers; the blocks (layout, motion) are frozen in press/blocks/.
 """
 import json, re, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from redact import find as private_find
 
 L = json.loads((pathlib.Path(__file__).parent / "limits.json").read_text())
 bad = []
@@ -27,6 +29,7 @@ if not lo <= words <= hi: err(f"narration has {words} words; need {lo} to {hi} (
 text = " ".join(l.get("say", "") for l in lines) + " " + json.dumps(spec.get("scenes", []))
 for w in L["forbidden_words"]:
     if re.search(r"\b" + re.escape(w) + r"\b", text, re.I): err(f"forbidden word on screen or in voice: {w}")
+for k in private_find(text): err(f"private detail on screen or in voice ({k}): account IDs, IPs, emails and internal hostnames are not allowed")
 sc = spec.get("scenes", [])
 if not L["scenes"][0] <= len(sc) <= L["scenes"][1]: err(f"scenes: {len(sc)}; need {L['scenes'][0]} to {L['scenes'][1]}")
 used = []
