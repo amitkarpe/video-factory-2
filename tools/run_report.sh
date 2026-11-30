@@ -8,13 +8,14 @@
 set -u
 ev=${1:?events.jsonl}; wt=${2:?worktree}
 sid=$(jq -Rr 'fromjson? | .sessionID // empty' "$ev" | head -1)
-model=$(cd "$wt" && opencode --standalone session export "$sid" 2>/dev/null | jq -r '[.. | objects | select(has("providerID")) | "\(.providerID)/\(.id)"] | unique | join(",")')
+model=$(cd "$wt" && opencode --standalone session export "$sid" 2>/dev/null | jq -r '[.. | objects | select(has("providerID")) | "\(.providerID)/\(.id)"] | unique | .[]')
 cost=$(jq -Rr 'fromjson? | select(.type=="step_finish") | .part.cost // 0' "$ev" | paste -sd+ - | bc -l)
 tools=$(jq -Rr 'fromjson? | select(.type=="tool_use") | .part.tool' "$ev" | sort | uniq -c | awk '{printf "%s x%s  ", $2, $1}')
-echo "session: $sid"; echo "model:   ${model:-NOT FOUND}"; echo "cost:    ${cost:-0}"; echo "tools:   $tools"
-echo "shell commands:"; jq -Rr 'fromjson? | select(.type=="tool_use" and .part.tool=="shell") | "  " + (.part.state.input.command | gsub("\n"; " ") | .[0:160])' "$ev"
+echo "session: $sid"; echo "model:   $(echo "${model:-NOT FOUND}" | paste -sd, -)"; echo "cost:    ${cost:-0}"; echo "tools:   $tools"
+echo "shell commands:"; jq -Rr 'fromjson? | select(.type=="tool_use" and .part.tool=="shell") | "  " + (.part.state.input.command | gsub("\n"; " ") )' "$ev"
 bad=0
-case "$model" in opencode/*-free) ;; *) echo "FLAG: model is not opencode/...-free"; bad=1;; esac
+[ -n "$model" ] || { echo "FLAG: model not found"; bad=1; }
+for m in $model; do case "$m" in opencode/*-free) ;; *) echo "FLAG: model is not opencode/...-free: $m"; bad=1;; esac; done
 [ "$(echo "${cost:-0} > 0" | bc -l)" = 1 ] && { echo "FLAG: cost above 0 -> STOP and write it on the Issue"; bad=1; }
 for t in $(jq -Rr 'fromjson? | select(.type=="tool_use") | .part.tool' "$ev" | sort -u); do
   case "$t" in read|write|edit|glob|grep|shell) ;; *) echo "FLAG: tool not on the list: $t"; bad=1;; esac; done
