@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920,height=1080">
+<title>How ARTEX works</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+:root{--bg:#f2f2f2;--navy:#0a1e3d;--gold:#d4a017;--goldtext:#8a6400;--soft:#46546e;--card:#ffffff;--font:"Helvetica Neue",Helvetica,Arial,sans-serif;--shadow:20px 20px 0 rgba(10,30,61,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+#stage{position:absolute;inset:0;overflow:hidden;background:var(--bg);font-family:var(--font);color:var(--navy)}
+.abs{position:absolute}
+#grid{position:absolute;left:-120px;top:-120px;width:2160px;height:1320px;background-image:linear-gradient(#0a1e3d12 1px,transparent 1px),linear-gradient(90deg,#0a1e3d12 1px,transparent 1px),linear-gradient(#0a1e3d22 1px,transparent 1px),linear-gradient(90deg,#0a1e3d22 1px,transparent 1px);background-size:60px 60px,60px 60px,240px 240px,240px 240px}
+.scene{position:absolute;inset:0;opacity:0}
+.kick{position:absolute;left:160px;top:84px;padding-left:18px;border-left:10px solid var(--gold);font:900 32px var(--font);letter-spacing:3px;text-transform:uppercase;color:var(--goldtext)}
+.ttl{position:absolute;left:160px;width:1680px;font:900 96px/1.06 var(--font)}
+.sub{position:absolute;left:160px;width:1680px;font:300 52px/1.3 var(--font);color:var(--soft)}
+.card{position:absolute;padding:36px 44px 40px;background:var(--card);box-shadow:var(--shadow);border:4px solid #0a1e3d14}
+.card .h{font:900 56px/1.12 var(--font)}.card .b{margin-top:12px;font:300 40px/1.35 var(--font);color:var(--soft)}
+.node{position:absolute;padding:18px;background:var(--card);border:4px solid var(--navy);box-shadow:var(--shadow);font:900 48px/1.12 var(--font);text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:0}
+.node.gold{background:var(--gold)}.node.navy{background:var(--navy);color:#fff}
+.nb{margin-top:8px;font:300 40px/1.25 var(--font)}
+.arr{position:absolute;height:8px;background:var(--navy);transform-origin:0 50%;transform:scaleX(0)}
+.arr:after{content:"";position:absolute;right:-8px;top:-14px;border:18px solid transparent;border-left:24px solid var(--navy);border-right:0}
+.chip{display:inline-block;padding:24px 28px;background:var(--card);border:4px solid var(--navy);box-shadow:var(--shadow);font:900 44px/1.1 var(--font);opacity:0}
+.caption{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);max-width:1560px;padding:12px 30px;background:var(--navy);color:#fff;font:500 37px/1.28 var(--font);text-align:center}
+#rail{position:absolute;left:0;top:0;width:110px;height:1080px;background:var(--navy);z-index:5}
+#progress{position:absolute;left:106px;top:0;width:4px;height:1080px;background:var(--gold);z-index:5}
+#count{position:absolute;left:0;top:40px;width:110px;text-align:center;font:900 26px var(--font);letter-spacing:2px;color:#fff;opacity:1}
+#count span{position:absolute;left:0;width:110px;text-align:center;white-space:nowrap}
+#fade{position:absolute;inset:0;background:#f2f2f2;opacity:0;z-index:6}
+#stage .scene{z-index:1}
+</style>
+</head>
+<body>
+<div id="stage" class="clip" data-hold __COMPOSITION_ATTR__ data-start="0" data-duration="__TOTAL__" data-width="1920" data-height="1080" data-track-index="0">
+  <div id="grid" data-layout-ignore></div>
+  <div id="rail" data-layout-ignore><div id="count">
+    <span id="cn1" style="opacity:1">1 / 7</span>
+    <span id="cn2" style="opacity:0">2 / 7</span>
+    <span id="cn3" style="opacity:0">3 / 7</span>
+    <span id="cn4" style="opacity:0">4 / 7</span>
+    <span id="cn5" style="opacity:0">5 / 7</span>
+    <span id="cn6" style="opacity:0">6 / 7</span>
+    <span id="cn7" style="opacity:0">7 / 7</span>
+  </div></div>
+  <div id="progress" data-layout-ignore></div>
+
+  <!-- 1 Hook -->
+  <div id="sc1" class="scene" style="opacity:1">
+    <div class="kick">Hook</div>
+    <div id="s1h" class="ttl" style="top:260px;font-size:120px;opacity:0">An AI that hacks on its own.</div>
+    <div id="s1b" class="ttl" style="top:560px;font-size:80px;color:var(--goldtext);opacity:0">The FBI warned about it.</div>
+    <div id="s1c" class="sub" style="top:720px;font-size:52px;opacity:0">How it works. How we keep it in a box.</div>
+  </div>
+
+  <!-- 2 What it is -->
+  <div id="sc2" class="scene">
+    <div class="kick">What it is</div>
+    <div id="s2c1" class="card" style="left:160px;top:200px;width:520px;height:300px;opacity:0"><div class="h">AI penetration testing, on its own</div></div>
+    <div id="s2c2" class="card" style="left:700px;top:200px;width:520px;height:300px;opacity:0"><div class="h">Open source</div></div>
+    <div id="s2c3" class="card" style="left:1240px;top:200px;width:520px;height:300px;opacity:0"><div class="h">One outside AI brain</div></div>
+    <div id="s2name" class="ttl" style="top:600px;font-size:220px;text-align:center;opacity:0">ARTEX</div>
+  </div>
+
+  <!-- 3 How it works -->
+  <div id="sc3" class="scene">
+    <div class="kick">How it works</div>
+    <div id="s3goal" class="node" style="left:160px;top:240px;width:300px;height:150px;font-size:48px">Goal + scope</div>
+    <div id="s3a1" class="arr" style="left:460px;top:311px;width:140px"></div>
+    <div id="s3planner" class="node" style="left:600px;top:240px;width:300px;height:150px;font-size:48px">Planner</div>
+    <div id="s3a2" class="arr" style="left:900px;top:311px;width:80px"></div>
+    <div id="s3bar" class="abs" style="left:980px;top:265px;width:8px;height:380px;background:var(--navy);opacity:0"></div>
+    <div id="s3w1" class="node" style="left:1040px;top:190px;width:300px;height:150px;font-size:48px">Worker 1</div>
+    <div id="s3aw1" class="arr" style="left:980px;top:261px;width:60px"></div>
+    <div id="s3w2" class="node" style="left:1040px;top:380px;width:300px;height:150px;font-size:48px">Worker 2</div>
+    <div id="s3aw2" class="arr" style="left:980px;top:451px;width:60px"></div>
+    <div id="s3w3" class="node" style="left:1040px;top:570px;width:300px;height:150px;font-size:48px">Worker 3</div>
+    <div id="s3aw3" class="arr" style="left:980px;top:641px;width:60px"></div>
+    <div id="s3a3w1" class="arr" style="left:1340px;top:261px;width:160px"></div>
+    <div id="s3a3w2" class="arr" style="left:1340px;top:451px;width:160px"></div>
+    <div id="s3a3w3" class="arr" style="left:1340px;top:641px;width:160px"></div>
+    <div id="s3target" class="node" style="left:1500px;top:230px;width:340px;height:500px;font-size:48px">Practice target<div class="nb" style="font-size:40px">(our lab's copy)</div></div>
+    <div id="s3brain" class="node gold" style="left:160px;top:480px;width:300px;height:150px;font-size:48px">Outside AI brain</div>
+    <div id="s3connV1" class="abs" style="left:746px;top:390px;width:8px;height:45px;background:var(--navy);opacity:0"></div>
+    <div id="s3connH" class="abs" style="left:306px;top:431px;width:448px;height:8px;background:var(--navy);opacity:0"></div>
+    <div id="s3connV2" class="abs" style="left:306px;top:435px;width:8px;height:45px;background:var(--navy);opacity:0"></div>
+    <div id="s3notes" class="abs" style="left:500px;top:480px;width:440px;font-size:40px;opacity:1">
+      <p id="s3n1" style="margin:0 0 14px 0;opacity:0">Planner decides.</p>
+      <p id="s3n2" style="margin:0 0 14px 0;opacity:0">Worker: one small step.</p>
+      <p id="s3n3" style="margin:0;opacity:0">Stops only when the time budget ends.</p>
+    </div>
+    <div id="retV1" class="abs" style="left:1666px;top:130px;width:8px;height:100px;background:var(--gold);opacity:0"></div>
+    <div id="retH" class="abs" style="left:746px;top:122px;width:928px;height:8px;background:var(--gold);opacity:0"></div>
+    <div id="retV2" class="abs" style="left:746px;top:126px;width:8px;height:88px;background:var(--gold);opacity:0"></div>
+    <div id="retHead" class="abs" style="left:734px;top:214px;width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:24px solid var(--gold);opacity:0"></div>
+    <div id="s3loop" class="abs" style="left:1000px;top:100px;width:560px;height:52px;display:flex;align-items:center;justify-content:center;font:900 40px var(--font);color:var(--goldtext);background:#f2f2f2;padding:6px 20px;opacity:0">results back, then repeat</div>
+  </div>
+
+  <!-- 4 Why dangerous -->
+  <div id="sc4" class="scene">
+    <div class="kick">Why it is dangerous</div>
+    <div id="s4col" style="position:absolute;left:160px;top:150px;width:1600px;display:flex;flex-direction:column;gap:24px;opacity:1">
+      <div id="s4r1" class="card" style="position:relative;padding:24px 44px;opacity:0"><div class="h" style="font-size:60px">Nov 2026: the FBI warned.</div></div>
+      <div id="s4r2" class="card" style="position:relative;padding:24px 44px;opacity:0"><div class="h" style="font-size:60px">Criminals used it in real attacks.</div></div>
+      <div id="s4r3" class="card" style="position:relative;padding:24px 44px;opacity:0"><div class="h" style="font-size:60px">Dual use: the same engine can help defenders or hurt victims.</div></div>
+      <div id="s4r4" class="card" style="position:relative;padding:24px 44px;opacity:0"><div class="h" style="font-size:60px">The original project was taken down in Oct 2026. Copies still exist.</div></div>
+    </div>
+  </div>
+
+  <!-- 5 How our lab seals it -->
+  <div id="sc5" class="scene">
+    <div class="kick">How our lab seals it</div>
+    <div id="s5c1" class="card" style="left:160px;top:150px;width:800px;height:330px;opacity:0"><div class="h" style="font-size:56px">Our lab builds it from a frozen copy of the source</div></div>
+    <div id="s5c2" class="card" style="left:1000px;top:150px;width:800px;height:330px;opacity:0"><div class="h" style="font-size:56px">Our lab opens the console only on the same machine</div></div>
+    <div id="s5c3" class="card" style="left:160px;top:530px;width:800px;height:330px;opacity:0"><div class="h" style="font-size:56px">Our lab lets the engine reach only the brain; the target has no internet</div></div>
+    <div id="s5c4" class="card" style="left:1000px;top:530px;width:800px;height:330px;opacity:0"><div class="h" style="font-size:56px">Our lab runs one named practice target per run</div></div>
+  </div>
+
+  <!-- 6 One safe example -->
+  <div id="sc6" class="scene">
+    <div class="kick">One safe example</div>
+    <div id="chip1" class="chip" style="position:absolute;left:160px;top:130px;width:520px;height:130px;display:flex;align-items:center;justify-content:center;opacity:0">Scope locked</div>
+    <div id="chip2" class="chip" style="position:absolute;left:700px;top:130px;width:520px;height:130px;display:flex;align-items:center;justify-content:center;opacity:0">Look around</div>
+    <div id="chip3" class="chip" style="position:absolute;left:1240px;top:130px;width:520px;height:130px;display:flex;align-items:center;justify-content:center;opacity:0">Try the weak spot</div>
+    <div id="chip4" class="chip" style="position:absolute;left:160px;top:290px;width:520px;height:130px;display:flex;align-items:center;justify-content:center;opacity:0">Proof recorded</div>
+    <div id="chip5" class="chip" style="position:absolute;left:700px;top:290px;width:520px;height:130px;display:flex;align-items:center;justify-content:center;opacity:0">Rescan of the fix: negative</div>
+    <div id="chip6" class="chip" style="position:absolute;left:1240px;top:290px;width:520px;height:130px;display:flex;align-items:center;justify-content:center;opacity:0">Torn down to zero</div>
+    <img id="s6img" class="abs" src="assets/lab-stages-planner-rereads.png" style="left:200px;top:500px;width:1520px;height:86px;opacity:0" alt="Our lab's view">
+    <div id="s6label" class="abs" style="left:200px;top:610px;font:700 36px var(--font);color:var(--soft);opacity:0">Our lab's view</div>
+    <div id="s6line" class="sub" style="top:730px;font-size:60px;opacity:0">A script checks it, then a human checks the evidence.</div>
+  </div>
+
+  <!-- 7 Three things to remember -->
+  <div id="sc7" class="scene">
+    <div class="kick">Three things to remember</div>
+    <div id="s7a" class="card" style="left:160px;top:120px;width:1600px;height:180px;opacity:0"><div class="h" style="font-size:52px">1. ARTEX is the engine. The safety comes from the lab around it.</div></div>
+    <div id="s7b" class="card" style="left:160px;top:320px;width:1600px;height:180px;opacity:0"><div class="h" style="font-size:52px">2. A finding is a lead until it is proven. The fix is done only when a rescan says negative.</div></div>
+    <div id="s7c" class="card" style="left:160px;top:520px;width:1600px;height:180px;opacity:0"><div class="h" style="font-size:52px">3. Because criminals used it, we keep it sealed: our own target, no internet, full evidence.</div></div>
+    <img id="s7img" class="abs" src="assets/lab-lead-until-verified.png" style="left:240px;top:730px;width:1296px;height:115px;opacity:0" alt="Our lab's view">
+    <div id="s7label" class="abs" style="left:240px;top:855px;font:700 36px var(--font);color:var(--soft);opacity:0">Our lab's view</div>
+  </div>
+
+  <!--__CAPTIONS__-->
+  <div id="fade" data-layout-ignore></div>
+</div>
+
+<script>
+const SCENES = __SCENES__;
+const LINE = __LINE__;
+const CAPS = __CAPTIONS_JSON__;
+const TOTAL = __TOTAL__;
+function S(n){ return SCENES[n-1].start; }
+function L(id){ return LINE[id]; }
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({paused:true, defaults:{ease:"power2.inOut"}});
+const fin  = (sel, t, d=.5, y=20) => tl.fromTo(sel, {opacity:0, y}, {opacity:1, y:0, duration:d, ease:"power2.out"}, t);
+const pop  = (sel, t, s=.7) => tl.fromTo(sel, {opacity:0, scale:s}, {opacity:1, scale:1, duration:.45, ease:"back.out(2)"}, t);
+const grow = (sel, t, d=.45) => tl.to(sel, {scaleX:1, duration:d, ease:"power2.out"}, t);
+function xfade(a, b, t, d=.6){ tl.to(a, {opacity:0, duration:d}, t); tl.to(b, {opacity:1, duration:d}, t + .1); }
+function counter(n, t){ for(let i=1;i<=7;i++){ if(i===n){ tl.to("#cn"+i, {opacity:1, duration:.3}, t); } else { tl.to("#cn"+i, {opacity:0, duration:.25}, t - .25); } } }
+
+tl.fromTo("#grid", {x:0, y:0}, {x:-120, y:-120, duration:TOTAL, ease:"none"}, 0);
+
+/* scene 1 */
+fin("#s1h", L("s1a"), .6);
+fin("#s1b", L("s1b"), .6);
+fin("#s1c", L("s1b")+0.3, .5);
+
+/* scene 2 */
+xfade("#sc1", "#sc2", S(2)-0.5);
+counter(2, S(2)-0.3);
+fin("#s2c1", L("s2a"), .5, 30);
+fin("#s2c2", L("s2b"), .5, 30);
+fin("#s2c3", L("s2c"), .5, 30);
+fin("#s2name", L("s2d"), .7, 20);
+
+/* scene 3 */
+xfade("#sc2", "#sc3", S(3)-0.5);
+counter(3, S(3)-0.3);
+pop("#s3goal", L("s3a"));
+grow("#s3a1", L("s3a")+0.1);
+pop("#s3planner", L("s3a")+0.1);
+grow("#s3a2", L("s3d"));
+tl.to("#s3bar", {opacity:1, duration:.3}, L("s3d"));
+pop("#s3w1", L("s3d"));
+pop("#s3w2", L("s3d")+0.08);
+pop("#s3w3", L("s3d")+0.16);
+grow("#s3aw1", L("s3d")+0.2);
+grow("#s3aw2", L("s3d")+0.25);
+grow("#s3aw3", L("s3d")+0.3);
+grow("#s3a3w1", L("s3f"));
+grow("#s3a3w2", L("s3f")+0.05);
+grow("#s3a3w3", L("s3f")+0.1);
+pop("#s3target", L("s3f")+0.15);
+pop("#s3brain", L("s3b"));
+tl.to("#s3connV1", {opacity:1, duration:.3}, L("s3c"));
+tl.to("#s3connH", {opacity:1, duration:.3}, L("s3c"));
+tl.to("#s3connV2", {opacity:1, duration:.3}, L("s3c"));
+fin("#s3n1", L("s3c"), .4);
+fin("#s3n2", L("s3e"), .4);
+fin("#s3n3", L("s3h"), .4);
+tl.to("#retV1", {opacity:1, duration:.3}, L("s3g"));
+tl.to("#retH", {opacity:1, duration:.4}, L("s3g")+0.1);
+tl.to("#retV2", {opacity:1, duration:.3}, L("s3g")+0.2);
+tl.to("#retHead", {opacity:1, duration:.2}, L("s3g")+0.5);
+fin("#s3loop", L("s3g")+0.2, .4);
+
+/* scene 4 */
+xfade("#sc3", "#sc4", S(4)-0.5);
+counter(4, S(4)-0.3);
+fin("#s4r1", L("s4a"), .5, 20);
+fin("#s4r2", L("s4a")+0.15, .5, 20);
+fin("#s4r3", L("s4b"), .5, 20);
+fin("#s4r4", L("s4c"), .5, 20);
+
+/* scene 5 */
+xfade("#sc4", "#sc5", S(5)-0.5);
+counter(5, S(5)-0.3);
+fin("#s5c1", L("s5a"), .5, 30);
+fin("#s5c2", L("s5b"), .5, 30);
+fin("#s5c3", L("s5c"), .5, 30);
+fin("#s5c4", L("s5d"), .5, 30);
+
+/* scene 6 */
+xfade("#sc5", "#sc6", S(6)-0.5);
+counter(6, S(6)-0.3);
+["#chip1","#chip2","#chip3"].forEach((c,i)=>fin(c, L("s6a")+i*0.08, .4, 20));
+fin("#s6img", L("s6a"), .6, 20);
+["#chip4","#chip5"].forEach((c,i)=>fin(c, L("s6b")+i*0.08, .4, 20));
+fin("#chip6", L("s6c"), .4, 20);
+fin("#s6label", L("s6a")+0.2, .4);
+fin("#s6line", L("s6d"), .5);
+
+/* scene 7 */
+xfade("#sc6", "#sc7", S(7)-0.5);
+counter(7, S(7)-0.3);
+fin("#s7a", L("s7a"), .5, 20);
+fin("#s7b", L("s7b"), .5, 20);
+fin("#s7c", L("s7c"), .5, 20);
+fin("#s7img", L("s7b"), .5, 20);
+fin("#s7label", L("s7b")+0.1, .4);
+
+/* captions */
+CAPS.forEach((c,i)=>{
+  const sel = "#cap"+i;
+  tl.fromTo(sel, {opacity:0}, {opacity:1, duration:0.15}, c.s);
+  tl.to(sel, {opacity:0, duration:0.15}, Math.max(c.s+0.16, c.e-0.15));
+});
+
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
