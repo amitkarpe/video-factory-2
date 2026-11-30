@@ -1,0 +1,310 @@
+{
+  "title": "What a code repository is",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0
+  },
+  "lead_in": 1.0,
+  "gap": 0.5,
+  "tail": 1.0,
+  "lines": [
+    {
+      "id": "s1a",
+      "say": "A code repository is one shared folder that holds a whole software project."
+    },
+    {
+      "id": "s1b",
+      "say": "Every file, every change, and every version of that project lives in that one place."
+    },
+    {
+      "id": "s1c",
+      "say": "It is the memory of the project, not just a storage box for files."
+    },
+    {
+      "id": "s1d",
+      "say": "This film explains what a repository is and how a team uses it every day."
+    },
+    {
+      "id": "s2a",
+      "say": "A repository holds more than source code alone."
+    },
+    {
+      "id": "s2b",
+      "say": "It keeps tests, documentation, configuration files, and the complete history of every change."
+    },
+    {
+      "id": "s2c",
+      "say": "Nothing is lost, because each version is saved with a short note explaining what changed."
+    },
+    {
+      "id": "s2d",
+      "say": "Anyone on the team can read that note and understand the reason behind the change."
+    },
+    {
+      "id": "s2e",
+      "say": "That shared history is what lets a team work together without stepping on each other."
+    },
+    {
+      "id": "s3a",
+      "say": "Work happens on a branch, which is a safe copy of the main line."
+    },
+    {
+      "id": "s3b",
+      "say": "You edit the code, run the tests, and save the change with a commit."
+    },
+    {
+      "id": "s3c",
+      "say": "Then you open a review so teammates can read and comment on the change."
+    },
+    {
+      "id": "s3d",
+      "say": "After approval, the change merges into the main line of the project."
+    },
+    {
+      "id": "s3e",
+      "say": "From there the new version ships to the users."
+    },
+    {
+      "id": "s3f",
+      "say": "Reviews catch mistakes before they reach real users."
+    },
+    {
+      "id": "s3g",
+      "say": "Small commits make it easy to find and undo a problem later."
+    },
+    {
+      "id": "s4a",
+      "say": "A repository grows a little every single day."
+    },
+    {
+      "id": "s4b",
+      "say": "Here is where the lines of a typical project usually go."
+    },
+    {
+      "id": "s4c",
+      "say": "Source code is the largest part of the whole project."
+    },
+    {
+      "id": "s4d",
+      "say": "Tests are almost as big, and that is a very good sign."
+    },
+    {
+      "id": "s4e",
+      "say": "Documentation stays small, but it matters a lot for new teammates."
+    },
+    {
+      "id": "s5a",
+      "say": "A repository also stores small files that explain how to build and run."
+    },
+    {
+      "id": "s5b",
+      "say": "Here is one of those files."
+    },
+    {
+      "id": "s5c",
+      "say": "It lists the steps to run the project on your own laptop."
+    },
+    {
+      "id": "s5d",
+      "say": "A new teammate follows those steps and gets started in minutes."
+    },
+    {
+      "id": "s5e",
+      "say": "Good repositories make joining a project simple and fast."
+    },
+    {
+      "id": "s6a",
+      "say": "Before a repository, files scatter across laptops and chat messages."
+    },
+    {
+      "id": "s6b",
+      "say": "Versions get lost, and nobody knows which copy is the current one."
+    },
+    {
+      "id": "s6c",
+      "say": "With a repository, one place holds the single source of truth."
+    },
+    {
+      "id": "s6d",
+      "say": "The team moves faster, and mistakes are easy to undo."
+    },
+    {
+      "id": "s6e",
+      "say": "Start small, commit often, and review everything before merging."
+    }
+  ],
+  "scenes": [
+    {
+      "block": "bigtext",
+      "kicker": "What it is",
+      "lines": [
+        "s1a",
+        "s1b",
+        "s1c",
+        "s1d"
+      ],
+      "data": {
+        "head": "A code repository",
+        "sub": "One shared folder for a whole project",
+        "tag": "Code, history, teamwork"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "What it holds",
+      "lines": [
+        "s2a",
+        "s2b",
+        "s2c",
+        "s2d",
+        "s2e"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "Source code",
+            "b": "The actual program the team builds"
+          },
+          {
+            "h": "Tests",
+            "b": "Checks that the code still works"
+          },
+          {
+            "h": "Docs",
+            "b": "Notes for users and teammates"
+          },
+          {
+            "h": "History",
+            "b": "Every past version, with a note"
+          }
+        ]
+      }
+    },
+    {
+      "block": "flow",
+      "kicker": "How a change moves",
+      "lines": [
+        "s3a",
+        "s3b",
+        "s3c",
+        "s3d",
+        "s3e",
+        "s3f",
+        "s3g"
+      ],
+      "data": {
+        "nodes": [
+          {
+            "t": "Branch",
+            "s": "safe copy"
+          },
+          {
+            "t": "Commit",
+            "s": "save with a note"
+          },
+          {
+            "t": "Review",
+            "s": "teammates read"
+          },
+          {
+            "t": "Merge",
+            "s": "into main line"
+          }
+        ],
+        "back": "back to main",
+        "notes": [
+          "Tests run on every change",
+          "One idea per commit"
+        ]
+      }
+    },
+    {
+      "block": "chart",
+      "kicker": "Where the lines go",
+      "lines": [
+        "s4a",
+        "s4b",
+        "s4c",
+        "s4d",
+        "s4e"
+      ],
+      "data": {
+        "title": "Lines in a typical project",
+        "unit": "lines",
+        "bars": [
+          {
+            "label": "Source",
+            "value": 120
+          },
+          {
+            "label": "Tests",
+            "value": 95
+          },
+          {
+            "label": "Docs",
+            "value": 30
+          },
+          {
+            "label": "Config",
+            "value": 15
+          }
+        ],
+        "note": "Counts are illustrative, not exact"
+      }
+    },
+    {
+      "block": "code",
+      "kicker": "A file in the repo",
+      "lines": [
+        "s5a",
+        "s5b",
+        "s5c",
+        "s5d",
+        "s5e"
+      ],
+      "data": {
+        "file": "README.md",
+        "lines": [
+          "# My project",
+          "## Run it",
+          "install dependencies",
+          "run the tests"
+        ],
+        "hl": [
+          1
+        ],
+        "note": "New teammates follow these steps"
+      }
+    },
+    {
+      "block": "beforeafter",
+      "kicker": "Before and after",
+      "lines": [
+        "s6a",
+        "s6b",
+        "s6c",
+        "s6d",
+        "s6e"
+      ],
+      "data": {
+        "before": {
+          "t": "Scattered files",
+          "lines": [
+            "Versions get lost",
+            "Nobody knows current",
+            "Hard to share"
+          ]
+        },
+        "after": {
+          "t": "One repository",
+          "lines": [
+            "One source of truth",
+            "Full history",
+            "Easy review"
+          ]
+        }
+      }
+    }
+  ]
+}

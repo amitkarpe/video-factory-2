@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920,height=1080">
+<title>Press film</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+:root{--bg:#f2f2f2;--navy:#0a1e3d;--gold:#d4a017;--goldtext:#8a6400;--soft:#46546e;--card:#ffffff;--font:"Helvetica Neue",Helvetica,Arial,sans-serif;--shadow:20px 20px 0 rgba(10,30,61,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg)}
+#stage{position:absolute;inset:0;overflow:hidden;background:var(--bg);font-family:var(--font);color:var(--navy)}
+.abs{position:absolute}
+#grid{position:absolute;left:-120px;top:-120px;width:2160px;height:1320px;background-image:linear-gradient(#0a1e3d12 1px,transparent 1px),linear-gradient(90deg,#0a1e3d12 1px,transparent 1px),linear-gradient(#0a1e3d22 1px,transparent 1px),linear-gradient(90deg,#0a1e3d22 1px,transparent 1px);background-size:60px 60px,60px 60px,240px 240px,240px 240px}
+.scene{position:absolute;inset:0;opacity:0}
+.kick{position:absolute;left:160px;top:84px;padding-left:18px;border-left:10px solid var(--gold);font:900 32px var(--font);letter-spacing:3px;text-transform:uppercase;color:var(--goldtext)}
+.ttl{position:absolute;left:160px;width:1680px;font:900 96px/1.06 var(--font)}
+.sub{position:absolute;left:160px;width:1680px;font:300 52px/1.3 var(--font);color:var(--soft)}
+.card{position:absolute;padding:36px 44px 40px;background:var(--card);box-shadow:var(--shadow);border:4px solid #0a1e3d14}
+.card .h{font:900 56px/1.12 var(--font)}.card .b{margin-top:12px;font:300 44px/1.35 var(--font);color:var(--soft)}
+.node{position:absolute;padding:18px;background:var(--card);border:4px solid var(--navy);box-shadow:var(--shadow);font:900 48px/1.12 var(--font);text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:0}
+.node.gold{background:var(--gold)}.node.navy{background:var(--navy);color:#fff}
+.nb{margin-top:8px;font:300 40px/1.25 var(--font)}
+.arr{position:absolute;height:8px;background:var(--navy);transform-origin:0 50%;transform:scaleX(0)}
+.arr:after{content:"";position:absolute;right:-8px;top:-14px;border:18px solid transparent;border-left:24px solid var(--navy);border-right:0}
+.chip{display:inline-block;padding:24px 28px;background:var(--card);border:4px solid var(--navy);box-shadow:var(--shadow);font:900 44px/1.1 var(--font);opacity:0}
+.caption{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);max-width:1560px;padding:12px 30px;background:var(--navy);color:#fff;font:500 37px/1.28 var(--font);text-align:center}
+#rail{position:absolute;left:0;top:0;width:110px;height:1080px;background:var(--navy);z-index:5}
+#progress{position:absolute;left:106px;top:0;width:4px;height:1080px;background:var(--gold);z-index:5}
+#count{position:absolute;left:0;top:40px;width:110px;text-align:center;font:900 26px var(--font);letter-spacing:2px;color:#fff;opacity:1}
+#count span{position:absolute;left:0;width:110px;text-align:center;white-space:nowrap}
+#fade{position:absolute;inset:0;background:#f2f2f2;opacity:0;z-index:6}
+#stage .scene{z-index:1}
+</style>
+</head>
+<body>
+<div id="stage" class="clip" data-hold data-composition-id="main" data-start="0" data-duration="134.653" data-width="1920" data-height="1080" data-track-index="0">
+  <div id="grid" data-layout-ignore></div>
+  <div id="rail" data-layout-ignore><div id="count">
+        <span id="cn1" style="opacity:1">1 / 6</span>
+    <span id="cn2" style="opacity:0">2 / 6</span>
+    <span id="cn3" style="opacity:0">3 / 6</span>
+    <span id="cn4" style="opacity:0">4 / 6</span>
+    <span id="cn5" style="opacity:0">5 / 6</span>
+    <span id="cn6" style="opacity:0">6 / 6</span>
+  </div></div>
+  <div id="progress" data-layout-ignore></div>
+
+  <div id="sc1" class="scene" style="opacity:1">
+  <div class="kick">What it is</div>
+  <div id="bt1h" class="ttl" style="top:260px;font-size:130px;opacity:0">A code repository</div>
+  <div id="bt1s" class="sub" style="top:640px;font-size:64px;color:var(--goldtext);opacity:0">One shared folder for a whole project</div>
+  <div id="bt1t" class="sub" style="top:780px;font-size:52px;opacity:0">Code, history, teamwork</div>
+</div>
+
+<div id="sc2" class="scene">
+  <div class="kick">What it holds</div>
+  <div id="card2_0" class="card" style="left:160px;top:150px;width:820px;height:340px;opacity:0"><div class="h" style="font-size:60px">Source code</div><div class="b" style="font-size:44px">The actual program the team builds</div></div>
+  <div id="card2_1" class="card" style="left:1020px;top:150px;width:820px;height:340px;opacity:0"><div class="h" style="font-size:60px">Tests</div><div class="b" style="font-size:44px">Checks that the code still works</div></div>
+  <div id="card2_2" class="card" style="left:160px;top:540px;width:820px;height:340px;opacity:0"><div class="h" style="font-size:60px">Docs</div><div class="b" style="font-size:44px">Notes for users and teammates</div></div>
+  <div id="card2_3" class="card" style="left:1020px;top:540px;width:820px;height:340px;opacity:0"><div class="h" style="font-size:60px">History</div><div class="b" style="font-size:44px">Every past version, with a note</div></div>
+</div>
+
+<div id="sc3" class="scene">
+  <div class="kick">How a change moves</div>
+  <div id="nd3_0" class="node" style="left:160px;top:200px;width:345px;height:340px;opacity:0"><div style="font-size:60px">Branch</div><div class="nb" style="font-size:44px">safe copy</div></div>
+  <div id="ar3_0" class="arr" style="left:505px;top:366px;width:100px"></div>
+  <div id="nd3_1" class="node" style="left:605px;top:200px;width:345px;height:340px;opacity:0"><div style="font-size:60px">Commit</div><div class="nb" style="font-size:44px">save with a note</div></div>
+  <div id="ar3_1" class="arr" style="left:950px;top:366px;width:100px"></div>
+  <div id="nd3_2" class="node" style="left:1050px;top:200px;width:345px;height:340px;opacity:0"><div style="font-size:60px">Review</div><div class="nb" style="font-size:44px">teammates read</div></div>
+  <div id="ar3_2" class="arr" style="left:1395px;top:366px;width:100px"></div>
+  <div id="nd3_3" class="node" style="left:1495px;top:200px;width:345px;height:340px;opacity:0"><div style="font-size:60px">Merge</div><div class="nb" style="font-size:44px">into main line</div></div>
+  <div id="bk3" style="position:absolute;left:160px;top:600px;width:1680px;height:60px;opacity:0"><div style="position:absolute;left:0;top:26px;width:1680px;height:8px;background:var(--gold)"></div><div style="position:absolute;left:50%;top:0;transform:translateX(-50%);padding:6px 18px;background:var(--bg);font:900 40px var(--font);color:var(--goldtext);white-space:nowrap">back to main</div></div>
+  <div id="nt3_0" class="sub" style="left:160px;top:720px;font-size:52px;opacity:0">Tests run on every change</div>
+  <div id="nt3_1" class="sub" style="left:160px;top:786px;font-size:52px;opacity:0">One idea per commit</div>
+</div>
+
+<div id="sc4" class="scene">
+  <div class="kick">Where the lines go</div>
+  <div id="cht4" class="ttl" style="top:130px;font-size:64px;opacity:0">Lines in a typical project</div>
+  <div id="chl4_0" style="position:absolute;left:160px;top:281px;width:460px;font:900 48px/1.1 var(--font);opacity:0">Source</div>
+  <div id="chb4_0" style="position:absolute;left:660px;top:250px;width:900px;height:110px;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);opacity:0"></div>
+  <div id="chv4_0" style="position:absolute;left:1570px;top:281px;font:900 48px/1.1 var(--font);opacity:0">120 lines</div>
+  <div id="chl4_1" style="position:absolute;left:160px;top:427px;width:460px;font:900 48px/1.1 var(--font);opacity:0">Tests</div>
+  <div id="chb4_1" style="position:absolute;left:660px;top:396px;width:712px;height:110px;background:var(--navy);transform-origin:0 50%;transform:scaleX(0);opacity:0"></div>
+  <div id="chv4_1" style="position:absolute;left:1382px;top:427px;font:900 48px/1.1 var(--font);opacity:0">95 lines</div>
+  <div id="chl4_2" style="position:absolute;left:160px;top:573px;width:460px;font:900 48px/1.1 var(--font);opacity:0">Docs</div>
+  <div id="chb4_2" style="position:absolute;left:660px;top:542px;width:225px;height:110px;background:var(--navy);transform-origin:0 50%;transform:scaleX(0);opacity:0"></div>
+  <div id="chv4_2" style="position:absolute;left:895px;top:573px;font:900 48px/1.1 var(--font);opacity:0">30 lines</div>
+  <div id="chl4_3" style="position:absolute;left:160px;top:719px;width:460px;font:900 48px/1.1 var(--font);opacity:0">Config</div>
+  <div id="chb4_3" style="position:absolute;left:660px;top:688px;width:112px;height:110px;background:var(--navy);transform-origin:0 50%;transform:scaleX(0);opacity:0"></div>
+  <div id="chv4_3" style="position:absolute;left:782px;top:719px;font:900 48px/1.1 var(--font);opacity:0">15 lines</div>
+  <div id="chn4" class="sub" style="top:850px;font-size:52px;opacity:0">Counts are illustrative, not exact</div>
+</div>
+
+<div id="sc5" class="scene">
+  <div class="kick">A file in the repo</div>
+  <div id="cp5" style="position:absolute;left:160px;top:150px;width:1680px;height:468px;background:var(--navy);opacity:0;overflow:hidden"><div style="position:absolute;left:0;top:0;width:1680px;height:60px;background:#051226;display:flex;align-items:center;padding:0 24px;font:900 40px var(--font);color:#fff">README.md</div></div>
+  <div id="hbg5_0" style="position:absolute;left:160px;top:206px;width:1680px;height:96px;background:rgba(212,160,23,.10);opacity:0"></div><div id="hb5_0" style="position:absolute;left:160px;top:206px;width:6px;height:96px;background:var(--gold);opacity:0"></div><div id="cl5_0" style="position:absolute;left:184px;top:210px;width:1632px;font-family:Menlo,monospace;font-size:44px;line-height:96px;color:#fff;opacity:0"><span style="color:var(--soft);margin-right:24px">1</span><span># My project</span></div>
+  <div id="cl5_1" style="position:absolute;left:184px;top:306px;width:1632px;font-family:Menlo,monospace;font-size:44px;line-height:96px;color:#fff;opacity:0"><span style="color:var(--soft);margin-right:24px">2</span><span>## Run it</span></div>
+  <div id="cl5_2" style="position:absolute;left:184px;top:402px;width:1632px;font-family:Menlo,monospace;font-size:44px;line-height:96px;color:#fff;opacity:0"><span style="color:var(--soft);margin-right:24px">3</span><span>install dependencies</span></div>
+  <div id="cl5_3" style="position:absolute;left:184px;top:498px;width:1632px;font-family:Menlo,monospace;font-size:44px;line-height:96px;color:#fff;opacity:0"><span style="color:var(--soft);margin-right:24px">4</span><span>run the tests</span></div>
+  <div id="cnote5" class="sub" style="top:830px;font-size:56px;opacity:0">New teammates follow these steps</div>
+</div>
+
+<div id="sc6" class="scene">
+  <div class="kick">Before and after</div>
+  <div id="bab6" style="position:absolute;left:160px;top:170px;width:740px;height:630px;background:#fff;opacity:0;padding:20px;box-shadow:var(--shadow);border:4px solid #0a1e3d14"><div style="display:inline-block;padding:12px 18px;background:#dfe3ea;font:900 56px var(--font);color:var(--navy);margin-bottom:24px">Scattered files</div><div style="font:300 48px/1.4 var(--font)"><div style="font-size:48px;margin-bottom:20px">Versions get lost</div><div style="font-size:48px;margin-bottom:20px">Nobody knows current</div><div style="font-size:48px;margin-bottom:20px">Hard to share</div></div></div>
+  <div id="baarr6" class="arr" style="left:900px;top:475px;width:120px"></div>
+  <div id="baa6" style="position:absolute;left:1020px;top:170px;width:740px;height:630px;background:#fff;opacity:0;padding:20px;box-shadow:var(--shadow);border:4px solid var(--gold)"><div style="display:inline-block;padding:12px 18px;background:var(--gold);font:900 56px var(--font);color:var(--navy);margin-bottom:24px">One repository</div><div style="font:300 48px/1.4 var(--font)"><div style="font-size:48px;margin-bottom:20px">One source of truth</div><div style="font-size:48px;margin-bottom:20px">Full history</div><div style="font-size:48px;margin-bottom:20px">Easy review</div></div></div>
+</div>
+
+    <div class="caption" id="cap0" style="opacity:0">A code repository is one shared folder that holds a whole software project.</div>
+  <div class="caption" id="cap1" style="opacity:0">Every file, every change, and every version of that project lives in that one place.</div>
+  <div class="caption" id="cap2" style="opacity:0">It is the memory of the project, not just a storage box for files.</div>
+  <div class="caption" id="cap3" style="opacity:0">This film explains what a repository is and how a team uses it every day.</div>
+  <div class="caption" id="cap4" style="opacity:0">A repository holds more than source code alone.</div>
+  <div class="caption" id="cap5" style="opacity:0">It keeps tests, documentation, configuration files, and the complete history of every change.</div>
+  <div class="caption" id="cap6" style="opacity:0">Nothing is lost, because each version is saved with a short note explaining what changed.</div>
+  <div class="caption" id="cap7" style="opacity:0">Anyone on the team can read that note and understand the reason behind the change.</div>
+  <div class="caption" id="cap8" style="opacity:0">That shared history is what lets a team work together without stepping on each other.</div>
+  <div class="caption" id="cap9" style="opacity:0">Work happens on a branch, which is a safe copy of the main line.</div>
+  <div class="caption" id="cap10" style="opacity:0">You edit the code, run the tests, and save the change with a commit.</div>
+  <div class="caption" id="cap11" style="opacity:0">Then you open a review so teammates can read and comment on the change.</div>
+  <div class="caption" id="cap12" style="opacity:0">After approval, the change merges into the main line of the project.</div>
+  <div class="caption" id="cap13" style="opacity:0">From there the new version ships to the users.</div>
+  <div class="caption" id="cap14" style="opacity:0">Reviews catch mistakes before they reach real users.</div>
+  <div class="caption" id="cap15" style="opacity:0">Small commits make it easy to find and undo a problem later.</div>
+  <div class="caption" id="cap16" style="opacity:0">A repository grows a little every single day.</div>
+  <div class="caption" id="cap17" style="opacity:0">Here is where the lines of a typical project usually go.</div>
+  <div class="caption" id="cap18" style="opacity:0">Source code is the largest part of the whole project.</div>
+  <div class="caption" id="cap19" style="opacity:0">Tests are almost as big, and that is a very good sign.</div>
+  <div class="caption" id="cap20" style="opacity:0">Documentation stays small, but it matters a lot for new teammates.</div>
+  <div class="caption" id="cap21" style="opacity:0">A repository also stores small files that explain how to build and run.</div>
+  <div class="caption" id="cap22" style="opacity:0">Here is one of those files.</div>
+  <div class="caption" id="cap23" style="opacity:0">It lists the steps to run the project on your own laptop.</div>
+  <div class="caption" id="cap24" style="opacity:0">A new teammate follows those steps and gets started in minutes.</div>
+  <div class="caption" id="cap25" style="opacity:0">Good repositories make joining a project simple and fast.</div>
+  <div class="caption" id="cap26" style="opacity:0">Before a repository, files scatter across laptops and chat messages.</div>
+  <div class="caption" id="cap27" style="opacity:0">Versions get lost, and nobody knows which copy is the current one.</div>
+  <div class="caption" id="cap28" style="opacity:0">With a repository, one place holds the single source of truth.</div>
+  <div class="caption" id="cap29" style="opacity:0">The team moves faster, and mistakes are easy to undo.</div>
+  <div class="caption" id="cap30" style="opacity:0">Start small, commit often, and review everything before merging.</div>
+
+  <div id="fade" data-layout-ignore></div>
+</div>
+
+<script>
+const SCENES = [{"scene": 1, "start": 1.0, "end": 21.816}, {"scene": 2, "start": 21.816, "end": 47.612}, {"scene": 3, "start": 47.612, "end": 75.816}, {"scene": 4, "start": 75.816, "end": 94.551}, {"scene": 5, "start": 94.551, "end": 113.072}, {"scene": 6, "start": 113.072, "end": 134.653}];
+const LINE = {"s1a": 1.0, "s1b": 6.385, "s1c": 11.984, "s1d": 16.559, "s2a": 21.816, "s2b": 25.217, "s2c": 31.584, "s2d": 37.417, "s2e": 42.568, "s3a": 47.612, "s3b": 51.717, "s3c": 56.057, "s3d": 60.568, "s3e": 64.993, "s3f": 67.819, "s3g": 71.476, "s4a": 75.816, "s4b": 79.281, "s4c": 83.152, "s4d": 86.617, "s4e": 90.189, "s5a": 94.551, "s5b": 99.808, "s5c": 101.823, "s5d": 105.224, "s5e": 109.073, "s6a": 113.072, "s6b": 117.988, "s6c": 122.264, "s6d": 126.348, "s6e": 129.984};
+const CAPS = [{"s": 1.0, "e": 5.885, "text": "A code repository is one shared folder that holds a whole software project."}, {"s": 6.385, "e": 11.484, "text": "Every file, every change, and every version of that project lives in that one place."}, {"s": 11.984, "e": 16.059, "text": "It is the memory of the project, not just a storage box for files."}, {"s": 16.559, "e": 21.316, "text": "This film explains what a repository is and how a team uses it every day."}, {"s": 21.816, "e": 24.717, "text": "A repository holds more than source code alone."}, {"s": 25.217, "e": 31.084, "text": "It keeps tests, documentation, configuration files, and the complete history of every change."}, {"s": 31.584, "e": 36.917, "text": "Nothing is lost, because each version is saved with a short note explaining what changed."}, {"s": 37.417, "e": 42.068, "text": "Anyone on the team can read that note and understand the reason behind the change."}, {"s": 42.568, "e": 47.112, "text": "That shared history is what lets a team work together without stepping on each other."}, {"s": 47.612, "e": 51.217, "text": "Work happens on a branch, which is a safe copy of the main line."}, {"s": 51.717, "e": 55.557, "text": "You edit the code, run the tests, and save the change with a commit."}, {"s": 56.057, "e": 60.068, "text": "Then you open a review so teammates can read and comment on the change."}, {"s": 60.568, "e": 64.493, "text": "After approval, the change merges into the main line of the project."}, {"s": 64.993, "e": 67.319, "text": "From there the new version ships to the users."}, {"s": 67.819, "e": 70.976, "text": "Reviews catch mistakes before they reach real users."}, {"s": 71.476, "e": 75.316, "text": "Small commits make it easy to find and undo a problem later."}, {"s": 75.816, "e": 78.781, "text": "A repository grows a little every single day."}, {"s": 79.281, "e": 82.652, "text": "Here is where the lines of a typical project usually go."}, {"s": 83.152, "e": 86.117, "text": "Source code is the largest part of the whole project."}, {"s": 86.617, "e": 89.689, "text": "Tests are almost as big, and that is a very good sign."}, {"s": 90.189, "e": 94.051, "text": "Documentation stays small, but it matters a lot for new teammates."}, {"s": 94.551, "e": 99.30799999999999, "text": "A repository also stores small files that explain how to build and run."}, {"s": 99.80799999999999, "e": 101.32300000000001, "text": "Here is one of those files."}, {"s": 101.82300000000001, "e": 104.72399999999999, "text": "It lists the steps to run the project on your own laptop."}, {"s": 105.22399999999999, "e": 108.57300000000001, "text": "A new teammate follows those steps and gets started in minutes."}, {"s": 109.07300000000001, "e": 112.572, "text": "Good repositories make joining a project simple and fast."}, {"s": 113.072, "e": 117.488, "text": "Before a repository, files scatter across laptops and chat messages."}, {"s": 117.988, "e": 121.764, "text": "Versions get lost, and nobody knows which copy is the current one."}, {"s": 122.264, "e": 125.848, "text": "With a repository, one place holds the single source of truth."}, {"s": 126.348, "e": 129.484, "text": "The team moves faster, and mistakes are easy to undo."}, {"s": 129.984, "e": 133.653, "text": "Start small, commit often, and review everything before merging."}];
+const TOTAL = 134.653;
+function S(n){ return SCENES[n-1].start; }
+function L(id){ return LINE[id]; }
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({paused:true, defaults:{ease:"power2.inOut"}});
+const fin  = (sel, t, d=.5, y=20) => tl.fromTo(sel, {opacity:0, y}, {opacity:1, y:0, duration:d, ease:"power2.out"}, t);
+const pop  = (sel, t, s=.7) => tl.fromTo(sel, {opacity:0, scale:s}, {opacity:1, scale:1, duration:.45, ease:"back.out(2)"}, t);
+const grow = (sel, t, d=.45) => tl.to(sel, {scaleX:1, duration:d, ease:"power2.out"}, t);
+function xfade(a, b, t, d=.6){ tl.to(a, {opacity:0, duration:d}, t); tl.to(b, {opacity:1, duration:d}, t + .1); }
+function counter(n, t){ for(let i=1;i<=6;i++){ if(i===n){ tl.to("#cn"+i, {opacity:1, duration:.3}, t); } else { tl.to("#cn"+i, {opacity:0, duration:.25}, t - .25); } } }
+
+tl.fromTo("#grid", {x:0, y:0}, {x:-120, y:-120, duration:TOTAL, ease:"none"}, 0);
+
+/* scene 1 */
+fin("#bt1h", 1.000, .6);
+fin("#bt1s", 6.385, .6);
+fin("#bt1t", 11.984, .5);
+/* scene 2 */
+xfade("#sc1", "#sc2", 21.316);
+counter(2, 21.516);
+fin("#card2_0", 21.816, .5, 30);
+fin("#card2_1", 25.217, .5, 30);
+fin("#card2_2", 31.584, .5, 30);
+fin("#card2_3", 37.417, .5, 30);
+/* scene 3 */
+xfade("#sc2", "#sc3", 47.112);
+counter(3, 47.312);
+pop("#nd3_0", 47.612, .45);
+grow("#ar3_0", 47.712, .4);
+pop("#nd3_1", 51.717, .45);
+grow("#ar3_1", 51.817, .4);
+pop("#nd3_2", 56.057, .45);
+grow("#ar3_2", 56.157, .4);
+pop("#nd3_3", 60.568, .45);
+fin("#bk3", 64.993, .5);
+fin("#nt3_0", 67.819, .4);
+fin("#nt3_1", 71.476, .4);
+/* scene 4 */
+xfade("#sc3", "#sc4", 75.316);
+counter(4, 75.516);
+fin("#cht4", 75.816, .5);
+fin("#chl4_0", 75.816, .4);
+tl.to("#chb4_0", {opacity:1, duration:.2}, 75.816);
+grow("#chb4_0", 75.816, .45);
+fin("#chv4_0", 75.916, .4);
+fin("#chl4_1", 79.281, .4);
+tl.to("#chb4_1", {opacity:1, duration:.2}, 79.281);
+grow("#chb4_1", 79.281, .45);
+fin("#chv4_1", 79.381, .4);
+fin("#chl4_2", 83.152, .4);
+tl.to("#chb4_2", {opacity:1, duration:.2}, 83.152);
+grow("#chb4_2", 83.152, .45);
+fin("#chv4_2", 83.252, .4);
+fin("#chl4_3", 86.617, .4);
+tl.to("#chb4_3", {opacity:1, duration:.2}, 86.617);
+grow("#chb4_3", 86.617, .45);
+fin("#chv4_3", 86.717, .4);
+fin("#chn4", 90.189, .5);
+/* scene 5 */
+xfade("#sc4", "#sc5", 94.051);
+counter(5, 94.251);
+tl.to("#cp5", {opacity:1, duration:.3}, 94.551);
+fin("#cl5_0", 94.551, .3);
+fin("#cl5_1", 99.808, .3);
+fin("#cl5_2", 101.823, .3);
+fin("#cl5_3", 105.224, .3);
+tl.to("#hbg5_0", {opacity:1, duration:.3}, 105.224);
+tl.to("#hb5_0", {opacity:1, duration:.3}, 105.224);
+fin("#cnote5", 105.424, .4);
+/* scene 6 */
+xfade("#sc5", "#sc6", 112.572);
+counter(6, 112.772);
+fin("#bab6", 113.072, .5, 30);
+grow("#baarr6", 113.272, .4);
+fin("#baa6", 117.988, .5, 30);
+
+/* captions */
+CAPS.forEach((c,i)=>{
+  const sel = "#cap"+i;
+  tl.fromTo(sel, {opacity:0}, {opacity:1, duration:0.15}, c.s);
+  tl.to(sel, {opacity:0, duration:0.15}, Math.max(c.s+0.16, c.e-0.15));
+});
+
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

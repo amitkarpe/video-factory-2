@@ -1,0 +1,123 @@
+1
+00:00:01,000 --> 00:00:05,885
+A code repository is one shared folder that holds a whole software project.
+
+2
+00:00:06,385 --> 00:00:11,484
+Every file, every change, and every version of that project lives in that one place.
+
+3
+00:00:11,984 --> 00:00:16,059
+It is the memory of the project, not just a storage box for files.
+
+4
+00:00:16,559 --> 00:00:21,316
+This film explains what a repository is and how a team uses it every day.
+
+5
+00:00:21,816 --> 00:00:24,717
+A repository holds more than source code alone.
+
+6
+00:00:25,217 --> 00:00:31,084
+It keeps tests, documentation, configuration files, and the complete history of every change.
+
+7
+00:00:31,584 --> 00:00:36,917
+Nothing is lost, because each version is saved with a short note explaining what changed.
+
+8
+00:00:37,417 --> 00:00:42,068
+Anyone on the team can read that note and understand the reason behind the change.
+
+9
+00:00:42,568 --> 00:00:47,112
+That shared history is what lets a team work together without stepping on each other.
+
+10
+00:00:47,612 --> 00:00:51,217
+Work happens on a branch, which is a safe copy of the main line.
+
+11
+00:00:51,717 --> 00:00:55,557
+You edit the code, run the tests, and save the change with a commit.
+
+12
+00:00:56,057 --> 00:01:00,068
+Then you open a review so teammates can read and comment on the change.
+
+13
+00:01:00,568 --> 00:01:04,493
+After approval, the change merges into the main line of the project.
+
+14
+00:01:04,993 --> 00:01:07,319
+From there the new version ships to the users.
+
+15
+00:01:07,819 --> 00:01:10,976
+Reviews catch mistakes before they reach real users.
+
+16
+00:01:11,476 --> 00:01:15,316
+Small commits make it easy to find and undo a problem later.
+
+17
+00:01:15,816 --> 00:01:18,781
+A repository grows a little every single day.
+
+18
+00:01:19,281 --> 00:01:22,652
+Here is where the lines of a typical project usually go.
+
+19
+00:01:23,152 --> 00:01:26,117
+Source code is the largest part of the whole project.
+
+20
+00:01:26,617 --> 00:01:29,689
+Tests are almost as big, and that is a very good sign.
+
+21
+00:01:30,189 --> 00:01:34,051
+Documentation stays small, but it matters a lot for new teammates.
+
+22
+00:01:34,551 --> 00:01:39,308
+A repository also stores small files that explain how to build and run.
+
+23
+00:01:39,808 --> 00:01:41,323
+Here is one of those files.
+
+24
+00:01:41,823 --> 00:01:44,724
+It lists the steps to run the project on your own laptop.
+
+25
+00:01:45,224 --> 00:01:48,573
+A new teammate follows those steps and gets started in minutes.
+
+26
+00:01:49,073 --> 00:01:52,572
+Good repositories make joining a project simple and fast.
+
+27
+00:01:53,072 --> 00:01:57,488
+Before a repository, files scatter across laptops and chat messages.
+
+28
+00:01:57,988 --> 00:02:01,764
+Versions get lost, and nobody knows which copy is the current one.
+
+29
+00:02:02,264 --> 00:02:05,848
+With a repository, one place holds the single source of truth.
+
+30
+00:02:06,348 --> 00:02:09,484
+The team moves faster, and mistakes are easy to undo.
+
+31
+00:02:09,984 --> 00:02:13,653
+Start small, commit often, and review everything before merging.

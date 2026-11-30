@@ -17,3 +17,8 @@ tmp/
 *.mov
 *.wav
 **/assets/gsap.min.js
+
+# Press: generated per-film output (sources stay in Git)
+press/demo/audio/
+press/demo/assets/
+press/demo/sheet.jpg
