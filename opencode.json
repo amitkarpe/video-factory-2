@@ -11,7 +11,11 @@
   ],
   "share": "disabled",
   "experimental": {
-    "video_generate": false
+    "video_generate": false,
+    "image_generate": false,
+    "codemode_vm": false,
+    "full_codemode": false,
+    "codemode_agents": false
   },
   "permissions": [
     {
@@ -81,6 +85,31 @@
     },
     {
       "action": "worktree_remove",
+      "resource": "*",
+      "effect": "deny"
+    }
+  ],
+  "automations": false,
+  "websearch": false,
+  "autoupdate": false,
+  "tools": {
+    "experimental_image_generate": false,
+    "opencode_worktree_remove": false,
+    "skill": false
+  },
+  "policies": [
+    {
+      "action": "tool.use",
+      "resource": "experimental_image_generate",
+      "effect": "deny"
+    },
+    {
+      "action": "tool.use",
+      "resource": "opencode_worktree_remove",
+      "effect": "deny"
+    },
+    {
+      "action": "skill.use",
       "resource": "*",
       "effect": "deny"
     }
