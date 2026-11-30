@@ -31,12 +31,12 @@ SAFE = {}
 
 
 def rp(path):
-    """Redacted file name, unique per file (two files that differ only in a private detail get " [2]")."""
+    """Redacted file name, unique per file (two files that differ only in a private detail get "~2", no space: the fact checker needs one word)."""
     if path not in SAFE:
         name, k = redact(path)[0], 2
         base = name
         while name in SAFE.values():
-            name, k = f"{base} [{k}]", k + 1
+            name, k = f"{base}~{k}", k + 1
         SAFE[path] = name
     return SAFE[path]
 
