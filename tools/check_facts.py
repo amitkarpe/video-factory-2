@@ -9,7 +9,7 @@ For every fact the checker needs: a unique id, a src path that is a FILE chunk i
 and a quote that appears word for word (spaces and line breaks ignored) inside that chunk.
 Prints OK or one PROBLEM line per fault. Exit 1 on any problem.
 """
-import re, sys
+import argparse, re, sys
 
 
 def norm(s):
@@ -17,11 +17,10 @@ def norm(s):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    if len(args) != 2:
-        sys.exit(__doc__)
-    facts, digest = open(args[0]).read(), open(args[1]).read()
-    minimum = int(sys.argv[sys.argv.index("--min") + 1]) if "--min" in sys.argv else 12
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("facts"); ap.add_argument("digest"); ap.add_argument("--min", type=int, default=12)
+    a = ap.parse_args()
+    facts, digest, minimum = open(a.facts).read(), open(a.digest).read(), a.min
     chunks = {}
     for m in re.finditer(r"=== FILE (.+?) ===\n(.*?)(?=\n=== FILE |\Z)", digest, re.S):
         chunks[m.group(1)] = norm(m.group(2))

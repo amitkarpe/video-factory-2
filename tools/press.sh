@@ -12,8 +12,9 @@ RUN="runs/$SLUG"; mkdir -p "$RUN"
 export OPENCODE_BIN="${OPENCODE_BIN:-$TOP/tools/opencode-standalone}"
 WORKER="${WORKER:-$HOME/git/manager/kit/opencode/worker.sh}"
 LADDER="${LADDER:-opencode/beam-free,opencode/hy4-flash-free,opencode/deepseek-v4.1-flash-free,opencode/mimo-v2.6-flash-free}"
-EVROOT="$HOME/.AGENTS-temp/$(basename "$TOP")/opencode"
-TMPB="$HOME/.AGENTS-temp/$(basename "$TOP")/briefs"; mkdir -p "$TMPB"
+PROJ="${PROJ:-video-factory-2}"
+EVROOT="$HOME/.AGENTS-temp/$PROJ/opencode"
+TMPB="$HOME/.AGENTS-temp/$PROJ/briefs"; mkdir -p "$TMPB"
 REC="$RUN/RUN.md"; EVLIST="$RUN/.runs.txt"; touch "$EVLIST"
 now() { TZ=Asia/Singapore date '+%H:%M:%S'; }
 T0=$(date +%s); log() { echo "[$(now) SGT +$(( $(date +%s) - T0 ))s] $*" | tee -a "$RUN/press.log"; }
@@ -28,6 +29,12 @@ worker() {
   after="$(ls -t "$EVROOT/$role" 2>/dev/null | head -1)"; ev="$EVROOT/$role/$after"
   [ -n "$after" ] && [ "$after" != "$before" ] && echo "$role|$ev|$(tr '\n' ' ' < "$ev/status" 2>/dev/null)" >> "$EVLIST"
   [ $rc -eq 0 ] || log "worker $role failed rc=$rc (see $ev)"
+  # cost gate: stop at once on a cost above 0 or an unknown cost
+  if [ -n "$after" ] && [ "$after" != "$before" ]; then
+    tools/run_report.sh "$ev/events.jsonl" "$TOP" >> "$RUN/press.log" 2>&1 < /dev/null || die "worker $role reported a cost above 0 or an unknown cost (see $ev)"
+  else
+    die "worker $role left no new evidence folder, cannot prove cost 0"
+  fi
   return $rc
 }
 brief() { sed "s#{RUN}#$RUN#g" "press/briefs/$1.md" > "$TMPB/$SLUG-$1.md"; echo "$TMPB/$SLUG-$1.md"; }
@@ -55,13 +62,15 @@ log "facts: $OUT"
 
 # 3. Spec (limits check inside the worker; the manager reads the claims separately)
 B="$(brief script)"
-if [ -f "$RUN/spec.json" ] && python3 press/validate.py "$RUN/spec.json" > /dev/null 2>&1; then
-  log "spec.json exists and passes validate.py: reusing it"
+FP="$(shasum -a 256 "$RUN/facts.md" | cut -d' ' -f1)"
+if [ -f "$RUN/spec.json" ] && [ "$(cat "$RUN/.facts.sha" 2>/dev/null)" = "$FP" ] && python3 press/validate.py "$RUN/spec.json" > /dev/null 2>&1; then
+  log "spec.json exists, passes validate.py and matches the current facts: reusing it"
 else
   worker script-voice "$B" || die "script worker failed"
 fi
 python3 press/validate.py "$RUN/spec.json" 2>&1 | tee -a "$RUN/press.log"
 [ "${PIPESTATUS[0]}" -eq 0 ] || die "spec does not pass press/validate.py"
+echo "$FP" > "$RUN/.facts.sha"
 
 # 4. Voice, page, checks, with up to 2 fix rounds on layout or build problems
 make_film() {
@@ -103,7 +112,7 @@ echo "$VC" | grep -q 'RESULT: nothing flagged' || die "video check flagged somet
 COST_OK=1
 while IFS='|' read -r role ev status; do
   echo "| $role | \`${ev/#$HOME/~}\` | ${status} |" >> "$REC"
-  tools/run_report.sh "$ev/events.jsonl" "$TOP" >> "$RUN/press.log" 2>&1 || COST_OK=0
+  tools/run_report.sh "$ev/events.jsonl" "$TOP" >> "$RUN/press.log" 2>&1 < /dev/null || COST_OK=0
 done < "$EVLIST"
 { echo; echo "- Machine checks: hyperframes 0 errors, layout 0 findings, $(echo "$VC" | grep -c 'RESULT: nothing flagged') video check clean."
   echo "- OpenCode cost: $([ $COST_OK = 1 ] && echo '0 on every run (tools/run_report.sh: clean)' || echo 'NOT clean, see press.log')"

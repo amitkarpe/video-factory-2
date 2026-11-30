@@ -36,3 +36,4 @@ runs/*/timing.json
 runs/*/scenes.json
 runs/*/script.json
 runs/*/captions.srt
+.facts.sha

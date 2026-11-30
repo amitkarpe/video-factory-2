@@ -9,7 +9,7 @@ Usage: python3 tools/repo_digest.py <repo-dir> <out.md> [--max-bytes 60000]
   written; the hit list shows file and line only, never the value.
 - Each file is one chunk: "=== FILE <path> ===" then the text, so a fact can cite its source.
 """
-import re, subprocess, sys, os
+import argparse, re, subprocess, sys, os
 
 SKIP_NAME = re.compile(r"(^|/)(\.env($|\.)|id_(rsa|ed25519)|.*\.(pem|key|p12|pfx|tfstate|tfvars|kdbx)$|credentials|\.npmrc|\.netrc|secrets?\.)", re.I)
 SKIP_EXT = re.compile(r"\.(png|jpe?g|gif|webp|ico|pdf|zip|gz|tgz|mp4|mov|wav|mp3|woff2?|ttf|lock|svg)$", re.I)
@@ -20,7 +20,7 @@ SECRET = [
     ("slack-token", re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}")),
     ("google-key", re.compile(r"\bAIza[0-9A-Za-z_-]{30,}")),
     ("private-key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
-    ("assigned-secret", re.compile(r"(?i)\b(password|passwd|secret|token|api[_-]?key)\b\s*[:=]\s*[\"']?[A-Za-z0-9/+_\-]{16,}")),
+    ("assigned-secret", re.compile(r"(?i)\b(password|passwd|secret|token|api[_-]?key)\b\s*[:=]\s*[\"']?(?=[A-Za-z0-9/+_\-]*\d)[A-Za-z0-9/+_\-]{16,}(?![A-Za-z0-9/+_\-]*\()")),
 ]
 PRIORITY = [r"^readme", r"^(docs?|doc)/", r"^(agents|claude|policy|intent|spec|goals|context)\.md$", r"\.md$", r"^[^/]+$", r"."]
 
@@ -33,13 +33,11 @@ def rank(path):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    if len(args) != 2:
-        sys.exit(__doc__)
-    repo, out = args
-    cap = 60000
-    if "--max-bytes" in sys.argv:
-        cap = int(sys.argv[sys.argv.index("--max-bytes") + 1])
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("repo"); ap.add_argument("out"); ap.add_argument("--max-bytes", type=int, default=60000)
+    a = ap.parse_args()
+    repo, out, cap = a.repo, a.out, a.max_bytes
+    root = os.path.realpath(repo)
     files = subprocess.run(["git", "-C", repo, "ls-files"], capture_output=True, text=True, check=True).stdout.split("\n")
     files = sorted([f for f in files if f], key=lambda f: (rank(f), f))
     left_out, chunks, hits, used = [], [], [], 0
@@ -48,6 +46,10 @@ def main():
             left_out.append(f + " (name)")
             continue
         p = os.path.join(repo, f)
+        # a symlink could point outside the repository (private notes): never follow it
+        if os.path.islink(p) or not os.path.realpath(p).startswith(root + os.sep):
+            left_out.append(f + " (symlink or outside the repository)")
+            continue
         try:
             data = open(p, "rb").read()
         except OSError:
