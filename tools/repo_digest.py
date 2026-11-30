@@ -27,6 +27,10 @@ SECRET = [
 PRIORITY = [r"^readme", r"^(docs?|doc)/", r"^(agents|claude|policy|intent|spec|goals|context)\.md$", r"\.md$", r"^[^/]+$", r"."]
 
 
+def rp(path):
+    return redact(path)[0]
+
+
 def rank(path):
     for i, p in enumerate(PRIORITY):
         if re.search(p, path, re.I):
@@ -52,37 +56,39 @@ def main():
                 break
             out.append(ln); n += len(ln) + 1
         return out
-    tree = "\n".join(clip(files, cap * 15 // 100))
+    tree = "\n".join(clip([rp(f) for f in files], cap * 15 // 100))
     reserve = 2000 + len(tree) + cap * 5 // 100
     for f in files:
         if SKIP_NAME.search(f) or SKIP_EXT.search(f):
-            left_out.append(f + " (name)")
+            left_out.append(rp(f) + " (name)")
             continue
         p = os.path.join(repo, f)
         # a symlink could point outside the repository (private notes): never follow it
         if os.path.islink(p) or not os.path.realpath(p).startswith(root + os.sep):
-            left_out.append(f + " (symlink or outside the repository)")
+            left_out.append(rp(f) + " (symlink or outside the repository)")
             continue
         try:
             data = open(p, "rb").read()
         except OSError:
             continue
         if b"\0" in data or len(data) > 30000:
-            left_out.append(f + " (binary or big)")
+            left_out.append(rp(f) + " (binary or big)")
             continue
-        text, found = redact(data.decode("utf-8", "replace"))
-        for k, n in found.items():
-            redacted[k] = redacted.get(k, 0) + n
-        fh = [f"{f}:{n} {name}" for n, line in enumerate(text.split("\n"), 1) for name, rx in SECRET if rx.search(line)]
+        original = data.decode("utf-8", "replace")
+        # scan the ORIGINAL text first: a substitution must never hide a secret from the scan
+        fh = [f"{f}:{n} {name}" for n, line in enumerate(original.split("\n"), 1) for name, rx in SECRET if rx.search(line)]
         if fh:  # a file with a secret-like line is left out whole; the digest itself stays scan-clean
             hits.extend(fh)
-            left_out.append(f + " (secret-pattern hit, file left out)")
+            left_out.append(rp(f) + " (secret-pattern hit, file left out)")
             continue
+        text, found = redact(original)
+        for k, n in found.items():
+            redacted[k] = redacted.get(k, 0) + n
         if used + len(text) + len(f) + 20 + reserve > cap:
-            left_out.append(f + " (over size cap)")
+            left_out.append(rp(f) + " (over size cap)")
             continue
         used += len(text) + len(f) + 20
-        chunks.append(f"=== FILE {f} ===\n{text.rstrip()}\n")
+        chunks.append(f"=== FILE {rp(f)} ===\n{text.rstrip()}\n")
     if hits:
         print(f"secret scan: {len(hits)} line(s) in files left out of the digest (file:line only, never the value):", file=sys.stderr)
         for h in hits:
