@@ -43,81 +43,73 @@ By default, three workers each do one small step.
 Each worker writes back what it saw.
 
 12
-00:00:43,611 --> 00:00:47,067
-In our lab, the target is one practice copy, running alone.
+00:00:43,611 --> 00:00:46,661
+In our lab, the target is one named practice copy.
 
 13
-00:00:47,667 --> 00:00:50,440
+00:00:47,261 --> 00:00:50,035
 Results go back to the planner, and the loop repeats.
 
 14
-00:00:51,040 --> 00:00:54,112
+00:00:50,635 --> 00:00:53,707
 The only stop for a running task is its time budget.
 
 15
-00:00:54,712 --> 00:00:56,632
+00:00:54,307 --> 00:00:56,227
 A task can be paused or resumed.
 
 16
-00:00:57,232 --> 00:01:02,949
+00:00:56,827 --> 00:01:02,544
 In November 2026, the FBI warned that criminals used it in real attacks.
 
 17
-00:01:03,549 --> 00:01:06,557
-A running task stops only when its time budget ends.
+00:01:03,144 --> 00:01:07,816
+ARTEX is dual use: the same engine can help defenders, or hurt victims.
 
 18
-00:01:07,157 --> 00:01:09,611
-So we keep it sealed, and never in the open.
+00:01:08,416 --> 00:01:13,045
+That is why our lab only runs it sealed, against a copy we built ourselves.
 
 19
-00:01:10,211 --> 00:01:13,987
-Criminals used it in real attacks, so we treat it as dangerous.
-
-20
-00:01:14,587 --> 00:01:19,941
+00:01:13,645 --> 00:01:19,000
 Our lab builds it from a frozen copy of the source. We never download a ready-made image.
 
-21
-00:01:20,541 --> 00:01:24,168
+20
+00:01:19,600 --> 00:01:23,227
 Our lab makes the console reachable only from the same machine.
 
-22
-00:01:24,768 --> 00:01:29,355
+21
+00:01:23,827 --> 00:01:28,413
 Our lab lets the engine reach only the brain, and gives the target no internet.
 
-23
-00:01:29,955 --> 00:01:32,664
+22
+00:01:29,013 --> 00:01:31,723
 Our lab runs one named practice target per run.
 
-24
-00:01:33,264 --> 00:01:37,787
-The console is reachable only from the same machine, so no one else gets in.
-
-25
-00:01:38,387 --> 00:01:42,120
+23
+00:01:32,323 --> 00:01:36,056
 One safe run: scope locked, look around, try the weak spot.
 
-26
-00:01:42,720 --> 00:01:46,560
+24
+00:01:36,656 --> 00:01:40,496
 Proof recorded, then a rescan of the fixed copy says negative.
 
-27
-00:01:47,160 --> 00:01:49,293
+25
+00:01:41,096 --> 00:01:43,229
 Then the whole run is torn down to zero.
 
-28
-00:01:49,893 --> 00:01:53,072
+26
+00:01:43,829 --> 00:01:47,008
 A script checks the proof, then a human checks the evidence.
 
+27
+00:01:47,608 --> 00:01:51,789
+One. ARTEX is just the engine. The safety comes from the lab around it.
+
+28
+00:01:52,389 --> 00:01:58,555
+Two. A finding is a lead until it is proven. The fix is not done until a rescan says negative.
+
 29
-00:01:53,672 --> 00:01:56,936
-ARTEX is just the engine. Safety comes from the lab.
-
-30
-00:01:57,536 --> 00:01:59,776
-A finding is a lead until proven.
-
-31
-00:02:00,376 --> 00:02:01,656
-So we keep it sealed.
+00:01:59,155 --> 00:02:04,595
+Three. Because criminals used it, we keep it sealed: our own target, no internet, full evidence.
