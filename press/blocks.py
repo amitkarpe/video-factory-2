@@ -316,7 +316,7 @@ def code(scene, data, cues, kicker=""):
             hl_bar = f'<div id="hb{N}_{i}" style="position:absolute;left:160px;top:{y - 4}px;width:6px;height:{line_h}px;background:var(--gold);opacity:0"></div>'
         items_html.append(
             f'{hl_bg}{hl_bar}'
-            f'<div id="cl{N}_{i}" style="position:absolute;left:184px;top:{y}px;width:1632px;font-family:Menlo,monospace;font-size:44px;line-height:{line_h}px;color:#fff;opacity:0">'
+            f'<div id="cl{N}_{i}" style="position:absolute;left:184px;top:{y}px;width:1632px;font-family:Menlo,monospace;font-size:44px;line-height:{line_h}px;white-space:pre;color:#fff;opacity:0">'
             f'<span style="color:var(--soft);margin-right:24px">{i + 1}</span><span>{_esc(ln)}</span></div>'
         )
     if note:
