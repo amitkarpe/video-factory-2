@@ -1,0 +1,143 @@
+{
+  "title": "sarvam-mcp in two minutes",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0
+  },
+  "lead_in": 1.0,
+  "gap": 0.5,
+  "tail": 1.0,
+  "lines": [
+    {"id": "s1a", "say": "sarvam-mcp is an official MCP server built for Sarvam APIs today."},
+    {"id": "s1b", "say": "It exposes Sarvam APIs as tools for MCP-aware clients everywhere."},
+    {"id": "s1c", "say": "Those clients include desktop apps and code editors."},
+    {"id": "s1d", "say": "This film shows what it does and how to start using it today."},
+    {"id": "s1e", "say": "It is a cross-platform Python package for developers everywhere."},
+    {"id": "s1f", "say": "No API key is required up front to start now."},
+    {"id": "s2a", "say": "It exposes every public Sarvam API as MCP tools now."},
+    {"id": "s2b", "say": "The server exposes 27 tools across two clean namespaces."},
+    {"id": "s2c", "say": "Runtime tools call Sarvam APIs now."},
+    {"id": "s2d", "say": "Builder tools help you write code using Sarvam."},
+    {"id": "s2e", "say": "No API key is needed up front."},
+    {"id": "s2f", "say": "It runs on Python 3.11 or newer versions."},
+    {"id": "s3a", "say": "Cloning the repository is the last option."},
+    {"id": "s3b", "say": "Prefer pip, uvx, or the one-line installer instead of cloning."},
+    {"id": "s3c", "say": "Point your MCP client at the sarvam-mcp entry point now."},
+    {"id": "s3d", "say": "The API key is saved under your user home directory."},
+    {"id": "s3e", "say": "Every tool module exports a register function."},
+    {"id": "s4a", "say": "Here are the counts that matter."},
+    {"id": "s4b", "say": "9 of 11 atomic tools were verified live end to end against the API."},
+    {"id": "s4c", "say": "All 35 unit tests still pass."},
+    {"id": "s4d", "say": "Licensed under MIT, copyright 2026 Sarvam AI."},
+    {"id": "s4e", "say": "Audio uses a sarvam:// resource URI scheme."},
+    {"id": "s5a", "say": "Local artifacts are ignored by git by default now."},
+    {"id": "s5b", "say": "Here are a few lines from the ignore file."},
+    {"id": "s5c", "say": "Keep those patterns so private files stay out."},
+    {"id": "s5d", "say": "Registry holds shared tool context for tools."},
+    {"id": "s5e", "say": "Tool modules export a register function."},
+    {"id": "s6a", "say": "Install using pip, uvx, or the installer today."},
+    {"id": "s6b", "say": "Configure the client entry point next."},
+    {"id": "s6c", "say": "The API key is saved under user home."},
+    {"id": "s6d", "say": "Run pytest before committing changes."},
+    {"id": "s6e", "say": "The ignore file keeps local artifacts out."},
+    {"id": "s7a", "say": "A new person points the client at sarvam-mcp."},
+    {"id": "s7b", "say": "Then they install with pip or uvx quickly."},
+    {"id": "s7c", "say": "They set the key when the first tool runs in the client."},
+    {"id": "s7d", "say": "They run pytest before committing changes."}
+  ],
+  "scenes": [
+    {
+      "block": "bigtext",
+      "kicker": "What it is",
+      "lines": ["s1a", "s1b", "s1c", "s1d", "s1e", "s1f"],
+      "data": {
+        "head": "sarvam-mcp server",
+        "sub": "MCP tools for Sarvam APIs",
+        "tag": "Indic AI for MCP clients"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Main parts",
+      "lines": ["s2a", "s2b", "s2c", "s2d", "s2e", "s2f"],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {"h": "Runtime tools", "b": "Call Sarvam APIs now"},
+          {"h": "Builder tools", "b": "Help write code using Sarvam"},
+          {"h": "No key up front", "b": "Asked at first tool use"},
+          {"h": "Python 3.11+", "b": "Cross-platform package"}
+        ]
+      }
+    },
+    {
+      "block": "flow",
+      "kicker": "How to start",
+      "lines": ["s3a", "s3b", "s3c", "s3d", "s3e"],
+      "data": {
+        "nodes": [
+          {"t": "Clone", "s": "last resort only"},
+          {"t": "Install", "s": "pip or uvx"},
+          {"t": "Configure", "s": "entry point"},
+          {"t": "Ready", "s": "key saved later"}
+        ],
+        "back": "start to ready",
+        "notes": [
+          "No API key up front",
+          "Key saved in your home folder"
+        ]
+      }
+    },
+    {
+      "block": "chart",
+      "kicker": "Numbers",
+      "lines": ["s4a", "s4b", "s4c", "s4d", "s4e"],
+      "data": {
+        "title": "Sarvam MCP in numbers",
+        "unit": "count",
+        "bars": [
+          {"label": "Verified tools", "value": 9},
+          {"label": "Atomic tools", "value": 11},
+          {"label": "Total tools", "value": 27},
+          {"label": "Unit tests", "value": 35}
+        ],
+        "note": "Counts from the README and tests"
+      }
+    },
+    {
+      "block": "code",
+      "kicker": "Ignore file",
+      "lines": ["s5a", "s5b", "s5c", "s5d", "s5e"],
+      "data": {
+        "file": ".gitignore",
+        "lines": [".sarvam-mcp-out/", "*.wav", "*.mp3", ".env"],
+        "hl": [1],
+        "note": "Local artifacts are ignored by git"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Rules",
+      "lines": ["s6a", "s6b", "s6c", "s6d", "s6e"],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {"h": "Install", "b": "Prefer pip, uvx, or installer"},
+          {"h": "Entry point", "b": "Point client at sarvam-mcp"},
+          {"h": "API key", "b": "Saved under user home"},
+          {"h": "Tests", "b": "Run pytest before committing"}
+        ]
+      }
+    },
+    {
+      "block": "bigtext",
+      "kicker": "First step",
+      "lines": ["s7a", "s7b", "s7c", "s7d"],
+      "data": {
+        "head": "Start here",
+        "sub": "Read README, then install",
+        "tag": "First step for newcomers"
+      }
+    }
+  ]
+}

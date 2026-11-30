@@ -38,7 +38,7 @@ def main():
     a = ap.parse_args()
     repo, out, cap = a.repo, a.out, a.max_bytes
     root = os.path.realpath(repo)
-    files = subprocess.run(["git", "-C", repo, "ls-files"], capture_output=True, text=True, check=True).stdout.split("\n")
+    files = subprocess.run(["git", "-C", repo, "ls-files", "-z"], capture_output=True, text=True, check=True).stdout.split("\0")
     files = sorted([f for f in files if f], key=lambda f: (rank(f), f))
     left_out, chunks, hits, used = [], [], [], 0
     # the whole output must fit in cap: file list (at most 15%) and left-out list (at most 5%) are cut, headers count
