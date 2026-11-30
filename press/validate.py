@@ -47,12 +47,13 @@ for n, s in enumerate(sc, 1):
         if not a <= len(cs) <= z: err(f"{w}: {len(cs)} cards; need {a} to {z}")
         for i, c in enumerate(cs, 1):
             s_ok(c.get("h"), spc["stack_max_h"] if d.get("layout") == "stack" else mc["h"], f"{w} card {i} h")
-            if c.get("b"): s_ok(c["b"], mc["b"], f"{w} card {i} b")
+            if c.get("b"): s_ok(c["b"], mc["b"] if d.get("layout") == "stack" else spc["grid_max_b"], f"{w} card {i} b")
     elif b == "flow":
         ns = d.get("nodes", []); a, z = spc["list_len"]
         if not a <= len(ns) <= z: err(f"{w}: {len(ns)} nodes; need {a} to {z}")
         for i, c in enumerate(ns, 1):
             s_ok(c.get("t"), mc["t"], f"{w} node {i} t")
+            if any(len(x) > 10 for x in str(c.get("t", "")).split()): err(f"{w} node {i} t: a word is longer than 10 characters (it will not fit the box)")
             if c.get("s"): s_ok(c["s"], mc["s"], f"{w} node {i} s")
         if len(d.get("notes", [])) > spc["notes_max"]: err(f"{w}: at most {spc['notes_max']} notes")
         for i, t in enumerate(d.get("notes", []), 1): s_ok(t, mc["note"], f"{w} note {i}")

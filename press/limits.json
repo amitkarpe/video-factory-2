@@ -4,7 +4,7 @@
   "forbidden_words": ["claude", "anthropic", "openai", "opencode", "kokoro", "hyperframes", "gsap", "deepseek", "mimo", "beam-free", "gpt", "chatgpt", "gemini", "llm"],
   "blocks": {
     "bigtext": {"items": ["head", "sub", "tag"], "required": ["head"], "max_chars": {"head": 48, "sub": 70, "tag": 40}},
-    "cards":   {"list": "cards", "list_len": [2, 4], "max_chars": {"h": 60, "b": 90}, "stack_max_h": 90, "layouts": ["grid", "stack"]},
+    "cards":   {"list": "cards", "list_len": [2, 4], "max_chars": {"h": 24, "b": 60}, "stack_max_h": 44, "grid_max_b": 45, "layouts": ["grid", "stack"]},
     "flow":    {"list": "nodes", "list_len": [3, 4], "max_chars": {"t": 22, "s": 28, "note": 46, "back": 40}, "notes_max": 3},
     "chart":   {"list": "bars", "list_len": [3, 6], "max_chars": {"title": 50, "unit": 12, "label": 22, "note": 70}},
     "code":    {"list": "lines", "list_len": [4, 8], "max_chars": {"file": 40, "line": 54, "note": 60}},

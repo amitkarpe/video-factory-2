@@ -129,10 +129,10 @@ def cards(scene, data, cues, kicker=""):
             y = 150 + i * (h + 24)
             htext = c.get("h", "")
             btext = c.get("b", "")
-            b_html = f'<div class="b" style="font-size:44px">{_esc(btext)}</div>' if btext else ""
+            b_html = f'<div class="b" style="font-size:40px">{_esc(btext)}</div>' if btext else ""
             items_html.append(
                 f'<div id="card{N}_{i}" class="card" style="left:160px;top:{y}px;width:1680px;height:{h}px;opacity:0;display:flex;flex-direction:column;justify-content:center">'
-                f'<div class="h" style="font-size:56px">{_esc(htext)}</div>{b_html}</div>'
+                f'<div class="h" style="font-size:52px">{_esc(htext)}</div>{b_html}</div>'
             )
             gsap.append(f'fin("#card{N}_{i}", {_fmt(cues[i])}, .5, 30);')
     html = (
