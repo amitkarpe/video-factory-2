@@ -41,6 +41,17 @@ def main():
     files = subprocess.run(["git", "-C", repo, "ls-files"], capture_output=True, text=True, check=True).stdout.split("\n")
     files = sorted([f for f in files if f], key=lambda f: (rank(f), f))
     left_out, chunks, hits, used = [], [], [], 0
+    # the whole output must fit in cap: file list (at most 15%) and left-out list (at most 5%) are cut, headers count
+    def clip(lines, limit):
+        out, n = [], 0
+        for ln in lines:
+            if n + len(ln) + 1 > limit:
+                out.append(f"... ({len(lines) - len(out)} more)")
+                break
+            out.append(ln); n += len(ln) + 1
+        return out
+    tree = "\n".join(clip(files, cap * 15 // 100))
+    reserve = 2000 + len(tree) + cap * 5 // 100
     for f in files:
         if SKIP_NAME.search(f) or SKIP_EXT.search(f):
             left_out.append(f + " (name)")
@@ -62,10 +73,10 @@ def main():
             for name, rx in SECRET:
                 if rx.search(line):
                     hits.append(f"{f}:{n} {name}")
-        if used + len(text) > cap:
+        if used + len(text) + len(f) + 20 + reserve > cap:
             left_out.append(f + " (over size cap)")
             continue
-        used += len(text)
+        used += len(text) + len(f) + 20
         chunks.append(f"=== FILE {f} ===\n{text.rstrip()}\n")
     if hits:
         print("SECRET SCAN NOT CLEAN (no digest written):", file=sys.stderr)
@@ -73,7 +84,7 @@ def main():
             print("  " + h, file=sys.stderr)
         sys.exit(2)
     head = subprocess.run(["git", "-C", repo, "log", "-1", "--format=%h %ad", "--date=short"], capture_output=True, text=True).stdout.strip()
-    tree = "\n".join(files)
+    left_out = clip(left_out, cap * 5 // 100)
     body = f"# DIGEST of {os.path.basename(os.path.abspath(repo))} (last commit {head})\n\n## File list ({len(files)} tracked files)\n{tree}\n\n## Left out\n" + ("\n".join(left_out) or "none") + "\n\n## Files\n\n" + "\n".join(chunks)
     open(out, "w").write(body)
     print(f"digest ok: {len(chunks)} files, {used} bytes of text, {len(left_out)} left out, secret scan clean -> {out}")
