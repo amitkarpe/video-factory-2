@@ -7,7 +7,8 @@ It records the goal; it grants no authority (`POLICY.md` does).
 
 | # | Goal | Issue | State |
 |---|---|---|---|
-| 1 | Make the ARTEX explainer with free OpenCode workers and compare the two factories | [#1](https://github.com/amitkarpe/video-factory-2/issues/1) | active (M3 and M4 done; M5 waiting) |
+| 1 | Make the ARTEX explainer with free OpenCode workers and compare the two factories | [#1](https://github.com/amitkarpe/video-factory-2/issues/1) | **done** (blind vote 30 Nov 2026: Studio kept, Press "very close") |
+| 2 | **Press: repo in, film out.** Frozen scene blocks, free models fill data and words | [#4](https://github.com/amitkarpe/video-factory-2/issues/4) | **active** (approved by Amit, 30 Nov 2026 about 18:35 SGT) |
 
 Accepted: Amit, 30 Nov 2026, about 13:20 to 13:28 SGT, on question cards, every choice the recommended one. The card choices are in Issue 1, "Amit's decisions". No exact quote of Amit is on record.
 
@@ -19,7 +20,19 @@ Accepted: Amit, 30 Nov 2026, about 13:20 to 13:28 SGT, on question cards, every 
 | M2 | Facts and brief | Chief of staff | Approved fact sheet and brief on Issue 1. **No video work before this** | done (approved by the chief of staff) |
 | M3 | First video, 90 minutes | VF2 + free OpenCode workers | MP4 and sources: `film/first.mp4` at 15:22 SGT (24 min) | done |
 | M4 | Check and fix, 30 minutes | VF2 + a separate checker worker | Same check list, honest report: [`notes/run-record.md`](notes/run-record.md); `film/fixed.mp4` at 15:36 SGT | done |
-| M5 | Blind vote and one-page result | Chief of staff, Amit | Amit's vote, result page | waiting |
+| M5 | Blind vote and one-page result | Chief of staff, Amit | Amit's vote, result page (Issue 1, 18:30 SGT) | done |
+
+## Goal 2 milestones (Issue 4)
+
+| M | What | Proof | State |
+|---|---|---|---|
+| M1 | Freeze the scene blocks from Goal 1 into reusable templates | Templates in `press/`, `hyperframes check` 0 errors | in progress |
+| M2 | Repo to facts: read a repository, make a fact sheet and a script | Fact sheet with sources; the manager checks the facts | not started |
+| M3 | One command: repo in, film out | One MP4 from a repo the manager picks (`repo-starter`) | not started |
+| M4 | Second repo, plus the free-limit fallback proven | Second MP4 (`local-hub`); run record with model, OK %, limits, cost | not started |
+| M5 | Amit watches one film | His word on Issue 4 | not started |
+
+Accept when two films from two different repositories pass the checks, each takes under 60 minutes, OpenCode cost is 0, and the result is in `notes/` and here. Model order: `opencode/beam-free`, `opencode/hy4-flash-free`, then `opencode/deepseek-v4.1-flash-free` or `opencode/mimo-v2.6-flash-free` after their limit resets (about 08:30 SGT, 1 Dec 2026).
 
 ## Questions for the owner
 
@@ -29,3 +42,4 @@ Accepted: Amit, 30 Nov 2026, about 13:20 to 13:28 SGT, on question cards, every 
 
 - 30 Nov 2026, 13:41 SGT: M1 files written; limits and check script proven (see `docs/M1-PROOF.md`). PR next.
 - 30 Nov 2026, 15:36 SGT: first video (15:22) and fixed video (15:36) made, 126.6 s, cost 0 on every reported run. Run record: `notes/run-record.md`. Next: the chief of staff makes the blind labels (M5).
+- 30 Nov 2026, 18:35 SGT: Goal 1 done (Amit's blind vote: Studio kept, Press very close). Goal 2 (Press) approved by Amit; started 18:38 SGT.

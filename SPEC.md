@@ -45,3 +45,9 @@ M1 Setup (this PR) · M2 Facts and brief (chief of staff) · M3 First video · M
 ## Acceptance
 
 Issue 1, "Done when". If free models stop working first, the goal stops and records that as the result.
+
+## Goal 2: Press, repo in, film out ([Issue 4](https://github.com/amitkarpe/video-factory-2/issues/4))
+
+- **MUST:** one command takes one repository and makes a 105 to 135 s, 1920x1080, light 2D MP4 with Kokoro voice, hard captions and no tool or model names on screen. Free models only write data and words (a fact sheet, a script, a scene spec in JSON); the scene blocks are frozen templates in `press/`.
+- **Accept:** two films from two different repositories pass the Goal 1 check list (`tools/check_video.py`, `hyperframes check`, a reviewer on the contact sheet, a numeric layout check, a facts check against the repo), each takes under 60 minutes, OpenCode cost is 0, and the run record is in `notes/` and `GOALS.md`. The free-limit fallback order is proven in a real run.
+- Milestones M1 to M5 are in `GOALS.md`. Authority is in `POLICY.md`.

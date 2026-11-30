@@ -17,8 +17,9 @@ Status: ACTIVE, accepted by Amit, 30 Nov 2026 (about 13:20 to 13:28 SGT, questio
 | Read anything in scope | Read-only |
 | Local setup, builds, renders and checks | This repo, its worktrees, `~/.AGENTS-temp/video-factory-2/` |
 | Branches, commits, PRs and Issues in this repo | No force push. No bypass of a platform control |
-| Merge this repo's own PRs inside Goal 1 | After the repo checks and the kit review rules pass at the exact head ([`factory/FACTORY.md`](factory/FACTORY.md)). Set by Issue 1, M1 |
-| Run OpenCode workers (up to 3 at once) | Only `opencode/deepseek-v4.1-flash-free`, then `opencode/mimo-v2.6-flash-free`, `opencode/hy4-flash-free`, `opencode/beam-free`. Each still listed as free. Pass `--model` every time |
+| Merge this repo's own PRs inside Goals 1 and 2 | After the repo checks and the kit review rules pass at the exact head ([`factory/FACTORY.md`](factory/FACTORY.md)). Set by Issue 1, M1; extended to Goal 2 by Amit's approval of Issue 4 (30 Nov 2026, about 18:35 SGT) |
+| Run OpenCode workers (up to 3 at once) | Only `opencode/deepseek-v4.1-flash-free`, `opencode/mimo-v2.6-flash-free`, `opencode/hy4-flash-free`, `opencode/beam-free`. Each still listed as free. Pass `--model` every time. **Goal 2 order** (Issue 4): `beam-free`, `hy4-flash-free`, then deepseek or mimo after their limit resets (about 08:30 SGT, 1 Dec 2026) |
+| Read a repository for Press (Goal 2) | Only the repository the manager picks, as a bounded text digest with secret files left out and a secret-pattern scan that must be clean. Repo content goes to free OpenCode models only |
 | Free local voice | Kokoro on this Mac |
 
 ## Needs the owner's word (through the chief of staff)
@@ -39,9 +40,9 @@ Any cost above 0. A paid model. A new account or login. Anything public (publish
 
 ## How we work
 
-- Stop at once if any OpenCode run reports a cost above 0. Write it on Issue 1. Never switch to a paid model.
+- Stop at once if any OpenCode run reports a cost above 0. Write it on the active Goal's Issue (Issue 1, then Issue 4 for Goal 2). Never switch to a paid model.
 - Workers write files in their own worktree and report. They do not push, open PRs or merge. The manager does.
-- Questions and milestone notes go on Issue 1, short, with the identity header and the time in SGT.
+- Questions and milestone notes go on the active Goal's Issue (Issue 4 for Goal 2), short, with the identity header and the time in SGT.
 - Escalate one specific decision after all useful in-scope work is done.
 
 ## Stop gates
