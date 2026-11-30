@@ -9,3 +9,11 @@ __pycache__/
 .terraform/
 .AGENTS-temp/
 tmp/
+
+# Video factory: tools and private deliverables (films stay private; sources in Git, MP4/WAV never)
+.hyperframes/
+.venv/
+*.mp4
+*.mov
+*.wav
+**/assets/gsap.min.js

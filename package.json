@@ -1,0 +1,15 @@
+{
+  "name": "video-factory-2",
+  "private": true,
+  "type": "module",
+  "description": "Teaching films made by free OpenCode workers; one pinned HyperFrames + GSAP toolchain (versions copied from amitkarpe/video-factory 5f4bfd2)",
+  "scripts": {
+    "check": "npx --no-install hyperframes check",
+    "render": "npx --no-install hyperframes render"
+  },
+  "dependencies": {
+    "gsap": "3.15.0",
+    "hyperframes": "0.9.20",
+    "playwright-core": "1.64.1"
+  }
+}

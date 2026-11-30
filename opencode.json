@@ -1,0 +1,88 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "~/git/manager/kit/FACTORY.md",
+    "factory/FACTORY.md"
+  ],
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "small_model": "opencode/deepseek-v4.1-flash-free",
+  "enabled_providers": [
+    "opencode"
+  ],
+  "share": "disabled",
+  "experimental": {
+    "video_generate": false
+  },
+  "permissions": [
+    {
+      "action": "generate_image",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "generate_video",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "subagent",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "task",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "websearch",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "execute",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "question",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "skill",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "automation_*",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "opencode_*",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "opencode_worktree_remove",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "worktree_remove",
+      "resource": "*",
+      "effect": "deny"
+    }
+  ]
+}
