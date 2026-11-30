@@ -27,8 +27,18 @@ SECRET = [
 PRIORITY = [r"^readme", r"^(docs?|doc)/", r"^(agents|claude|policy|intent|spec|goals|context)\.md$", r"\.md$", r"^[^/]+$", r"."]
 
 
+SAFE = {}
+
+
 def rp(path):
-    return redact(path)[0]
+    """Redacted file name, unique per file (two files that differ only in a private detail get " [2]")."""
+    if path not in SAFE:
+        name, k = redact(path)[0], 2
+        base = name
+        while name in SAFE.values():
+            name, k = f"{base} [{k}]", k + 1
+        SAFE[path] = name
+    return SAFE[path]
 
 
 def rank(path):
