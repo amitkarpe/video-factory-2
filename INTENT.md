@@ -1,45 +1,41 @@
 # Intent
 
-Status: `<DRAFT | READY_FOR_REVIEW | ACCEPTED>`
-Accepted by: `<owner>`, `<date>`, `<link to the acceptance in chat, Issue or PR>`, revision `<commit SHA>`
-
-The enduring why and what of this repository, in the owner's words. Only the
-owner accepts or changes it. `INIT.md` writes the first version. Change-level
-intent lives in the owning Issue, or in `intent/<change>/` when it needs its
-own record. Intent does not grant authority; `POLICY.md` does.
+Status: `ACCEPTED` (for Goal 1)
+Accepted by: Amit, 30 Nov 2026, about 13:20 to 13:28 SGT, on question cards; every choice was the recommended option. Record: [Issue 1](https://github.com/amitkarpe/video-factory-2/issues/1), "Amit's decisions". The agent wrote this file from that record.
 
 ## Why
 
-`<The problem or opportunity, in the owner's words. 2–4 lines.>`
+Amit wants to know if a new factory, with one manager and free OpenCode workers, can make good teaching videos while using very little Claude. A free model already made a clear 30-second code video for 0 cost, but it had faults the checker did not see: labels crossed their boxes, and all five scene changes went nearly blank for about 0.3 s.
 
 ## What
 
-`<The outcome this repository owns. What a user can do when it works.>`
+A private factory for short teaching videos. One Claude manager (Sonnet 5.5) plans, checks and records. Free OpenCode workers build. Goal 1 tests it: make "How ARTEX works" for juniors and interns and compare it, blind, with Factory 1's video made from the same facts.
 
 ## Who
 
-`<Who uses, operates, reviews or benefits from it.>`
+Amit (owner, votes on A or B). The chief of staff (briefs both factories, makes the blind labels). Juniors and interns (the audience).
 
 ## Success and first demo
 
-- `<What the first useful demo shows>`
-- `<What proves it works repeatedly>`
+- One 105 to 135 s, 1920x1080, light 2D video with Kokoro voice and captions, made inside 90 minutes plus one 30-minute fix round.
+- Amit votes A or B without knowing who made which. A one-page result then shows quality, faults, time, cost and Claude use for both.
 
 ## Phases
 
 | Phase | Outcome | State |
 |---|---|---|
-| 1 | `<first useful outcome>` | `<next / active / done>` |
-| Later | `<vision only: allow for it in the design, do not build yet>` | vision |
+| 1 | Goal 1: the ARTEX comparison (M1 to M5) | active |
+| Later | More films, if Goal 1 says this factory is worth it | vision |
 
 ## Non-goals
 
-- `<What this repository will not do>`
+- Publishing or uploading any film. Paid models. Image or video generators. Deleting or merging Factory 1.
+- Step-by-step attack instructions in the video.
 
 ## Constraints
 
-`<PERSONAL or WORK; environment (LAB, DEV, PROD); cost; data; publication; technology.>`
+PERSONAL, local Mac only. Private repo and private videos. Cost must stay 0. Free OpenCode models only; if they stop working, the goal stops and that is the result.
 
 ## Owner's words
 
-> `<Keep important phrases exactly as the owner said them.>`
+No exact quote is on record. The chief of staff's summary of Amit's aim is in Issue 1, "Why": find out if a new factory, with one manager and OpenCode workers, can make good teaching videos while using very little Claude.

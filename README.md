@@ -1,45 +1,19 @@
-# <Project Name>
+# video-factory-2
 
-One sentence explaining the problem this repository solves.
+A private factory for short teaching videos. One Claude manager plans, checks and records. Free OpenCode workers build. Goal 1 compares it, blind, with Factory 1 on "How ARTEX works" ([Issue 1](https://github.com/amitkarpe/video-factory-2/issues/1)).
 
-## Start Here
+## Start here
 
-For agents, `AGENTS.md` is the single entry point (Claude Code reaches it through `CLAUDE.md`). It carries a copy of the Amit core, so every agent, including cloud agents, knows how Amit works.
+| File | Job |
+|---|---|
+| `AGENTS.md` | Agent entry and read order (Claude reaches it through `CLAUDE.md`) |
+| `INTENT.md` | Why and what, accepted by Amit |
+| `POLICY.md` | The one authority: allowed, needs the owner's word, not allowed |
+| `SPEC.md` | Requirements and the check list |
+| `GOALS.md` | The live goal, milestones and progress |
+| `factory/FACTORY.md` | Manager, lanes, roles, test and merge |
+| `docs/M1-PROOF.md` | Proof that the worker limits and the check script work |
+| `tools/README.md` | The tools, and where each came from |
+| `opencode.json` | Worker limits (free models only, no generators, web, subagents or session controls) |
 
-| File | Job | Needed |
-|---|---|---|
-| `README.md` | What this is, for people | Always |
-| `AGENTS.md` | Agent entry: the Amit core, read order, rules | Always |
-| `CLAUDE.md` | One line: `@AGENTS.md`, so Claude Code loads it | Always |
-| `INTENT.md` | Why and what, accepted by the owner | Always |
-| `POLICY.md` | The one authority source: allowed, needs the owner's word, not allowed, stop gates | Always |
-| `SPEC.md` | Requirements and proof | Always |
-| `GOALS.md` | The live goal, plan, questions for the owner, progress | Always |
-| `ENV.md` | Runtime, tool and cloud facts | When needed |
-| `CONTEXT.md` | Current state for restart across many sessions | When needed |
-| `INIT.md` | One-time setup; moves to `docs/archive/` when done | New repos only |
-| `intent/` | Change-level intent records | When a change needs one |
-| `docs/` | Lifecycle (`docs/AI_NATIVE_SDLC.md`), cloud setup, runbooks, `docs/archive/` | On a trigger |
-
-For optional laptop-free deployment of a Codex Cloud app, see [Cloud-first quickstart](docs/CLOUD_FIRST_QUICKSTART.md). It is a reference workflow, not an extra approval or bootstrap gate.
-
-Cloudflare is an opt-in path: [six-file static starter](examples/cloudflare-static/README.md),
-[owner onboarding and new-project checklist](docs/CLOUDFLARE_WORKERS_ONBOARDING.md),
-and [release evidence / recovery receipt](docs/DEPLOYMENT_EVIDENCE.md). The template
-provisions nothing and carries no provider credentials or active root deployment config.
-Complete `INIT.md` first; the owner's `<app-name>.amitk.life` convention is optional
-for other owners. Use native Git Builds only after the one owner integration gate.
-
-Do not use this README as a second copy of the agent bootstrap policy.
-
-## Template Model
-
-One fact has one home. Authority lives only in `POLICY.md`; requirements in `SPEC.md`; the why in `INTENT.md`; the live work in `GOALS.md`. Files that are no longer used move to `docs/archive/`; nothing useful is deleted.
-
-The Amit core is written once, in the private `amitkarpe/agents` repository (`~/.agents/config/CORE.md`), and loads at every launch on his machines. `AGENTS.md` only points to it; never paste a copy, because a copy goes stale.
-
-Historical detail belongs in Git history, closed Issues/PRs, or `docs/history/` when needed — not in `CONTEXT.md`.
-
-Reusable cross-project policy belongs in the canonical `amitkarpe/agents` repository, read locally from `~/.agents/` (kept current at session start), and should normally be referenced rather than recopied here. Machine-specific facts belong in the active `~/.agents/host/HOST.md` when available.
-
-Preserve useful local knowledge. Context-loading economy means reading the right file at the right time, not deleting information.
+Check: `./ci.sh`. Private repo; films stay private.
