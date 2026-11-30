@@ -22,3 +22,17 @@ tmp/
 press/demo/audio/
 press/demo/assets/
 press/demo/sheet.jpg
+
+# Press runs: keep facts.md, spec.json, trace.md, RUN.md; never the digest (private repos), audio, video or generated pages
+runs/*/digest.md
+runs/*/audio/
+runs/*/assets/
+runs/*/index.html
+runs/*/sheet.jpg
+runs/*/*.log
+runs/*/nohup*.out
+runs/*/.runs.txt
+runs/*/timing.json
+runs/*/scenes.json
+runs/*/script.json
+runs/*/captions.srt

@@ -26,9 +26,9 @@ Accepted: Amit, 30 Nov 2026, about 13:20 to 13:28 SGT, on question cards, every 
 
 | M | What | Proof | State |
 |---|---|---|---|
-| M1 | Freeze the scene blocks from Goal 1 into reusable templates | Templates in `press/`, `hyperframes check` 0 errors | in progress |
-| M2 | Repo to facts: read a repository, make a fact sheet and a script | Fact sheet with sources; the manager checks the facts | not started |
-| M3 | One command: repo in, film out | One MP4 from a repo the manager picks (`repo-starter`) | not started |
+| M1 | Freeze the scene blocks from Goal 1 into reusable templates | Templates in `press/`, `hyperframes check` 0 errors | done: PR 7, 19:27 SGT (6 blocks, builder, validator, layout check) |
+| M2 | Repo to facts: read a repository, make a fact sheet and a script | Fact sheet with sources; the manager checks the facts | done 19:09 SGT: `runs/repo-starter/facts.md` (18 facts, quotes machine-checked; manager fixed 6 loose lines) |
+| M3 | One command: repo in, film out | One MP4 from a repo the manager picks (`repo-starter`) | done 19:18 SGT: `runs/repo-starter/film.mp4` (137.5 s, cost 0, about 40 min from the clock start); record `runs/repo-starter/RUN.md` |
 | M4 | Second repo, plus the free-limit fallback proven | Second MP4 (`local-hub`); run record with model, OK %, limits, cost | not started |
 | M5 | Amit watches one film | His word on Issue 4 | not started |
 
@@ -43,3 +43,4 @@ Accept when two films from two different repositories pass the checks, each take
 - 30 Nov 2026, 13:41 SGT: M1 files written; limits and check script proven (see `docs/M1-PROOF.md`). PR next.
 - 30 Nov 2026, 15:36 SGT: first video (15:22) and fixed video (15:36) made, 126.6 s, cost 0 on every reported run. Run record: `notes/run-record.md`. Next: the chief of staff makes the blind labels (M5).
 - 30 Nov 2026, 18:35 SGT: Goal 1 done (Amit's blind vote: Studio kept, Press very close). Goal 2 (Press) approved by Amit; started 18:38 SGT.
+- 30 Nov 2026, 19:30 SGT: Goal 2 M1 merged (PR 7), M2 and M3 done on `repo-starter` (film 1 ready 19:18, 137.5 s, OpenCode cost 0, all on `beam-free`). `tools/press.sh <repo> <slug>` is the one command. Next: film 2 on `local-hub` in one fresh run, with the free-limit fallback proven (M4).

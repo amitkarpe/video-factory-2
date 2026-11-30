@@ -1,0 +1,150 @@
+{
+  "title": "repo-starter in two minutes",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0
+  },
+  "lead_in": 1.0,
+  "gap": 0.5,
+  "tail": 1.0,
+  "lines": [
+    {"id": "s1a", "say": "repo-starter is a template repository for new software projects."},
+    {"id": "s1b", "say": "New projects are created from this repository template."},
+    {"id": "s1c", "say": "It gives each new project the same shared set of files."},
+    {"id": "s1d", "say": "Those files hold intent, policy, spec, goals, and context."},
+    {"id": "s1e", "say": "It is a starting point, not a finished product."},
+    {"id": "s1f", "say": "This film shows what it contains and how to start using it."},
+    {"id": "s2a", "say": "AGENTS.md is the single entry point for every agent."},
+    {"id": "s2b", "say": "POLICY.md is the one source of authority in the project."},
+    {"id": "s2c", "say": "SPEC.md holds requirements, but it grants no authority."},
+    {"id": "s2d", "say": "GOALS.md tracks live work, yet it grants no authority."},
+    {"id": "s2e", "say": "INTENT.md records why and what, accepted by the owner."},
+    {"id": "s2f", "say": "The coding assistant loads all rules from the AGENTS.md file."},
+    {"id": "s3a", "say": "The template starts unconfigured and not yet initialized."},
+    {"id": "s3b", "say": "First, run the short INIT.md interview with the owner."},
+    {"id": "s3c", "say": "Then update project identity, policy, spec, and the first milestone."},
+    {"id": "s3d", "say": "Agents read the files in a set order when starting."},
+    {"id": "s3e", "say": "After that, the project is ready for real work."},
+    {"id": "s4a", "say": "The template ignores local and temporary files by default."},
+    {"id": "s4b", "say": "Secrets and logs stay out of the repository always."},
+    {"id": "s4c", "say": "Here are a few lines from the ignore file."},
+    {"id": "s4d", "say": "Keep those patterns so private files never leak out."},
+    {"id": "s4e", "say": "Secrets, tokens, and keys never go into Git."},
+    {"id": "s5a", "say": "Before init, the template has no project identity at all."},
+    {"id": "s5b", "say": "Context status begins as not initialized in the template."},
+    {"id": "s5c", "say": "After the interview, identity and files are filled in."},
+    {"id": "s5d", "say": "The README purpose and the first milestone are then set."},
+    {"id": "s5e", "say": "Cloudflare is an opt-in path, not a default choice."},
+    {"id": "s6a", "say": "Agents may draft intent, but they never accept it."},
+    {"id": "s6b", "say": "Only the owner accepts intent."},
+    {"id": "s6c", "say": "Squash-merge needs repository authority to proceed safely."},
+    {"id": "s6d", "say": "Release evidence is recorded in a receipt for review."},
+    {"id": "s6e", "say": "The asset allowlist keeps credentials out of public files."},
+    {"id": "s7a", "say": "A new person reads AGENTS.md first of all."},
+    {"id": "s7b", "say": "Then they run the INIT.md interview to set identity."},
+    {"id": "s7c", "say": "They update the policy, spec, and first milestone."},
+    {"id": "s7d", "say": "That is the first useful step for every newcomer."}
+  ],
+  "scenes": [
+    {
+      "block": "bigtext",
+      "kicker": "What it is",
+      "lines": ["s1a", "s1b", "s1c", "s1d", "s1e", "s1f"],
+      "data": {
+        "head": "repo-starter template",
+        "sub": "A starting point for new projects",
+        "tag": "Files, rules, and a clear start"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Main files",
+      "lines": ["s2a", "s2b", "s2c", "s2d", "s2e", "s2f"],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {"h": "AGENTS.md", "b": "Single entry point for every agent"},
+          {"h": "POLICY.md", "b": "One source of authority"},
+          {"h": "SPEC.md", "b": "Requirements, no authority"},
+          {"h": "GOALS.md", "b": "Live work, no authority"}
+        ]
+      }
+    },
+    {
+      "block": "flow",
+      "kicker": "How to start",
+      "lines": ["s3a", "s3b", "s3c", "s3d", "s3e"],
+      "data": {
+        "nodes": [
+          {"t": "Blank"},
+          {"t": "Interview", "s": "run INIT.md"},
+          {"t": "Update files", "s": "identity and policy"},
+          {"t": "Ready", "s": "start real work"}
+        ],
+        "back": "start to ready",
+        "notes": [
+          "Agents read files in order",
+          "Owner accepts intent"
+        ]
+      }
+    },
+    {
+      "block": "code",
+      "kicker": "Ignore file",
+      "lines": ["s4a", "s4b", "s4c", "s4d", "s4e"],
+      "data": {
+        "file": ".gitignore",
+        "lines": [".env", "*.log", "tmp/", "node_modules/", ".terraform/"],
+        "hl": [1],
+        "note": "Local and temporary files are ignored"
+      }
+    },
+    {
+      "block": "beforeafter",
+      "kicker": "Before and after",
+      "lines": ["s5a", "s5b", "s5c", "s5d", "s5e"],
+      "data": {
+        "before": {
+          "t": "Before init",
+          "lines": [
+            "Unconfigured template",
+            "No project identity",
+            "Not initialized"
+          ]
+        },
+        "after": {
+          "t": "After init",
+          "lines": [
+            "Identity filled in",
+            "Policy and spec set",
+            "Ready for work"
+          ]
+        }
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Rules enforced",
+      "lines": ["s6a", "s6b", "s6c", "s6d", "s6e"],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {"h": "Draft intent", "b": "Agents may draft, never accept"},
+          {"h": "Owner accepts", "b": "Accepted by the owner"},
+          {"h": "Squash-merge", "b": "Needs repository authority"},
+          {"h": "Release receipt", "b": "Evidence of the release"}
+        ]
+      }
+    },
+    {
+      "block": "bigtext",
+      "kicker": "First step",
+      "lines": ["s7a", "s7b", "s7c", "s7d"],
+      "data": {
+        "head": "Start here",
+        "sub": "Read AGENTS.md, then run INIT.md",
+        "tag": "First step for every newcomer"
+      }
+    }
+  ]
+}
