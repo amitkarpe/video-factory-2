@@ -1,0 +1,310 @@
+{
+  "title": "ai-provider-capacity in two minutes",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0
+  },
+  "lead_in": 1.0,
+  "gap": 0.5,
+  "tail": 1.0,
+  "lines": [
+    {
+      "id": "s1a",
+      "say": "ai-provider-capacity keeps a secret-free registry of AI providers for the whole team once more."
+    },
+    {
+      "id": "s1b",
+      "say": "It tracks capacity, fallback readiness, and confirmed dictation aliases for agents daily as needed."
+    },
+    {
+      "id": "s1c",
+      "say": "It is not continuous monitoring or an automatic fallback service in practice."
+    },
+    {
+      "id": "s1d",
+      "say": "This film shows what it tracks and how it updates each day."
+    },
+    {
+      "id": "s1e",
+      "say": "The README is the daily capacity view for human readers for readers."
+    },
+    {
+      "id": "s1f",
+      "say": "It is updated daily at 09:00 SGT by the Mac job."
+    },
+    {
+      "id": "s2a",
+      "say": "Store only authentication references, not secrets or tokens in Git."
+    },
+    {
+      "id": "s2b",
+      "say": "Never store keys, tokens, passwords or billing details in Git in code."
+    },
+    {
+      "id": "s2c",
+      "say": "Update updated_at whenever either JSON file changes at commit."
+    },
+    {
+      "id": "s2d",
+      "say": "Keep direct reviewed commits on main branch on main."
+    },
+    {
+      "id": "s2e",
+      "say": "Keep this repository private and secret-free in repo."
+    },
+    {
+      "id": "s2f",
+      "say": "Remaining counts from 09:00 SGT on the last checked date."
+    },
+    {
+      "id": "s3a",
+      "say": "One Mac job refreshes and publishes the view at 09:00 SGT."
+    },
+    {
+      "id": "s3b",
+      "say": "Failures retain old values visibly marked old in README."
+    },
+    {
+      "id": "s3c",
+      "say": "Three native readers work for capacity checks."
+    },
+    {
+      "id": "s3d",
+      "say": "One tool retains an honest unknown state."
+    },
+    {
+      "id": "s3e",
+      "say": "One provider shows renewal, not a quota reset."
+    },
+    {
+      "id": "s4a",
+      "say": "Cancel six plans, let Grok end, keep Google storage."
+    },
+    {
+      "id": "s4b",
+      "say": "Cancelling skips about US$320 of monthly renewals."
+    },
+    {
+      "id": "s4c",
+      "say": "Native plan labels cannot replace displayed plan or price."
+    },
+    {
+      "id": "s4d",
+      "say": "Grok access ends on 12 Dec for the plan."
+    },
+    {
+      "id": "s4e",
+      "say": "Codex cycle runs 23 Oct to 23 Nov for workspace."
+    },
+    {
+      "id": "s5a",
+      "say": "Capacity values are snapshots of usage, not live data."
+    },
+    {
+      "id": "s5b",
+      "say": "Recheck an account after its reset time has passed."
+    },
+    {
+      "id": "s5c",
+      "say": "Unknown and needs_input are real states, never guesses."
+    },
+    {
+      "id": "s5d",
+      "say": "Never guess account aliases, balances, limits, or fallbacks."
+    },
+    {
+      "id": "s5e",
+      "say": "Confirm account identity before recording any value."
+    },
+    {
+      "id": "s6a",
+      "say": "Every agent must read AGENTS first before JSON files."
+    },
+    {
+      "id": "s6b",
+      "say": "Then they read providers.json for provider capacity data."
+    },
+    {
+      "id": "s6c",
+      "say": "Then they read dictation-aliases.json for confirmed aliases."
+    },
+    {
+      "id": "s6d",
+      "say": "Failed reads stay unknown or stale."
+    },
+    {
+      "id": "s6e",
+      "say": "Displayed plan and price cannot be replaced by native labels."
+    },
+    {
+      "id": "s6f",
+      "say": "Every agent reads files in order."
+    }
+  ],
+  "scenes": [
+    {
+      "block": "bigtext",
+      "kicker": "What it is",
+      "lines": [
+        "s1a",
+        "s1b",
+        "s1c",
+        "s1d",
+        "s1e",
+        "s1f"
+      ],
+      "data": {
+        "head": "ai-provider-capacity",
+        "sub": "Registry of AI capacity",
+        "tag": "Secret-free, human-maintained"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Registry rules",
+      "lines": [
+        "s2a",
+        "s2b",
+        "s2c",
+        "s2d",
+        "s2e",
+        "s2f"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "Auth refs only",
+            "b": "No secrets stored"
+          },
+          {
+            "h": "No keys",
+            "b": "No tokens or billing details"
+          },
+          {
+            "h": "updated_at",
+            "b": "Changes with JSON files"
+          },
+          {
+            "h": "Main branch",
+            "b": "Direct reviewed commits"
+          }
+        ]
+      }
+    },
+    {
+      "block": "flow",
+      "kicker": "Daily read",
+      "lines": [
+        "s3a",
+        "s3b",
+        "s3c",
+        "s3d",
+        "s3e"
+      ],
+      "data": {
+        "nodes": [
+          {
+            "t": "Refresh",
+            "s": "at 09:00 SGT"
+          },
+          {
+            "t": "Read",
+            "s": "native quota"
+          },
+          {
+            "t": "Publish",
+            "s": "README update"
+          },
+          {
+            "t": "Stale",
+            "s": "keep old values"
+          }
+        ],
+        "back": "refresh to publish",
+        "notes": [
+          "Three readers work",
+          "One tool unknown"
+        ]
+      }
+    },
+    {
+      "block": "beforeafter",
+      "kicker": "Travel plan",
+      "lines": [
+        "s4a",
+        "s4b",
+        "s4c",
+        "s4d",
+        "s4e"
+      ],
+      "data": {
+        "before": {
+          "t": "Keep paying",
+          "lines": [
+            "Six plans cancel",
+            "Grok ends 12 Dec",
+            "Google storage stays"
+          ]
+        },
+        "after": {
+          "t": "After trip",
+          "lines": [
+            "Buy what you need",
+            "New billing dates",
+            "Prices not promised"
+          ]
+        }
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Rules",
+      "lines": [
+        "s5a",
+        "s5b",
+        "s5c",
+        "s5d",
+        "s5e"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "Snapshot",
+            "b": "Capacity values are snapshots"
+          },
+          {
+            "h": "Recheck",
+            "b": "After reset time"
+          },
+          {
+            "h": "Unknown",
+            "b": "Real state, not guess"
+          },
+          {
+            "h": "Confirm",
+            "b": "Account identity first"
+          }
+        ]
+      }
+    },
+    {
+      "block": "bigtext",
+      "kicker": "First step",
+      "lines": [
+        "s6a",
+        "s6b",
+        "s6c",
+        "s6d",
+        "s6e",
+        "s6f"
+      ],
+      "data": {
+        "head": "Start here",
+        "sub": "Read AGENTS, then JSON",
+        "tag": "First step for newcomers"
+      }
+    }
+  ]
+}

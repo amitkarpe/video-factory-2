@@ -10,6 +10,8 @@ spec.json = {"title": str, "voice": {...}, "lead_in": 1.0, "gap": 0.6, "tail": 2
 Free models write this file. They only fill words and numbers; the blocks (layout, motion) are frozen in press/blocks/.
 """
 import json, re, sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from redact import find as private_find
 
 L = json.loads((pathlib.Path(__file__).parent / "limits.json").read_text())
 bad = []
@@ -27,6 +29,18 @@ if not lo <= words <= hi: err(f"narration has {words} words; need {lo} to {hi} (
 text = " ".join(l.get("say", "") for l in lines) + " " + json.dumps(spec.get("scenes", []))
 for w in L["forbidden_words"]:
     if re.search(r"\b" + re.escape(w) + r"\b", text, re.I): err(f"forbidden word on screen or in voice: {w}")
+# padding check: a model that is short of words repeats a closing phrase or a whole sentence
+norm_say = [re.sub(r"[^a-z0-9 ]", "", l.get("say", "").lower()).split() for l in lines]
+if len({" ".join(w) for w in norm_say}) != len(norm_say): err("two lines say exactly the same thing: use another fact, not a repeat")
+for i, w in enumerate(norm_say):  # stutter: a phrase of 1 to 4 words said twice in a row
+    m = re.search(r"\b((?:\w+ ){0,3}\w+) \1\b", " ".join(w))
+    if m: err(f"line {lines[i].get('id')} repeats a phrase ({m.group(1)!r}): that is padding")
+tails = {}
+for w in norm_say:
+    if len(w) > 3: tails[" ".join(w[-3:])] = tails.get(" ".join(w[-3:]), 0) + 1
+for ph, n in tails.items():
+    if n > 3: err(f"{n} lines end with the same words ({ph!r}): that is padding. Use another fact instead")
+for k in private_find(text): err(f"private detail on screen or in voice ({k}): account IDs, IPs, emails and internal hostnames are not allowed")
 sc = spec.get("scenes", [])
 if not L["scenes"][0] <= len(sc) <= L["scenes"][1]: err(f"scenes: {len(sc)}; need {L['scenes'][0]} to {L['scenes'][1]}")
 used = []

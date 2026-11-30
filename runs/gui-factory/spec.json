@@ -1,0 +1,310 @@
+{
+  "title": "gui-factory in two minutes",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0
+  },
+  "lead_in": 1.0,
+  "gap": 0.5,
+  "tail": 1.0,
+  "lines": [
+    {
+      "id": "s1a",
+      "say": "GUI factory turns any technical process into watchable stories for engineers for teams."
+    },
+    {
+      "id": "s1b",
+      "say": "Interns and engineers learn from a GUI, not from logs alone at work."
+    },
+    {
+      "id": "s1c",
+      "say": "You write one story file, no lens code yourself."
+    },
+    {
+      "id": "s1d",
+      "say": "This film shows how it works and how to use it simply."
+    },
+    {
+      "id": "s1e",
+      "say": "Every lens has the same controls for the viewer everywhere."
+    },
+    {
+      "id": "s1f",
+      "say": "Every lens has 4 depths and Calm mode built in."
+    },
+    {
+      "id": "s2a",
+      "say": "One script proves a lens is offline and safe fully."
+    },
+    {
+      "id": "s2b",
+      "say": "X-ray Blueprint uses 27 KB and needs no GPU in use."
+    },
+    {
+      "id": "s2c",
+      "say": "The checker exits 0 when the story is valid reliably."
+    },
+    {
+      "id": "s2d",
+      "say": "Node and Chrome are needed for the checks locally."
+    },
+    {
+      "id": "s2e",
+      "say": "Local or tailnet only; public needs owner approval first step."
+    },
+    {
+      "id": "s2f",
+      "say": "Adopters open an Issue with label adopter."
+    },
+    {
+      "id": "s3a",
+      "say": "Do not push or send PRs to this repo please."
+    },
+    {
+      "id": "s3b",
+      "say": "Four depths are like the C4 model layers exactly."
+    },
+    {
+      "id": "s3c",
+      "say": "Overview first, then zoom, then details on demand well."
+    },
+    {
+      "id": "s3d",
+      "say": "Calm mode follows WCAG 2.3.3 motion guidance strictly."
+    },
+    {
+      "id": "s3e",
+      "say": "Goal 3 proved 3 lenses and gates in tests."
+    },
+    {
+      "id": "s4a",
+      "say": "Delight at least 4.5 is the stated target clearly."
+    },
+    {
+      "id": "s4b",
+      "say": "New lens must win Delight blind in review fairly."
+    },
+    {
+      "id": "s4c",
+      "say": "Authority is in POLICY.md, not in SPEC.md alone."
+    },
+    {
+      "id": "s4d",
+      "say": "X-ray Blueprint uses SVG and plain TypeScript simply."
+    },
+    {
+      "id": "s4e",
+      "say": "Calm mode means less motion in the lens."
+    },
+    {
+      "id": "s5a",
+      "say": "Before: logs and slides for a process only."
+    },
+    {
+      "id": "s5b",
+      "say": "After: a watchable and explorable story indeed."
+    },
+    {
+      "id": "s5c",
+      "say": "Play, pause, speed, step, scrubber, keys in lens together."
+    },
+    {
+      "id": "s5d",
+      "say": "Gate checks for zero console errors."
+    },
+    {
+      "id": "s5e",
+      "say": "One script proves offline and accessible behavior fully."
+    },
+    {
+      "id": "s6a",
+      "say": "An adopter opens an Issue for help with questions first."
+    },
+    {
+      "id": "s6b",
+      "say": "Then they write one story file for their process."
+    },
+    {
+      "id": "s6c",
+      "say": "Then they check it with story-check tool first."
+    },
+    {
+      "id": "s6d",
+      "say": "Then they play it in a chosen lens safely."
+    },
+    {
+      "id": "s6e",
+      "say": "Node and Chrome support the local checks."
+    },
+    {
+      "id": "s6f",
+      "say": "Public exposure needs the owner's own yes first."
+    }
+  ],
+  "scenes": [
+    {
+      "block": "bigtext",
+      "kicker": "What it is",
+      "lines": [
+        "s1a",
+        "s1b",
+        "s1c",
+        "s1d",
+        "s1e",
+        "s1f"
+      ],
+      "data": {
+        "head": "GUI factory",
+        "sub": "Watchable stories",
+        "tag": "No logs, no slides"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Main parts",
+      "lines": [
+        "s2a",
+        "s2b",
+        "s2c",
+        "s2d",
+        "s2e",
+        "s2f"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "Gate",
+            "b": "Proves offline and accessible"
+          },
+          {
+            "h": "X-ray",
+            "b": "27 KB, no GPU"
+          },
+          {
+            "h": "Checker",
+            "b": "Exits 0 when valid"
+          },
+          {
+            "h": "Adopter",
+            "b": "Opens an Issue"
+          }
+        ]
+      }
+    },
+    {
+      "block": "flow",
+      "kicker": "How it works",
+      "lines": [
+        "s3a",
+        "s3b",
+        "s3c",
+        "s3d",
+        "s3e"
+      ],
+      "data": {
+        "nodes": [
+          {
+            "t": "Story",
+            "s": "one file"
+          },
+          {
+            "t": "Lens",
+            "s": "plays it"
+          },
+          {
+            "t": "Depths",
+            "s": "4 levels"
+          },
+          {
+            "t": "Calm",
+            "s": "less motion"
+          }
+        ],
+        "back": "story to lens",
+        "notes": [
+          "No PRs here",
+          "C4 model"
+        ]
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Numbers",
+      "lines": [
+        "s4a",
+        "s4b",
+        "s4c",
+        "s4d",
+        "s4e"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "Depths",
+            "b": "4 depths in lens"
+          },
+          {
+            "h": "Lenses",
+            "b": "Goal 3 proved 3"
+          },
+          {
+            "h": "X-ray",
+            "b": "27 KB, no GPU"
+          },
+          {
+            "h": "Delight",
+            "b": "At least 4.5"
+          }
+        ]
+      }
+    },
+    {
+      "block": "beforeafter",
+      "kicker": "Before and after",
+      "lines": [
+        "s5a",
+        "s5b",
+        "s5c",
+        "s5d",
+        "s5e"
+      ],
+      "data": {
+        "before": {
+          "t": "Before",
+          "lines": [
+            "Logs and slides",
+            "Hard to learn",
+            "No exploration"
+          ]
+        },
+        "after": {
+          "t": "After",
+          "lines": [
+            "Watchable story",
+            "4 depths",
+            "Calm mode"
+          ]
+        }
+      }
+    },
+    {
+      "block": "bigtext",
+      "kicker": "First step",
+      "lines": [
+        "s6a",
+        "s6b",
+        "s6c",
+        "s6d",
+        "s6e",
+        "s6f"
+      ],
+      "data": {
+        "head": "Start here",
+        "sub": "Read README first",
+        "tag": "First step for newcomers"
+      }
+    }
+  ]
+}

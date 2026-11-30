@@ -1,0 +1,155 @@
+{
+  "title": "aws-factory in two minutes",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0
+  },
+  "lead_in": 1.0,
+  "gap": 0.5,
+  "tail": 1.0,
+  "lines": [
+    {"id": "s1a", "say": "aws-factory automatically builds and tests AMIs in DEV on a schedule for PROD."},
+    {"id": "s1b", "say": "It shares ECS, MongoDB, and GitLab AMIs with PROD after all tests."},
+    {"id": "s1c", "say": "It runs no action inside the PROD account at all."},
+    {"id": "s1d", "say": "This film shows how the factory works and how it starts here."},
+    {"id": "s1e", "say": "All builds run in the DEV account in the Singapore region."},
+    {"id": "s1f", "say": "CIS.md stays the single official list for scans."},
+    {"id": "s2a", "say": "The terraform/factory folder holds the pipeline and its roles."},
+    {"id": "s2b", "say": "release/release.py is the entry point for pipeline stages."},
+    {"id": "s2c", "say": "The images folder holds the Image Builder components."},
+    {"id": "s2d", "say": "Read OPERATIONS first when taking over the repo here."},
+    {"id": "s2e", "say": "DEV and PROD still remain separate accounts."},
+    {"id": "s2f", "say": "PROD changes run through CodePipeline pipelines only here."},
+    {"id": "s3a", "say": "Release now starts the whole pipeline here."},
+    {"id": "s3b", "say": "To build with no change, delete the last-parent parameter first now."},
+    {"id": "s3c", "say": "Each major work item gets one version only."},
+    {"id": "s3d", "say": "Version 1.0 marks the first PROD release here."},
+    {"id": "s3e", "say": "Write the change and rollback before any PROD step."},
+    {"id": "s4a", "say": "DEV access uses GitHub OIDC or an AWS CLI profile."},
+    {"id": "s4b", "say": "PROD access uses an AWS CLI profile."},
+    {"id": "s4c", "say": "Stopping or deleting a PROD host needs written approval."},
+    {"id": "s4d", "say": "Merge happens after docs-check and Codex review."},
+    {"id": "s5a", "say": "Accept writes 4 AMI pointers and shares 3 AMIs."},
+    {"id": "s5b", "say": "A failed run does not change the pointers."},
+    {"id": "s5c", "say": "The Test stage deletes its hosts after a failure."},
+    {"id": "s5d", "say": "Read test.json for the reason of a failure."},
+    {"id": "s5e", "say": "The DEV release runs on a daily schedule."},
+    {"id": "s6a", "say": "Before release, the AMIs are built and tested."},
+    {"id": "s6b", "say": "After accept, the AMIs are shared with PROD."},
+    {"id": "s6c", "say": "No action runs in the PROD account."},
+    {"id": "s6d", "say": "CIS.md remains the single official list."},
+    {"id": "s6e", "say": "DEV and PROD stay separate accounts."},
+    {"id": "s7a", "say": "A new person reads OPERATIONS first."},
+    {"id": "s7b", "say": "Then they use the runbook commands."},
+    {"id": "s7c", "say": "They write change and rollback before any PROD step."},
+    {"id": "s7d", "say": "They never run an action in PROD."},
+    {"id": "s7e", "say": "They keep every PROD change behind written permission."}
+  ],
+  "scenes": [
+    {
+      "block": "bigtext",
+      "kicker": "What it is",
+      "lines": ["s1a", "s1b", "s1c", "s1d", "s1e", "s1f"],
+      "data": {
+        "head": "aws-factory",
+        "sub": "Tested AMIs for PROD",
+        "tag": "DEV pipeline, no PROD action"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Main paths",
+      "lines": ["s2a", "s2b", "s2c", "s2d", "s2e", "s2f"],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {"h": "terraform/factory", "b": "Pipeline, roles, EventBridge"},
+          {"h": "release.py", "b": "Entry of all stages"},
+          {"h": "images", "b": "Image Builder components"},
+          {"h": "OPERATIONS", "b": "Read first on takeover"}
+        ]
+      }
+    },
+    {
+      "block": "flow",
+      "kicker": "How a release moves",
+      "lines": ["s3a", "s3b", "s3c", "s3d", "s3e"],
+      "data": {
+        "nodes": [
+          {"t": "Release now", "s": "start pipeline"},
+          {"t": "Build", "s": "base and children"},
+          {"t": "Test", "s": "hosts and checks"},
+          {"t": "Accept", "s": "share AMIs"}
+        ],
+        "back": "start to accept",
+        "notes": [
+          "No PROD action",
+          "One version per item"
+        ]
+      }
+    },
+    {
+      "block": "code",
+      "kicker": "Runbook",
+      "lines": ["s4a", "s4b", "s4c", "s4d"],
+      "data": {
+        "file": "docs/RUNBOOK.md",
+        "lines": [
+          "aws codepipeline start-pipeline-execution",
+          "aws codepipeline list-pipeline-executions",
+          "aws ssm get-parameters-by-path --path .../accepted",
+          "aws ssm put-parameter --name .../approved-parent"
+        ],
+        "hl": [1],
+        "note": "Run AWS commands without SSO"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Accept step",
+      "lines": ["s5a", "s5b", "s5c", "s5d", "s5e"],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {"h": "Accept", "b": "Writes 4 AMI pointers"},
+          {"h": "Failed run", "b": "Pointers unchanged"},
+          {"h": "Test stage", "b": "Deletes hosts after failure"},
+          {"h": "Daily", "b": "Release runs each day"}
+        ]
+      }
+    },
+    {
+      "block": "beforeafter",
+      "kicker": "Before and after",
+      "lines": ["s6a", "s6b", "s6c", "s6d", "s6e"],
+      "data": {
+        "before": {
+          "t": "Before release",
+          "lines": [
+            "Build AMIs",
+            "Run tests",
+            "Check CIS"
+          ]
+        },
+        "after": {
+          "t": "After accept",
+          "lines": [
+            "Share with PROD",
+            "Delete old images",
+            "Update pointers"
+          ]
+        }
+      }
+    },
+    {
+      "block": "bigtext",
+      "kicker": "First step",
+      "lines": ["s7a", "s7b", "s7c", "s7d", "s7e"],
+      "data": {
+        "head": "Start here",
+        "sub": "Read OPERATIONS first",
+        "tag": "First step for newcomers"
+      }
+    }
+  ]
+}

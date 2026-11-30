@@ -1,0 +1,303 @@
+{
+  "title": "defense-factory in two minutes",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0
+  },
+  "lead_in": 1.0,
+  "gap": 0.5,
+  "tail": 1.0,
+  "lines": [
+    {
+      "id": "s1a",
+      "say": "Defense Factory is one calm page for cloud security work for engineers everywhere."
+    },
+    {
+      "id": "s1b",
+      "say": "Drop an advisory and see the affected servers in the lab quickly."
+    },
+    {
+      "id": "s1c",
+      "say": "Approve once, then get proof the fix ran and was checked properly."
+    },
+    {
+      "id": "s1d",
+      "say": "This film shows what it does and how it works in the lab."
+    },
+    {
+      "id": "s1e",
+      "say": "Phase 1 covers EC2 servers in a personal lab only."
+    },
+    {
+      "id": "s1f",
+      "say": "Authority lives only in POLICY.md file for changes."
+    },
+    {
+      "id": "s2a",
+      "say": "Try the console on sample data before making any changes first."
+    },
+    {
+      "id": "s2b",
+      "say": "console, app, bridge and lab each have their own README file."
+    },
+    {
+      "id": "s2c",
+      "say": "demo-files holds every demo or test drop file for all runs."
+    },
+    {
+      "id": "s2d",
+      "say": "Cloudflare is an opt-in path only."
+    },
+    {
+      "id": "s2e",
+      "say": "One tag approach was picked for cost tracking."
+    },
+    {
+      "id": "s2f",
+      "say": "A budget of USD 15 is set for this project."
+    },
+    {
+      "id": "s3a",
+      "say": "New resources need the lowercase project tag for cost views."
+    },
+    {
+      "id": "s3b",
+      "say": "Tag data can take up to 24 hours to appear after setup work."
+    },
+    {
+      "id": "s3c",
+      "say": "Smallest proof works; zero new unit tests by default."
+    },
+    {
+      "id": "s3d",
+      "say": "Proof uses browser specs and the lab run on real servers."
+    },
+    {
+      "id": "s3e",
+      "say": "Never an all-clear for unread data in reports."
+    },
+    {
+      "id": "s4a",
+      "say": "The asker never approves a change alone in practice."
+    },
+    {
+      "id": "s4b",
+      "say": "Existing tests stay until the owner decides after 0.3.0."
+    },
+    {
+      "id": "s4c",
+      "say": "Build one calm page with one approval only."
+    },
+    {
+      "id": "s4d",
+      "say": "PROD and office accounts are stop gates for agents."
+    },
+    {
+      "id": "s5a",
+      "say": "Before: drop an advisory on the page first."
+    },
+    {
+      "id": "s5b",
+      "say": "After: a proof page is ready for review."
+    },
+    {
+      "id": "s5c",
+      "say": "The page only asks; the server does real work."
+    },
+    {
+      "id": "s5d",
+      "say": "Approve once and the fix runs in the lab."
+    },
+    {
+      "id": "s5e",
+      "say": "Re-check produces a proof page at the end of work."
+    },
+    {
+      "id": "s6a",
+      "say": "A new person reads app README before anything else."
+    },
+    {
+      "id": "s6b",
+      "say": "Then they try the console on sample data first."
+    },
+    {
+      "id": "s6c",
+      "say": "demo-files holds every drop file for demos."
+    },
+    {
+      "id": "s6d",
+      "say": "Tag data can take up to 24 hours."
+    },
+    {
+      "id": "s6e",
+      "say": "The page only asks; the server works."
+    },
+    {
+      "id": "s6f",
+      "say": "One fact has one home in the repo."
+    }
+  ],
+  "scenes": [
+    {
+      "block": "bigtext",
+      "kicker": "What it is",
+      "lines": [
+        "s1a",
+        "s1b",
+        "s1c",
+        "s1d",
+        "s1e",
+        "s1f"
+      ],
+      "data": {
+        "head": "Defense Factory",
+        "sub": "One calm security page",
+        "tag": "Lab first, proof always"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Main parts",
+      "lines": [
+        "s2a",
+        "s2b",
+        "s2c",
+        "s2d",
+        "s2e",
+        "s2f"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "Console",
+            "b": "Try on sample data"
+          },
+          {
+            "h": "Folders",
+            "b": "Four with READMEs"
+          },
+          {
+            "h": "demo-files",
+            "b": "Every drop file"
+          },
+          {
+            "h": "Cost",
+            "b": "One tag, USD 15"
+          }
+        ]
+      }
+    },
+    {
+      "block": "flow",
+      "kicker": "How it flows",
+      "lines": [
+        "s3a",
+        "s3b",
+        "s3c",
+        "s3d",
+        "s3e"
+      ],
+      "data": {
+        "nodes": [
+          {
+            "t": "Advisory",
+            "s": "drop file"
+          },
+          {
+            "t": "Servers",
+            "s": "affected list"
+          },
+          {
+            "t": "Approve",
+            "s": "once only"
+          },
+          {
+            "t": "Proof",
+            "s": "re-check"
+          }
+        ],
+        "back": "advisory to proof",
+        "notes": [
+          "Fix runs",
+          "Re-check"
+        ]
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Rules",
+      "lines": [
+        "s4a",
+        "s4b",
+        "s4c",
+        "s4d"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "Asker",
+            "b": "Never approves"
+          },
+          {
+            "h": "Tests",
+            "b": "Stay until decision"
+          },
+          {
+            "h": "Page",
+            "b": "One approval"
+          },
+          {
+            "h": "Stop gates",
+            "b": "PROD and office"
+          }
+        ]
+      }
+    },
+    {
+      "block": "beforeafter",
+      "kicker": "Before and after",
+      "lines": [
+        "s5a",
+        "s5b",
+        "s5c",
+        "s5d",
+        "s5e"
+      ],
+      "data": {
+        "before": {
+          "t": "Before",
+          "lines": [
+            "Drop advisory",
+            "See servers"
+          ]
+        },
+        "after": {
+          "t": "After",
+          "lines": [
+            "Fix runs",
+            "Proof page"
+          ]
+        }
+      }
+    },
+    {
+      "block": "bigtext",
+      "kicker": "First step",
+      "lines": [
+        "s6a",
+        "s6b",
+        "s6c",
+        "s6d",
+        "s6e",
+        "s6f"
+      ],
+      "data": {
+        "head": "Start here",
+        "sub": "Read app README first",
+        "tag": "First step for newcomers"
+      }
+    }
+  ]
+}
