@@ -94,29 +94,5 @@
       "effect": "deny"
     }
   ],
-  "automations": false,
-  "websearch": false,
-  "autoupdate": false,
-  "tools": {
-    "experimental_image_generate": false,
-    "opencode_worktree_remove": false,
-    "skill": false
-  },
-  "policies": [
-    {
-      "action": "tool.use",
-      "resource": "experimental_image_generate",
-      "effect": "deny"
-    },
-    {
-      "action": "tool.use",
-      "resource": "opencode_worktree_remove",
-      "effect": "deny"
-    },
-    {
-      "action": "skill.use",
-      "resource": "*",
-      "effect": "deny"
-    }
-  ]
+  "automations": false
 }
