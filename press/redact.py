@@ -16,6 +16,9 @@ try:
     _org_words = [w.strip() for w in open(_org_file) if w.strip() and not w.startswith("#")]
 except OSError:
     _org_words = []
+if not _org_words:
+    import sys
+    print(f"warning: no organisation words in {_org_file}; org names will not be redacted", file=sys.stderr)
 if _org_words:
     PATTERNS.append(("org", re.compile(r"\b\w*(?:" + "|".join(map(re.escape, _org_words)) + r")\w*\b", re.I), "<org>"))
 PLACEHOLDERS = list(dict.fromkeys([p for _, _, p in PATTERNS] + ["<org>"]))
