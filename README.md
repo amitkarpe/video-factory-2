@@ -1,6 +1,6 @@
 # video-factory-2
 
-A private factory for short teaching videos. One Claude manager plans, checks and records. Free OpenCode workers build. Goal 1 compares it, blind, with Factory 1 on "How ARTEX works" ([Issue 1](https://github.com/amitkarpe/video-factory-2/issues/1)).
+A factory for short teaching videos, built as a personal learning trial. One Claude manager plans, checks and records. Free OpenCode workers build. Goal 1 compares it, blind, with Factory 1 on "How ARTEX works" ([Issue 1](https://github.com/amitkarpe/video-factory-2/issues/1)).
 
 ## Start here
 
@@ -16,4 +16,8 @@ A private factory for short teaching videos. One Claude manager plans, checks an
 | `tools/README.md` | The tools, and where each came from |
 | `opencode.json` | Worker limits (free models only, no generators, web, subagents or session controls) |
 
-Check: `./ci.sh`. Private repo; films stay private.
+Check: `./ci.sh`. The repository is public (Amit, 2 Dec 2026); rendered films (MP4) stay out of Git.
+
+## Licence
+
+Apache-2.0. See [LICENSE](LICENSE).
