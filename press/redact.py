@@ -17,11 +17,11 @@ try:
 except OSError:
     _org_words = []
 if not _org_words:
-    import sys
-    print(f"warning: no organisation words in {_org_file}; org names will not be redacted", file=sys.stderr)
-if _org_words:
-    PATTERNS.append(("org", re.compile(r"\b\w*(?:" + "|".join(map(re.escape, _org_words)) + r")\w*\b", re.I), "<org>"))
-PLACEHOLDERS = list(dict.fromkeys([p for _, _, p in PATTERNS] + ["<org>"]))
+    # Fail closed: without the list, org names would pass into digests and specs.
+    raise SystemExit(f"redact.py: no organisation words in {_org_file}. "
+                     "Create it (one word per line, mode 600) or set VF2_ORG_WORDS to a readable file.")
+PATTERNS.append(("org", re.compile(r"\b\w*(?:" + "|".join(map(re.escape, _org_words)) + r")\w*\b", re.I), "<org>"))
+PLACEHOLDERS = [p for _, _, p in PATTERNS]
 
 
 def redact(text):
