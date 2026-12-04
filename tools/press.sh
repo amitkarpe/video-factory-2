@@ -4,6 +4,7 @@
 # Output: runs/<slug>/film.mp4 (git-ignored), facts.md, spec.json, trace.md, RUN.md (run record).
 # Steps: digest -> facts (+quote check) -> spec (+limits check) -> voice -> page -> checks
 #        (hyperframes, layout, video) with up to 2 fix rounds -> render -> mux -> cost report.
+# Short or concept film: PRESS_SHORT=1 BRIEFS=press/briefs-concept MIN_S=70 MAX_S=110 tools/press.sh <dir> <slug>
 # Needs: OPENCODE_BIN (default tools/opencode-standalone), uv, node_modules (hyperframes, gsap, playwright-core), ffmpeg.
 set -uo pipefail
 REPO="${1:?usage: tools/press.sh <repo-dir> <slug>}"; SLUG="${2:?slug}"
@@ -37,7 +38,7 @@ worker() {
   fi
   return $rc
 }
-brief() { sed "s#{RUN}#$RUN#g" "press/briefs/$1.md" > "$TMPB/$SLUG-$1.md"; echo "$TMPB/$SLUG-$1.md"; }
+brief() { sed "s#{RUN}#$RUN#g" "${BRIEFS:-press/briefs}/$1.md" > "$TMPB/$SLUG-$1.md"; echo "$TMPB/$SLUG-$1.md"; }
 
 log "START press $SLUG from $REPO"
 
@@ -100,7 +101,7 @@ log "checks: hyperframes 0 errors, layout 0 findings"
 # 5. Render, voice, final checks
 npx --no-install hyperframes render "$RUN" -o "$RUN/render.mp4" >> "$RUN/press.log" 2>&1 || die "render failed"
 ffmpeg -y -loglevel error -i "$RUN/render.mp4" -i "$RUN/assets/narration.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest "$RUN/film.mp4" || die "mux failed"
-VC="$(python3 tools/check_video.py "$RUN/film.mp4" --min-s 90 --max-s 150 --sheet "$RUN/sheet.jpg" 2>&1)"; echo "$VC" | tee -a "$RUN/press.log" | tail -3
+VC="$(python3 tools/check_video.py "$RUN/film.mp4" --min-s "${MIN_S:-90}" --max-s "${MAX_S:-150}" --sheet "$RUN/sheet.jpg" 2>&1)"; echo "$VC" | tee -a "$RUN/press.log" | tail -3
 echo "$VC" | grep -q 'RESULT: nothing flagged' || die "video check flagged something"
 
 # 6. Cost and run record

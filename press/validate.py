@@ -14,6 +14,9 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from redact import find as private_find
 
 L = json.loads((pathlib.Path(__file__).parent / "limits.json").read_text())
+import os
+if os.environ.get("PRESS_SHORT"):  # short film (about 90 s): fewer words and scenes
+    L["words_total"], L["scenes"] = [200, 290], [5, 7]
 bad = []
 def err(m): bad.append(m)
 def s_ok(v, n, where):

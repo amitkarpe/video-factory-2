@@ -1,0 +1,247 @@
+{
+ "title": "offline pipelines in 90 seconds",
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.0
+ },
+ "lead_in": 1.0,
+ "gap": 0.5,
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "s1a",
+   "say": "A normal pipeline run calls the internet while it is working."
+  },
+  {
+   "id": "s1b",
+   "say": "Inside a sealed workspace nothing can call the outside internet."
+  },
+  {
+   "id": "s1c",
+   "say": "Prepare the pipeline once, check it, then move it into the workspace."
+  },
+  {
+   "id": "s2a",
+   "say": "On the first run GitLab downloads everything from the internet."
+  },
+  {
+   "id": "s2b",
+   "say": "Internet access exists only in the preparation step."
+  },
+  {
+   "id": "s2c",
+   "say": "The prepared bundle has three parts: code, test data and containers."
+  },
+  {
+   "id": "s3a",
+   "say": "Code lives in GitLab for the bundle."
+  },
+  {
+   "id": "s3b",
+   "say": "Input data sits in S3, with one bucket per workspace."
+  },
+  {
+   "id": "s3c",
+   "say": "Containers live in the registry, with tags that cannot be changed."
+  },
+  {
+   "id": "s4a",
+   "say": "Only the first two stations can reach the public internet."
+  },
+  {
+   "id": "s4b",
+   "say": "The compliance check can block or continue a promotion."
+  },
+  {
+   "id": "s4c",
+   "say": "One pipeline promotes the exact code, images and data."
+  },
+  {
+   "id": "s4d",
+   "say": "The run happens inside the workspace and gives results and a written report."
+  },
+  {
+   "id": "s5a",
+   "say": "Only one promotion runs at a time."
+  },
+  {
+   "id": "s5b",
+   "say": "A test scan found 21 Critical and High against a limit of 10, so nothing was promoted."
+  },
+  {
+   "id": "s5c",
+   "say": "The business may accept a scan that blocks a promotion."
+  },
+  {
+   "id": "s5d",
+   "say": "A repeat run says ALREADY THERE and copies no new files."
+  },
+  {
+   "id": "s5e",
+   "say": "Containers and data match their checksums."
+  },
+  {
+   "id": "s5f",
+   "say": "The runnable code copy is built by hand."
+  },
+  {
+   "id": "s6a",
+   "say": "A test call to the internet from the offline host failed."
+  },
+  {
+   "id": "s6b",
+   "say": "What is proven today is offline emulation, not a physical air gap."
+  },
+  {
+   "id": "s6c",
+   "say": "A portal run in workspace A is not proven yet."
+  }
+ ],
+ "scenes": [
+  {
+   "block": "bigtext",
+   "kicker": "The idea",
+   "lines": [
+    "s1a",
+    "s1b",
+    "s1c"
+   ],
+   "data": {
+    "head": "Offline pipelines",
+    "sub": "Prepare once, then run sealed",
+    "tag": "No internet at run time"
+   }
+  },
+  {
+   "block": "beforeafter",
+   "kicker": "The problem",
+   "lines": [
+    "s2a",
+    "s2b",
+    "s2c"
+   ],
+   "data": {
+    "before": {
+     "t": "Normal run",
+     "lines": [
+      "Calls the internet",
+      "Fetches code",
+      "Downloads at run time"
+     ]
+    },
+    "after": {
+     "t": "Sealed run",
+     "lines": [
+      "No route out",
+      "Nothing downloads",
+      "Uses a prepared bundle"
+     ]
+    }
+   }
+  },
+  {
+   "block": "cards",
+   "kicker": "Where things live",
+   "lines": [
+    "s3a",
+    "s3b",
+    "s3c"
+   ],
+   "data": {
+    "layout": "grid",
+    "cards": [
+     {
+      "h": "Code",
+      "b": "GitLab"
+     },
+     {
+      "h": "Data",
+      "b": "S3, one bucket per workspace"
+     },
+     {
+      "h": "Containers",
+      "b": "ECR, immutable tags"
+     }
+    ]
+   }
+  },
+  {
+   "block": "flow",
+   "kicker": "The path",
+   "lines": [
+    "s4a",
+    "s4b",
+    "s4c",
+    "s4d"
+   ],
+   "data": {
+    "nodes": [
+     {
+      "t": "Prepare",
+      "s": "with internet"
+     },
+     {
+      "t": "Check",
+      "s": "scan can block"
+     },
+     {
+      "t": "Promote",
+      "s": "exact copies"
+     },
+     {
+      "t": "Run",
+      "s": "no route out"
+     }
+    ],
+    "back": "prepare to run"
+   }
+  },
+  {
+   "block": "cards",
+   "kicker": "Safety",
+   "lines": [
+    "s5a",
+    "s5b",
+    "s5c",
+    "s5d",
+    "s5e"
+   ],
+   "data": {
+    "layout": "grid",
+    "cards": [
+     {
+      "h": "Lock",
+      "b": "One promotion at a time"
+     },
+     {
+      "h": "Block",
+      "b": "21 Critical and High, limit 10"
+     },
+     {
+      "h": "Accept",
+      "b": "Business may accept"
+     },
+     {
+      "h": "Repeat",
+      "b": "ALREADY THERE"
+     }
+    ]
+   }
+  },
+  {
+   "block": "bigtext",
+   "kicker": "What is proven",
+   "lines": [
+    "s5f",
+    "s6a",
+    "s6b",
+    "s6c"
+   ],
+   "data": {
+    "head": "Proven today",
+    "sub": "Offline emulation on one host",
+    "tag": "Portal run: not yet"
+   }
+  }
+ ]
+}
