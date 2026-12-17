@@ -38,7 +38,7 @@ worker() {
   fi
   return $rc
 }
-brief() { sed "s#{RUN}#$RUN#g" "${BRIEFS:-press/briefs}/$1.md" > "$TMPB/$SLUG-$1.md"; echo "$TMPB/$SLUG-$1.md"; }
+brief() { sed "s#{RUN}#$RUN#g" "${BRIEFS:-press/briefs}/$1.md" > "$TMPB/$SLUG-$1.md"; [ "$1" = script ] && [ -n "${OUTLINE:-}" ] && { echo; sed "s#{RUN}#$RUN#g" "$OUTLINE"; } >> "$TMPB/$SLUG-$1.md"; echo "$TMPB/$SLUG-$1.md"; }
 
 log "START press $SLUG from $REPO"
 

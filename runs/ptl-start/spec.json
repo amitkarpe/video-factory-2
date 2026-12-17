@@ -1,0 +1,340 @@
+{
+  "title": "Start a run and watch it",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0
+  },
+  "lead_in": 1.0,
+  "gap": 0.5,
+  "tail": 1.0,
+  "lines": [
+    {
+      "id": "s1a",
+      "say": "This web app turns a hard technical process into something you can watch."
+    },
+    {
+      "id": "s1b",
+      "say": "It shows a safe practice test, step by step, from start to finish."
+    },
+    {
+      "id": "s1c",
+      "say": "A first-time user can finish a run without any help."
+    },
+    {
+      "id": "s1d",
+      "say": "Afterwards, you can read the lesson and the evidence."
+    },
+    {
+      "id": "s2a",
+      "say": "The wizard walks you through about twenty six short steps."
+    },
+    {
+      "id": "s2b",
+      "say": "You pick a practice copy and a learning goal."
+    },
+    {
+      "id": "s2c",
+      "say": "Nothing real is touched, because the targets stay internal."
+    },
+    {
+      "id": "s2d",
+      "say": "Press Launch once, because pressing twice made duplicate runs."
+    },
+    {
+      "id": "s3a",
+      "say": "After Launch, a progress strip shows four stages."
+    },
+    {
+      "id": "s3b",
+      "say": "They are Requested, Running, Checking the fix, and Lesson ready."
+    },
+    {
+      "id": "s3c",
+      "say": "Launch once looked silent to people, so this strip was added."
+    },
+    {
+      "id": "s3d",
+      "say": "When it says Lesson ready, the run is finished."
+    },
+    {
+      "id": "s4a",
+      "say": "Now watch the run on the map."
+    },
+    {
+      "id": "s4b",
+      "say": "A planner hands each step to a worker in the lab."
+    },
+    {
+      "id": "s4c",
+      "say": "The AI brain sits outside the lab and sees only text."
+    },
+    {
+      "id": "s4d",
+      "say": "It has no direct line to the target."
+    },
+    {
+      "id": "s5a",
+      "say": "Every run follows five phases, in a fixed order."
+    },
+    {
+      "id": "s5b",
+      "say": "They are Scope, Look around, Try it, Proof, and Wrap up."
+    },
+    {
+      "id": "s5c",
+      "say": "In Scope, the run is locked to one practice copy."
+    },
+    {
+      "id": "s5d",
+      "say": "In Try it, the engine proves the bug with one harmless test."
+    },
+    {
+      "id": "s5e",
+      "say": "Proof needs a real finding from the run."
+    },
+    {
+      "id": "s6a",
+      "say": "Here the bug is proven, and the counters go up."
+    },
+    {
+      "id": "s6b",
+      "say": "You see steps, requests and findings, never the details."
+    },
+    {
+      "id": "s6c",
+      "say": "The details are hidden for safety."
+    },
+    {
+      "id": "s6d",
+      "say": "Raw files stay on the lab computer, not in the app."
+    },
+    {
+      "id": "s7a",
+      "say": "The Runs list has two views for different kinds of run."
+    },
+    {
+      "id": "s7b",
+      "say": "Curated cycles show one full cycle per product."
+    },
+    {
+      "id": "s7c",
+      "say": "Experiments hold the runs you launch yourself."
+    },
+    {
+      "id": "s7d",
+      "say": "So after you launch, look in Your runs first."
+    },
+    {
+      "id": "s8a",
+      "say": "A saved copy is a recorded run, not a broken app."
+    },
+    {
+      "id": "s8b",
+      "say": "The Offline badge tells you it is a recorded copy."
+    },
+    {
+      "id": "s8c",
+      "say": "A NEGATIVE result in a lesson is good news."
+    }
+  ],
+  "scenes": [
+    {
+      "block": "bigtext",
+      "kicker": "The app",
+      "lines": [
+        "s1a",
+        "s1b",
+        "s1c",
+        "s1d"
+      ],
+      "data": {
+        "head": "Start a run",
+        "sub": "Pick, launch, watch",
+        "tag": "Visual learning"
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "Start a run",
+      "lines": [
+        "s2a",
+        "s2b",
+        "s2c",
+        "s2d"
+      ],
+      "data": {
+        "image": "start.png",
+        "marks": [
+          {
+            "x": 74,
+            "y": 11,
+            "label": "Step 1 of about 26"
+          },
+          {
+            "x": 84,
+            "y": 73,
+            "label": "Continue"
+          }
+        ],
+        "note": "You pick a practice copy and a goal"
+      }
+    },
+    {
+      "block": "flow",
+      "kicker": "After Launch",
+      "lines": [
+        "s3a",
+        "s3b",
+        "s3c",
+        "s3d"
+      ],
+      "data": {
+        "nodes": [
+          {
+            "t": "Requested",
+            "s": "sent"
+          },
+          {
+            "t": "Running",
+            "s": "in lab"
+          },
+          {
+            "t": "Checking",
+            "s": "the fix"
+          },
+          {
+            "t": "Lesson",
+            "s": "ready"
+          }
+        ],
+        "notes": []
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "Watch the run",
+      "lines": [
+        "s4a",
+        "s4b",
+        "s4c",
+        "s4d"
+      ],
+      "data": {
+        "image": "watch-scope.png",
+        "marks": [
+          {
+            "x": 27.8,
+            "y": 27,
+            "label": "Planner"
+          },
+          {
+            "x": 63,
+            "y": 28,
+            "label": "Worker"
+          },
+          {
+            "x": 79,
+            "y": 70,
+            "label": "AI brain"
+          }
+        ],
+        "note": "The map of one run"
+      }
+    },
+    {
+      "block": "flow",
+      "kicker": "Five phases",
+      "lines": [
+        "s5a",
+        "s5b",
+        "s5c",
+        "s5d",
+        "s5e"
+      ],
+      "data": {
+        "nodes": [
+          {
+            "t": "Scope",
+            "s": "one copy"
+          },
+          {
+            "t": "Look",
+            "s": "around"
+          },
+          {
+            "t": "Try",
+            "s": "harmless test"
+          },
+          {
+            "t": "Proof",
+            "s": "finding"
+          }
+        ],
+        "back": "phase one to five",
+        "notes": [
+          "Then: Wrap up"
+        ]
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "Bug proven",
+      "lines": [
+        "s6a",
+        "s6b",
+        "s6c",
+        "s6d"
+      ],
+      "data": {
+        "image": "watch-proof.png",
+        "marks": [
+          {
+            "x": 49,
+            "y": 34,
+            "label": "Bug proven"
+          }
+        ]
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Your runs",
+      "lines": [
+        "s7a",
+        "s7b",
+        "s7c",
+        "s7d"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "Your runs",
+            "b": "First view"
+          },
+          {
+            "h": "Curated",
+            "b": "Full cycle per product"
+          },
+          {
+            "h": "Experiments",
+            "b": "Your new runs"
+          }
+        ]
+      }
+    },
+    {
+      "block": "bigtext",
+      "kicker": "Good to know",
+      "lines": [
+        "s8a",
+        "s8b",
+        "s8c"
+      ],
+      "data": {
+        "head": "Saved copy",
+        "sub": "A recorded run, not a broken app"
+      }
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "title": "Read the lesson",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0
+  },
+  "lead_in": 1.0,
+  "gap": 0.5,
+  "tail": 1.0,
+  "lines": [
+    {
+      "id": "s1a",
+      "say": "A run ends with a plain lesson about what the lab proved."
+    },
+    {
+      "id": "s1b",
+      "say": "You see the bug, the fix and the check."
+    },
+    {
+      "id": "s1c",
+      "say": "The fix moves software from a vulnerable to a fixed version."
+    },
+    {
+      "id": "s1d",
+      "say": "The check is a re-scan of the same practice copy."
+    },
+    {
+      "id": "s2a",
+      "say": "The lesson names the real public CVE behind the bug."
+    },
+    {
+      "id": "s2b",
+      "say": "It is written in plain words, with no code in it."
+    },
+    {
+      "id": "s2c",
+      "say": "The NEGATIVE re-scan is the proof that the fix worked."
+    },
+    {
+      "id": "s2d",
+      "say": "The panel says when a run was independently verified."
+    },
+    {
+      "id": "s3a",
+      "say": "A run is shown only with a real finding from the lab."
+    },
+    {
+      "id": "s3b",
+      "say": "That proof comes from one harmless test, with no attack steps shown."
+    },
+    {
+      "id": "s3c",
+      "say": "Then the re-scan runs again on the fixed copy."
+    },
+    {
+      "id": "s3d",
+      "say": "NEGATIVE means the re-scan no longer finds the bug."
+    },
+    {
+      "id": "s4a",
+      "say": "The X-ray follows one step without any attack text."
+    },
+    {
+      "id": "s4b",
+      "say": "It shows connections and modules, never code."
+    },
+    {
+      "id": "s4c",
+      "say": "The display text is a fixed human sentence about the step."
+    },
+    {
+      "id": "s4d",
+      "say": "Code-like or unsafe display text is refused by the GUI."
+    },
+    {
+      "id": "s5a",
+      "say": "Patch day follows one real fix end to end in the lab."
+    },
+    {
+      "id": "s5b",
+      "say": "It names the old version and the fixed version."
+    },
+    {
+      "id": "s5c",
+      "say": "The changed files are counted, but never shown to you."
+    },
+    {
+      "id": "s5d",
+      "say": "The file count shows you how big the fix was."
+    },
+    {
+      "id": "s6a",
+      "say": "Quiz cards ask five short questions about a run."
+    },
+    {
+      "id": "s6b",
+      "say": "You answer by reading the lab's real evidence."
+    },
+    {
+      "id": "s6c",
+      "say": "Each answer points back to the run it came from."
+    },
+    {
+      "id": "s6d",
+      "say": "A junior can learn the full cycle this way."
+    },
+    {
+      "id": "s7a",
+      "say": "The team tour shows five phases of one recorded run."
+    },
+    {
+      "id": "s7b",
+      "say": "Five education pages are collected in one index."
+    },
+    {
+      "id": "s7c",
+      "say": "Three paths serve a junior, a reviewer and a manager."
+    },
+    {
+      "id": "s7d",
+      "say": "The lenses are learning experiments, and the app is the product."
+    },
+    {
+      "id": "s8a",
+      "say": "Evidence shows only file names and sizes."
+    },
+    {
+      "id": "s8b",
+      "say": "That is deliberate, not an accident."
+    },
+    {
+      "id": "s8c",
+      "say": "Raw proof stays on the lab computer, not in the app."
+    },
+    {
+      "id": "s8d",
+      "say": "So you learn the lesson without seeing how to attack."
+    }
+  ],
+  "scenes": [
+    {
+      "block": "bigtext",
+      "kicker": "After the run",
+      "lines": [
+        "s1a",
+        "s1b",
+        "s1c",
+        "s1d"
+      ],
+      "data": {
+        "head": "What the lab proved",
+        "sub": "The bug, the fix, the check",
+        "tag": "One recorded cycle"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "The lesson page",
+      "lines": [
+        "s2a",
+        "s2b",
+        "s2c",
+        "s2d"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "The bug",
+            "b": "Real public CVE"
+          },
+          {
+            "h": "The fix",
+            "b": "Vulnerable to fixed"
+          },
+          {
+            "h": "The check",
+            "b": "NEGATIVE re-scan"
+          },
+          {
+            "h": "Verified",
+            "b": "Round named in panel"
+          }
+        ]
+      }
+    },
+    {
+      "block": "beforeafter",
+      "kicker": "NEGATIVE is good news",
+      "lines": [
+        "s3a",
+        "s3b",
+        "s3c",
+        "s3d"
+      ],
+      "data": {
+        "before": {
+          "t": "Bug found",
+          "lines": [
+            "A real finding",
+            "One harmless test",
+            "Bug proven"
+          ]
+        },
+        "after": {
+          "t": "Re-scan",
+          "lines": [
+            "Fixed copy",
+            "No bug found",
+            "NEGATIVE result"
+          ]
+        }
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "X-ray",
+      "lines": [
+        "s4a",
+        "s4b",
+        "s4c",
+        "s4d"
+      ],
+      "data": {
+        "image": "xray-worker.png",
+        "marks": [
+          {
+            "x": 2,
+            "y": 13,
+            "label": "X-ray"
+          },
+          {
+            "x": 82,
+            "y": 19,
+            "label": "Story"
+          },
+          {
+            "x": 87,
+            "y": 75,
+            "label": "Bug proven"
+          }
+        ],
+        "note": "Connections and modules, never code"
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "Patch day",
+      "lines": [
+        "s5a",
+        "s5b",
+        "s5c",
+        "s5d"
+      ],
+      "data": {
+        "image": "patch.png",
+        "marks": []
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "Quiz cards",
+      "lines": [
+        "s6a",
+        "s6b",
+        "s6c",
+        "s6d"
+      ],
+      "data": {
+        "image": "quiz.png",
+        "marks": [],
+        "note": "Five questions from real evidence"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Ways to learn",
+      "lines": [
+        "s7a",
+        "s7b",
+        "s7c",
+        "s7d"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "Team tour",
+            "b": "Five phases"
+          },
+          {
+            "h": "Patch day",
+            "b": "One real fix"
+          },
+          {
+            "h": "Quiz cards",
+            "b": "Five questions"
+          },
+          {
+            "h": "X-ray",
+            "b": "One step deeply"
+          }
+        ]
+      }
+    },
+    {
+      "block": "bigtext",
+      "kicker": "Good to know",
+      "lines": [
+        "s8a",
+        "s8b",
+        "s8c",
+        "s8d"
+      ],
+      "data": {
+        "head": "Names and sizes only",
+        "sub": "Raw proof stays private"
+      }
+    }
+  ]
+}

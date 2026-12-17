@@ -1,0 +1,310 @@
+{
+  "title": "One bug, start to finish",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0
+  },
+  "lead_in": 1.0,
+  "gap": 0.5,
+  "tail": 1.0,
+  "lines": [
+    {
+      "id": "s1a",
+      "say": "This is the story of one real bug, from the start to the finish."
+    },
+    {
+      "id": "s1b",
+      "say": "The product is Apache Solr, a search platform, in a lab practice copy."
+    },
+    {
+      "id": "s1c",
+      "say": "The bug has a public CVE number, and it is on the known exploited list."
+    },
+    {
+      "id": "s1d",
+      "say": "Nothing here touched a live service anywhere in the world at any time."
+    },
+    {
+      "id": "s2a",
+      "say": "The lab copy ran Solr version 8.1.1, which is vulnerable."
+    },
+    {
+      "id": "s2b",
+      "say": "The bug is rated seven point two out of ten for severity."
+    },
+    {
+      "id": "s2c",
+      "say": "In plain words, one screen trusted too much of what a visitor sent."
+    },
+    {
+      "id": "s2d",
+      "say": "Solr fixed it in version 8.2.0 in the patched twin."
+    },
+    {
+      "id": "s3a",
+      "say": "The lab then follows its four steps in a fixed order."
+    },
+    {
+      "id": "s3b",
+      "say": "First, the engine proves the bug with one single harmless test."
+    },
+    {
+      "id": "s3c",
+      "say": "Next, the patch upgrades the practice copy to the fixed version."
+    },
+    {
+      "id": "s3d",
+      "say": "Then the re-scan runs again, and it finds nothing."
+    },
+    {
+      "id": "s3e",
+      "say": "That result is called negative, and negative means the bug is fixed."
+    },
+    {
+      "id": "s4a",
+      "say": "A run counts only if it passes the lab's proof gate."
+    },
+    {
+      "id": "s4b",
+      "say": "The gate needs a real finding and a negative re-scan."
+    },
+    {
+      "id": "s4c",
+      "say": "Screens show the result, never how the bug is triggered."
+    },
+    {
+      "id": "s4d",
+      "say": "And nothing outside the lab is touched at any point during the run."
+    },
+    {
+      "id": "s5a",
+      "say": "Before the fix, the practice copy ran Solr 8.1.1."
+    },
+    {
+      "id": "s5b",
+      "say": "The same harmless test proved the bug there in the lab."
+    },
+    {
+      "id": "s5c",
+      "say": "After the fix, the patched twin ran Solr 8.2.0."
+    },
+    {
+      "id": "s5d",
+      "say": "The same test was blocked, so the re-scan was negative."
+    },
+    {
+      "id": "s6a",
+      "say": "The re-scan took only forty five seconds to finish."
+    },
+    {
+      "id": "s6b",
+      "say": "The lab left no containers behind in the teardown readback."
+    },
+    {
+      "id": "s6c",
+      "say": "The GUI teaching test passed fifty one out of fifty one checks."
+    },
+    {
+      "id": "s6d",
+      "say": "So the whole cycle was quick and left nothing behind."
+    },
+    {
+      "id": "s7a",
+      "say": "A negative re-scan is good news for the learner."
+    },
+    {
+      "id": "s7b",
+      "say": "It means the fix worked on the same practice copy."
+    },
+    {
+      "id": "s7c",
+      "say": "You learned the bug, the fix and the check, in order."
+    },
+    {
+      "id": "s7d",
+      "say": "That is one full cycle, with one real bug in the lab."
+    }
+  ],
+  "scenes": [
+    {
+      "block": "bigtext",
+      "kicker": "One bug",
+      "lines": [
+        "s1a",
+        "s1b",
+        "s1c",
+        "s1d"
+      ],
+      "data": {
+        "head": "Apache Solr search bug",
+        "sub": "From bug to fixed",
+        "tag": "Known-exploited list"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "The bug",
+      "lines": [
+        "s2a",
+        "s2b",
+        "s2c",
+        "s2d"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "Solr 8.1.1",
+            "b": "Vulnerable lab copy"
+          },
+          {
+            "h": "Severity 7.2",
+            "b": "Out of ten"
+          },
+          {
+            "h": "One screen",
+            "b": "Trusted too much"
+          },
+          {
+            "h": "Fixed in 8.2.0",
+            "b": "The patched twin"
+          }
+        ]
+      }
+    },
+    {
+      "block": "flow",
+      "kicker": "The cycle",
+      "lines": [
+        "s3a",
+        "s3b",
+        "s3c",
+        "s3d",
+        "s3e"
+      ],
+      "data": {
+        "nodes": [
+          {
+            "t": "Prove",
+            "s": "harmless test"
+          },
+          {
+            "t": "Patch",
+            "s": "fixed version"
+          },
+          {
+            "t": "Re-scan",
+            "s": "NEGATIVE"
+          },
+          {
+            "t": "Fixed",
+            "s": "bug gone"
+          }
+        ],
+        "notes": [
+          "NEGATIVE = fixed"
+        ]
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "The proof",
+      "lines": [
+        "s4a",
+        "s4b",
+        "s4c",
+        "s4d"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "Real finding",
+            "b": "Proven in the lab"
+          },
+          {
+            "h": "Proof gate",
+            "b": "Passed"
+          },
+          {
+            "h": "Re-scan",
+            "b": "NEGATIVE"
+          },
+          {
+            "h": "Lab only",
+            "b": "Nothing outside"
+          }
+        ]
+      }
+    },
+    {
+      "block": "beforeafter",
+      "kicker": "The fix",
+      "lines": [
+        "s5a",
+        "s5b",
+        "s5c",
+        "s5d"
+      ],
+      "data": {
+        "before": {
+          "t": "Vulnerable",
+          "lines": [
+            "Solr 8.1.1",
+            "Real CVE",
+            "Practice copy"
+          ]
+        },
+        "after": {
+          "t": "Fixed",
+          "lines": [
+            "Solr 8.2.0",
+            "Patched twin",
+            "NEGATIVE"
+          ]
+        }
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "The numbers",
+      "lines": [
+        "s6a",
+        "s6b",
+        "s6c",
+        "s6d"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "45 s",
+            "b": "Re-scan time"
+          },
+          {
+            "h": "0",
+            "b": "Containers left"
+          },
+          {
+            "h": "51/51",
+            "b": "Teaching test passed"
+          }
+        ]
+      }
+    },
+    {
+      "block": "bigtext",
+      "kicker": "The result",
+      "lines": [
+        "s7a",
+        "s7b",
+        "s7c",
+        "s7d"
+      ],
+      "data": {
+        "head": "NEGATIVE = fixed",
+        "sub": "The re-scan finds nothing"
+      }
+    }
+  ]
+}

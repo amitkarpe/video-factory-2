@@ -8,7 +8,8 @@
     "flow":    {"list": "nodes", "list_len": [3, 4], "max_chars": {"t": 22, "s": 28, "note": 46, "back": 40}, "notes_max": 3},
     "chart":   {"list": "bars", "list_len": [3, 6], "max_chars": {"title": 40, "unit": 10, "label": 16, "note": 50}},
     "code":    {"list": "lines", "list_len": [4, 8], "max_chars": {"file": 40, "line": 54, "note": 48}},
-    "beforeafter": {"max_chars": {"t": 16, "line": 24}, "lines_max": 4}
+    "beforeafter": {"max_chars": {"t": 16, "line": 24}, "lines_max": 4},
+    "screen": {"list": "marks", "list_len": [0, 4], "max_chars": {"label": 22, "note": 60}, "image_pattern": "^[A-Za-z0-9._-]+\\.(png|jpg|jpeg)$"}
   },
   "kicker_max": 28
 }

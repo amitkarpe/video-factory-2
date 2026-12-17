@@ -5,7 +5,7 @@
 
 spec.json = {"title": str, "voice": {...}, "lead_in": 1.0, "gap": 0.6, "tail": 2.0,
              "lines": [{"id": "s1a", "say": "..."}],
-             "scenes": [{"block": "bigtext|cards|flow|chart|code|beforeafter", "kicker": str,
+             "scenes": [{"block": "bigtext|cards|flow|chart|code|beforeafter|screen", "kicker": str,
                          "lines": ["s1a", ...], "data": {...}}]}
 Free models write this file. They only fill words and numbers; the blocks (layout, motion) are frozen in press/blocks/.
 """
@@ -99,6 +99,21 @@ for n, s in enumerate(sc, 1):
             ps = p.get("lines", [])
             if not 1 <= len(ps) <= spc["lines_max"]: err(f"{w} {side}: 1 to {spc['lines_max']} lines")
             for i, t in enumerate(ps, 1): s_ok(t, mc["line"], f"{w} {side} line {i}")
+    elif b == "screen":
+        image = d.get("image")
+        if not isinstance(image, str) or not re.fullmatch(spc["image_pattern"], image):
+            err(f"{w}: image must be a file name ending in .png, .jpg or .jpeg")
+        elif not (pathlib.Path(sys.argv[1]).parent / "assets" / image).is_file():
+            err(f"{w}: image file not found at assets/{image}")
+        marks = d.get("marks", []); a, z = spc["list_len"]
+        if not a <= len(marks) <= z: err(f"{w}: {len(marks)} marks; need {a} to {z}")
+        for i, m in enumerate(marks, 1):
+            s_ok(m.get("label"), mc["label"], f"{w} mark {i} label")
+            for k in ("x", "y"):
+                v = m.get(k)
+                if not isinstance(v, (int, float)) or isinstance(v, bool) or not 0 <= v <= 100:
+                    err(f"{w} mark {i}: {k} must be a number from 0 to 100")
+        if d.get("note"): s_ok(d["note"], mc["note"], f"{w} note")
 if used != ids: err("scenes must use every narration line once, in order (scene lines joined must equal the lines list)")
 print("\n".join(["PROBLEM: " + m for m in bad]) if bad else f"OK: spec valid ({len(sc)} scenes, {len(ids)} lines, {words} words)")
 sys.exit(1 if bad else 0)

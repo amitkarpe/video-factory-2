@@ -35,6 +35,11 @@ def item_count(block, data):
         return len(data.get("lines", []))
     if block == "beforeafter":
         return 2
+    if block == "screen":
+        n = 1 + len(data.get("marks", []))
+        if data.get("note"):
+            n += 1
+        return n
     raise ValueError(block)
 
 
@@ -393,4 +398,106 @@ def beforeafter(scene, data, cues, kicker=""):
         + "\n".join("  " + h for h in items_html)
         + "\n</div>"
     )
+    return html, gsap
+
+def screen(scene, data, cues, kicker=""):
+    """A real screenshot with numbered callouts (ring + attached label chip)."""
+    N = scene
+    image = data.get("image", "")
+    marks = data.get("marks", [])
+    note = data.get("note")
+    # picture box: left 160, top 130, 1280 x 720 (ends x 1440, y 850)
+    L, T, W, H = 160, 130, 1280, 720
+    ring, chip_h = 64, 60
+    items_html = [
+        f'<div id="mf{N}" style="position:absolute;left:{L}px;top:{T}px;width:{W}px;height:{H}px;'
+        f'border:6px solid var(--navy);opacity:0">'
+        f'<img src="assets/{_esc(image)}" style="width:100%;height:100%;object-fit:cover;display:block" alt=""></div>'
+    ]
+    gsap = [f'fin("#mf{N}", {_fmt(cues[0])}, .5);']
+    placed = []   # bounding rects of pills already laid out
+    dropped = []  # marks whose chip had to be dropped
+
+    def overlap(rect):
+        x0, y0, x1, y1 = rect
+        for a0, b0, a1, b1 in placed:
+            ix = min(x1, a1) - max(x0, a0)
+            iy = min(y1, b1) - max(y0, b0)
+            if ix > 4 and iy > 4:
+                return True
+        return False
+
+    for i, m in enumerate(marks):
+        px = float(m.get("x", 50))
+        py = float(m.get("y", 50))
+        label = m.get("label", "")
+        # ring centre exactly on (x%, y%), kept inside the picture
+        cx = max(L + ring / 2, min(L + W - ring / 2, L + px / 100 * W))
+        cy = max(T + ring / 2, min(T + H - ring / 2, T + py / 100 * H))
+        rx, ry = cx - ring / 2, cy - ring / 2
+        ew = min(560, max(120, len(label) * 24 + 40))
+
+        def build(side):
+            # chip touches the ring on the chosen side; no vertical shift
+            if side == "right":
+                chip_x = cx + ring / 2
+                dx = -20
+            else:
+                chip_x = cx - ring / 2 - ew
+                dx = 20
+            chip_x = max(L, min(L + W - ew, chip_x))
+            chip_y = cy - chip_h / 2
+            rect = (min(rx, chip_x), min(ry, chip_y),
+                    max(rx + ring, chip_x + ew), max(ry + ring, chip_y + chip_h))
+            return chip_x, chip_y, dx, rect
+
+        side = "right" if px <= 60 else "left"
+        chip_x, chip_y, dx, rect = build(side)
+        if overlap(rect):
+            side = "left" if side == "right" else "right"
+            chip_x, chip_y, dx, rect = build(side)
+            if overlap(rect):
+                # still overlapping: ring only, no chip
+                dropped.append(label)
+                chip_on = False
+                rect = (rx, ry, rx + ring, ry + ring)
+            else:
+                chip_on = True
+        else:
+            chip_on = True
+        placed.append(rect)
+
+        items_html.append(
+            f'<div id="mr{N}_{i}" style="position:absolute;left:{int(rx)}px;top:{int(ry)}px;'
+            f'width:{ring}px;height:{ring}px;border:6px solid var(--gold);border-radius:50%;'
+            f'background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;'
+            f'font:900 40px var(--font);color:var(--navy);opacity:0">{i + 1}</div>'
+        )
+        if chip_on:
+            items_html.append(
+                f'<div id="ml{N}_{i}" style="position:absolute;left:{int(chip_x)}px;top:{int(chip_y)}px;'
+                f'width:{ew}px;height:{chip_h}px;padding:8px 20px;background:var(--navy);color:#fff;'
+                f'font:900 44px/44px var(--font);white-space:nowrap;display:flex;align-items:center;'
+                f'opacity:0">{_esc(label)}</div>'
+            )
+        cq = cues[i + 1] if i + 1 < len(cues) else cues[-1]
+        gsap.append(f'pop("#mr{N}_{i}", {_fmt(cq)}, .5);')
+        if chip_on:
+            gsap.append(
+                f'tl.fromTo("#ml{N}_{i}", {{opacity:0, x:{dx}}}, '
+                f'{{opacity:1, x:0, duration:.3, ease:"power2.out"}}, {_fmt(cq)});'
+            )
+    if note:
+        items_html.append(
+            f'<div id="mn{N}" class="sub" style="top:855px;font-size:44px;white-space:nowrap;opacity:0">{_esc(note)}</div>'
+        )
+        gsap.append(f'fin("#mn{N}", {_fmt(cues[-1])}, .5);')
+    html = (
+        f'<div id="sc{N}" class="scene">\n'
+        f'  <div class="kick">{_esc(kicker)}</div>\n'
+        + "\n".join("  " + h for h in items_html)
+        + "\n</div>"
+    )
+    if dropped:
+        print("screen: chip dropped (ring only) for: " + ", ".join(dropped))
     return html, gsap
