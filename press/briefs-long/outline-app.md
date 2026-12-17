@@ -5,7 +5,7 @@ s1a: This web app turns a hard technical process into something you can watch.
 s1b: It shows a safe practice test, step by step, from start to finish.
 s1c: It needs a desktop screen, at least twelve eighty by eight hundred pixels.
 s1d: Afterwards, you can read the lesson and the evidence.
-Scene 2 `screen` kicker "The Runs page": image `runs.png`, marks `[{"x":25.6,"y":17,"label":"Curated cycles"},{"x":36.5,"y":17,"label":"Experiments"},{"x":76,"y":31,"label":"Watch"}]`, note "Open a recorded run".
+Scene 2 `screen` kicker "The Runs page": image `runs.png`, marks `[{"x":25.6,"y":17,"label":"Curated cycles"},{"x":76,"y":31,"label":"Watch"}]`, note "Open a recorded run".
 s2a: The app starts with a list of recorded runs.
 s2b: There are 46 of them in the app.
 s2c: Twenty seven are curated cycles, one full cycle per product.

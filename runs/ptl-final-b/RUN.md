@@ -1,6 +1,6 @@
 # Run record: ptl-final-b
 
-Started 2026-12-17 13:10:49 SGT; finished 13:13:37 SGT; elapsed 2 min.
+Started 2026-12-17 13:24:37 SGT; finished 13:27:22 SGT; elapsed 2 min.
 
 | Role | Evidence | Models tried and result |
 |---|---|---|

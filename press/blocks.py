@@ -462,6 +462,8 @@ def screen(scene, data, cues, kicker=""):
                 dropped.append(label)
                 chip_on = False
                 rect = (rx, ry, rx + ring, ry + ring)
+                if overlap(rect):
+                    raise ValueError(f"screen: mark {label!r} collides with an earlier mark; move it or remove it")
             else:
                 chip_on = True
         else:
