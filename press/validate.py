@@ -17,6 +17,8 @@ L = json.loads((pathlib.Path(__file__).parent / "limits.json").read_text())
 import os
 if os.environ.get("PRESS_SHORT"):  # short film (about 90 s): fewer words and scenes
     L["words_total"], L["scenes"] = [200, 290], [5, 7]
+if os.environ.get("PRESS_LONG"):  # long training film (4 to 5 minutes)
+    L["words_total"], L["scenes"] = [650, 1000], [14, 20]
 bad = []
 def err(m): bad.append(m)
 def s_ok(v, n, where):

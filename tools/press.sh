@@ -5,6 +5,7 @@
 # Steps: digest -> facts (+quote check) -> spec (+limits check) -> voice -> page -> checks
 #        (hyperframes, layout, video) with up to 2 fix rounds -> render -> mux -> cost report.
 # Short or concept film: PRESS_SHORT=1 BRIEFS=press/briefs-concept MIN_S=70 MAX_S=110 tools/press.sh <dir> <slug>
+# Long training film (4 to 5 min): PRESS_LONG=1 BRIEFS=press/briefs-long OUTLINE=<outline.md> MIN_S=220 MAX_S=360 tools/press.sh <dir> <slug>
 # Needs: OPENCODE_BIN (default tools/opencode-standalone), uv, node_modules (hyperframes, gsap, playwright-core), ffmpeg.
 set -uo pipefail
 REPO="${1:?usage: tools/press.sh <repo-dir> <slug>}"; SLUG="${2:?slug}"
@@ -38,7 +39,7 @@ worker() {
   fi
   return $rc
 }
-brief() { sed "s#{RUN}#$RUN#g" "${BRIEFS:-press/briefs}/$1.md" > "$TMPB/$SLUG-$1.md"; [ "$1" = script ] && [ -n "${OUTLINE:-}" ] && { echo; sed "s#{RUN}#$RUN#g" "$OUTLINE"; } >> "$TMPB/$SLUG-$1.md"; echo "$TMPB/$SLUG-$1.md"; }
+brief() { sed "s#{RUN}#$RUN#g" "${BRIEFS:-press/briefs}/$1.md" > "$TMPB/$SLUG-$1.md"; { [ "$1" = script ] || [ "$1" = facts ]; } && [ -n "${OUTLINE:-}" ] && { echo; sed "s#{RUN}#$RUN#g" "$OUTLINE"; } >> "$TMPB/$SLUG-$1.md"; echo "$TMPB/$SLUG-$1.md"; }
 
 log "START press $SLUG from $REPO"
 

@@ -1,0 +1,790 @@
+{
+  "title": "The lab app: a guided tour",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0
+  },
+  "lead_in": 1.0,
+  "gap": 0.5,
+  "tail": 1.0,
+  "lines": [
+    {
+      "id": "s1a",
+      "say": "This web app turns a hard technical process into something you can watch."
+    },
+    {
+      "id": "s1b",
+      "say": "It shows a safe practice test, step by step, from start to finish."
+    },
+    {
+      "id": "s1c",
+      "say": "It needs a desktop screen, at least twelve eighty by eight hundred pixels."
+    },
+    {
+      "id": "s1d",
+      "say": "Afterwards, you can read the lesson and the evidence."
+    },
+    {
+      "id": "s2a",
+      "say": "The app starts with a list of recorded runs."
+    },
+    {
+      "id": "s2b",
+      "say": "There are 46 of them in the app."
+    },
+    {
+      "id": "s2c",
+      "say": "Twenty seven are curated cycles, one full cycle per product."
+    },
+    {
+      "id": "s2d",
+      "say": "Nineteen are experiments, and your own new runs land there."
+    },
+    {
+      "id": "s2e",
+      "say": "Finished, failed and timed out runs all stay, because failures are lessons."
+    },
+    {
+      "id": "s3a",
+      "say": "To start your own run, open the wizard."
+    },
+    {
+      "id": "s3b",
+      "say": "It walks you through about twenty six short steps."
+    },
+    {
+      "id": "s3c",
+      "say": "You pick a practice copy and a learning goal."
+    },
+    {
+      "id": "s3d",
+      "say": "Nothing real is touched, because the targets stay internal."
+    },
+    {
+      "id": "s3e",
+      "say": "A scope lock keeps the run to one practice copy."
+    },
+    {
+      "id": "s4a",
+      "say": "Press Launch once, because pressing twice made duplicate runs."
+    },
+    {
+      "id": "s4b",
+      "say": "After Launch, a progress strip shows four stages."
+    },
+    {
+      "id": "s4c",
+      "say": "They are Requested, Running, Checking the fix, and Lesson ready."
+    },
+    {
+      "id": "s4d",
+      "say": "Launch once looked silent to people, so this strip was added."
+    },
+    {
+      "id": "s4e",
+      "say": "When it says Lesson ready, the run is finished."
+    },
+    {
+      "id": "s5a",
+      "say": "Now watch a run on the map."
+    },
+    {
+      "id": "s5b",
+      "say": "A planner hands each step to a worker in the lab."
+    },
+    {
+      "id": "s5c",
+      "say": "The AI brain sits outside the lab and sees only text."
+    },
+    {
+      "id": "s5d",
+      "say": "It has no direct line to the target."
+    },
+    {
+      "id": "s5e",
+      "say": "The scope lock shows that the run stays on one address."
+    },
+    {
+      "id": "s6a",
+      "say": "Every run follows five phases, in a fixed order."
+    },
+    {
+      "id": "s6b",
+      "say": "In Scope, the agent may touch one address only."
+    },
+    {
+      "id": "s6c",
+      "say": "In Look around, the checks are read only, and nothing is changed."
+    },
+    {
+      "id": "s6d",
+      "say": "In Try it, the engine runs one harmless test."
+    },
+    {
+      "id": "s6e",
+      "say": "In Proof, the answer proves the bug, and the lab records it."
+    },
+    {
+      "id": "s7a",
+      "say": "On the timeline, a red dot marks the proof."
+    },
+    {
+      "id": "s7b",
+      "say": "Click it, and the run jumps to that moment."
+    },
+    {
+      "id": "s7c",
+      "say": "The counters show steps, requests and findings."
+    },
+    {
+      "id": "s7d",
+      "say": "The details stay hidden, and raw files stay on the lab computer."
+    },
+    {
+      "id": "s8a",
+      "say": "In Wrap up, the planner judges the run."
+    },
+    {
+      "id": "s8b",
+      "say": "The lab then cleans up, and the practice copy is left as it was."
+    },
+    {
+      "id": "s8c",
+      "say": "The result here reads one finding."
+    },
+    {
+      "id": "s8d",
+      "say": "Press Evidence at the top right to see what the lab proved."
+    },
+    {
+      "id": "s9a",
+      "say": "The Evidence panel opens with a plain lesson."
+    },
+    {
+      "id": "s9b",
+      "say": "It names the real public CVE behind the bug."
+    },
+    {
+      "id": "s9c",
+      "say": "The fix moves the software from a vulnerable version to a fixed version."
+    },
+    {
+      "id": "s9d",
+      "say": "The check is a re-scan of the same practice copy."
+    },
+    {
+      "id": "s9e",
+      "say": "The panel says when a run was independently verified."
+    },
+    {
+      "id": "s10a",
+      "say": "Now the verdict, which says negative."
+    },
+    {
+      "id": "s10b",
+      "say": "Negative sounds bad, but it is the good result."
+    },
+    {
+      "id": "s10c",
+      "say": "After the fix, the same test is tried again, and it fails."
+    },
+    {
+      "id": "s10d",
+      "say": "When the test fails, the bug is gone."
+    },
+    {
+      "id": "s10e",
+      "say": "Some runs say Not recorded, which means not exported, not never fixed."
+    },
+    {
+      "id": "s11a",
+      "say": "The X-ray follows one step, with no attack text."
+    },
+    {
+      "id": "s11b",
+      "say": "It shows connections and modules, never code."
+    },
+    {
+      "id": "s11c",
+      "say": "Pick a character, such as Worker one, and read its story."
+    },
+    {
+      "id": "s11d",
+      "say": "Every line is a fixed human sentence, and the details stay redacted."
+    },
+    {
+      "id": "s12a",
+      "say": "Patch day follows one real fix, end to end."
+    },
+    {
+      "id": "s12b",
+      "say": "A practice copy of Django 3.2.4 had a real bug, and Django 3.2.5 fixes it."
+    },
+    {
+      "id": "s12c",
+      "say": "The page shows only file names and line counts, never the lines."
+    },
+    {
+      "id": "s12d",
+      "say": "Django's own fix changed two files, with six lines added and two removed."
+    },
+    {
+      "id": "s12e",
+      "say": "A security fix can be this small, and small is easy to review."
+    },
+    {
+      "id": "s13a",
+      "say": "Quiz cards ask five short questions about real runs."
+    },
+    {
+      "id": "s13b",
+      "say": "Each one can be answered only by reading the lab's evidence."
+    },
+    {
+      "id": "s13c",
+      "say": "Try first, then press Show the answer."
+    },
+    {
+      "id": "s13d",
+      "say": "There is no score, because the quiz is for you."
+    },
+    {
+      "id": "s14a",
+      "say": "Five learning pages teach the same lab from different sides."
+    },
+    {
+      "id": "s14b",
+      "say": "A junior starts with the team tour, then the X-ray and the quiz."
+    },
+    {
+      "id": "s14c",
+      "say": "A reviewer reads Patch day and the X-ray."
+    },
+    {
+      "id": "s14d",
+      "say": "A manager watches the short video, then reads Patch day."
+    },
+    {
+      "id": "s15a",
+      "say": "The team tour follows one recorded run, from start to finish."
+    },
+    {
+      "id": "s15b",
+      "say": "It is a Drupal run, one minute fifty nine seconds long."
+    },
+    {
+      "id": "s15c",
+      "say": "The pictures and the video were taken from the live app."
+    },
+    {
+      "id": "s15d",
+      "say": "A fifty seven second silent video has the words in the picture."
+    },
+    {
+      "id": "s16a",
+      "say": "The guide page is the front door."
+    },
+    {
+      "id": "s16b",
+      "say": "It says to start with the team tour."
+    },
+    {
+      "id": "s16c",
+      "say": "The app is the product, with the live arena as its main screen."
+    },
+    {
+      "id": "s16d",
+      "say": "The gallery shows the same run through other lenses, which are style experiments."
+    },
+    {
+      "id": "s17a",
+      "say": "A saved copy is a recorded run, not a broken app."
+    },
+    {
+      "id": "s17b",
+      "say": "The Offline badge tells you it is a recorded copy."
+    },
+    {
+      "id": "s17c",
+      "say": "Evidence shows only file names and sizes, on purpose."
+    },
+    {
+      "id": "s17d",
+      "say": "Raw proof stays on the lab computer, never in the app."
+    },
+    {
+      "id": "s18a",
+      "say": "Now try it yourself."
+    },
+    {
+      "id": "s18b",
+      "say": "Press Space to pause, and use the arrow keys to step."
+    },
+    {
+      "id": "s18c",
+      "say": "Find the red dot, then press Evidence."
+    },
+    {
+      "id": "s18d",
+      "say": "That is the whole lesson: the bug, the fix and the check."
+    }
+  ],
+  "scenes": [
+    {
+      "block": "bigtext",
+      "kicker": "The app",
+      "lines": [
+        "s1a",
+        "s1b",
+        "s1c",
+        "s1d"
+      ],
+      "data": {
+        "head": "The lab app",
+        "sub": "Start, watch, learn",
+        "tag": "A guided tour"
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "The Runs page",
+      "lines": [
+        "s2a",
+        "s2b",
+        "s2c",
+        "s2d",
+        "s2e"
+      ],
+      "data": {
+        "image": "runs.png",
+        "marks": [
+          {
+            "x": 25.6,
+            "y": 17,
+            "label": "Curated cycles"
+          },
+          {
+            "x": 76,
+            "y": 31,
+            "label": "Watch"
+          }
+        ],
+        "note": "Open a recorded run"
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "Start a run",
+      "lines": [
+        "s3a",
+        "s3b",
+        "s3c",
+        "s3d",
+        "s3e"
+      ],
+      "data": {
+        "image": "start.png",
+        "marks": [
+          {
+            "x": 74,
+            "y": 11,
+            "label": "Step 1 of about 26"
+          },
+          {
+            "x": 84,
+            "y": 73,
+            "label": "Continue"
+          }
+        ],
+        "note": "You pick a practice copy and a goal"
+      }
+    },
+    {
+      "block": "flow",
+      "kicker": "After Launch",
+      "lines": [
+        "s4a",
+        "s4b",
+        "s4c",
+        "s4d",
+        "s4e"
+      ],
+      "data": {
+        "nodes": [
+          {
+            "t": "Requested",
+            "s": "sent"
+          },
+          {
+            "t": "Running",
+            "s": "in lab"
+          },
+          {
+            "t": "Checking",
+            "s": "the fix"
+          },
+          {
+            "t": "Lesson",
+            "s": "ready"
+          }
+        ],
+        "notes": []
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "Watch the run",
+      "lines": [
+        "s5a",
+        "s5b",
+        "s5c",
+        "s5d",
+        "s5e"
+      ],
+      "data": {
+        "image": "watch-scope.png",
+        "marks": [
+          {
+            "x": 27.8,
+            "y": 27,
+            "label": "Planner"
+          },
+          {
+            "x": 63,
+            "y": 28,
+            "label": "Worker"
+          },
+          {
+            "x": 79,
+            "y": 70,
+            "label": "AI brain"
+          }
+        ],
+        "note": "The map of one run"
+      }
+    },
+    {
+      "block": "flow",
+      "kicker": "Five phases",
+      "lines": [
+        "s6a",
+        "s6b",
+        "s6c",
+        "s6d",
+        "s6e"
+      ],
+      "data": {
+        "nodes": [
+          {
+            "t": "Scope",
+            "s": "one address"
+          },
+          {
+            "t": "Look",
+            "s": "around"
+          },
+          {
+            "t": "Try",
+            "s": "harmless test"
+          },
+          {
+            "t": "Proof",
+            "s": "finding"
+          }
+        ],
+        "notes": [
+          "Then: Wrap up"
+        ]
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "The red dot",
+      "lines": [
+        "s7a",
+        "s7b",
+        "s7c",
+        "s7d"
+      ],
+      "data": {
+        "image": "watch-proof.png",
+        "marks": [
+          {
+            "x": 49,
+            "y": 34,
+            "label": "Bug proven"
+          }
+        ],
+        "note": "Steps, requests and findings count up"
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "Wrap up",
+      "lines": [
+        "s8a",
+        "s8b",
+        "s8c",
+        "s8d"
+      ],
+      "data": {
+        "image": "watch-wrap.png",
+        "marks": [
+          {
+            "x": 43,
+            "y": 8,
+            "label": "Wrap up"
+          },
+          {
+            "x": 96,
+            "y": 8,
+            "label": "Evidence"
+          }
+        ],
+        "note": "The planner judges it"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "What the lab proved",
+      "lines": [
+        "s9a",
+        "s9b",
+        "s9c",
+        "s9d",
+        "s9e"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "The bug",
+            "b": "Real public CVE"
+          },
+          {
+            "h": "The fix",
+            "b": "Vulnerable to fixed"
+          },
+          {
+            "h": "The check",
+            "b": "NEGATIVE re-scan"
+          },
+          {
+            "h": "Verified",
+            "b": "Named in the panel"
+          }
+        ]
+      }
+    },
+    {
+      "block": "beforeafter",
+      "kicker": "NEGATIVE is good news",
+      "lines": [
+        "s10a",
+        "s10b",
+        "s10c",
+        "s10d",
+        "s10e"
+      ],
+      "data": {
+        "before": {
+          "t": "Bug found",
+          "lines": [
+            "A real finding",
+            "One harmless test",
+            "Bug proven"
+          ]
+        },
+        "after": {
+          "t": "Re-scan",
+          "lines": [
+            "Fixed copy",
+            "Same test fails",
+            "NEGATIVE"
+          ]
+        }
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "X-ray",
+      "lines": [
+        "s11a",
+        "s11b",
+        "s11c",
+        "s11d"
+      ],
+      "data": {
+        "image": "xray-worker.png",
+        "marks": [
+          {
+            "x": 2,
+            "y": 13,
+            "label": "X-ray"
+          },
+          {
+            "x": 82,
+            "y": 19,
+            "label": "Story"
+          },
+          {
+            "x": 87,
+            "y": 75,
+            "label": "Bug proven"
+          }
+        ],
+        "note": "Connections and modules, never code"
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "Patch day",
+      "lines": [
+        "s12a",
+        "s12b",
+        "s12c",
+        "s12d",
+        "s12e"
+      ],
+      "data": {
+        "image": "patch.png",
+        "marks": [],
+        "note": "One real fix end to end"
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "Quiz cards",
+      "lines": [
+        "s13a",
+        "s13b",
+        "s13c",
+        "s13d"
+      ],
+      "data": {
+        "image": "quiz.png",
+        "marks": [],
+        "note": "Five questions from real evidence"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Pick your path",
+      "lines": [
+        "s14a",
+        "s14b",
+        "s14c",
+        "s14d"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "Junior",
+            "b": "Tour, X-ray, quiz"
+          },
+          {
+            "h": "Reviewer",
+            "b": "Patch day, X-ray"
+          },
+          {
+            "h": "Manager",
+            "b": "Video, Patch day, tour"
+          }
+        ]
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "Team tour",
+      "lines": [
+        "s15a",
+        "s15b",
+        "s15c",
+        "s15d"
+      ],
+      "data": {
+        "image": "tour.png",
+        "marks": [
+          {
+            "x": 79,
+            "y": 32,
+            "label": "57-second video"
+          }
+        ],
+        "note": "One recorded run, five phases"
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "The guide",
+      "lines": [
+        "s16a",
+        "s16b",
+        "s16c",
+        "s16d"
+      ],
+      "data": {
+        "image": "guide.png",
+        "marks": [
+          {
+            "x": 36,
+            "y": 40,
+            "label": "Start here"
+          },
+          {
+            "x": 25,
+            "y": 62,
+            "label": "The app"
+          },
+          {
+            "x": 54,
+            "y": 62,
+            "label": "The gallery"
+          }
+        ],
+        "note": "Start with the team tour"
+      }
+    },
+    {
+      "block": "beforeafter",
+      "kicker": "Good to know",
+      "lines": [
+        "s17a",
+        "s17b",
+        "s17c",
+        "s17d"
+      ],
+      "data": {
+        "before": {
+          "t": "Saved copy",
+          "lines": [
+            "Recorded run",
+            "Plays offline"
+          ]
+        },
+        "after": {
+          "t": "Evidence",
+          "lines": [
+            "Names and sizes",
+            "Raw proof private"
+          ]
+        }
+      }
+    },
+    {
+      "block": "bigtext",
+      "kicker": "Your turn",
+      "lines": [
+        "s18a",
+        "s18b",
+        "s18c",
+        "s18d"
+      ],
+      "data": {
+        "head": "Try it yourself",
+        "sub": "Pause, find the dot, read"
+      }
+    }
+  ]
+}

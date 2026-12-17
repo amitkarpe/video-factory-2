@@ -446,17 +446,18 @@ def screen(scene, data, cues, kicker=""):
                 chip_x = cx - ring / 2 - ew
                 dx = 20
             chip_x = max(L, min(L + W - ew, chip_x))
+            own = chip_x < rx + ring - 4 and chip_x + ew > rx + 4
             chip_y = cy - chip_h / 2
             rect = (min(rx, chip_x), min(ry, chip_y),
                     max(rx + ring, chip_x + ew), max(ry + ring, chip_y + chip_h))
-            return chip_x, chip_y, dx, rect
+            return chip_x, chip_y, dx, rect, own
 
         side = "right" if px <= 60 else "left"
-        chip_x, chip_y, dx, rect = build(side)
-        if overlap(rect):
+        chip_x, chip_y, dx, rect, own = build(side)
+        if overlap(rect) or own:
             side = "left" if side == "right" else "right"
-            chip_x, chip_y, dx, rect = build(side)
-            if overlap(rect):
+            chip_x, chip_y, dx, rect, own = build(side)
+            if overlap(rect) or own:
                 # still overlapping: ring only, no chip
                 dropped.append(label)
                 chip_on = False
