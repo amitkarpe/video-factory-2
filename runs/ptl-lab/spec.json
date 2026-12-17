@@ -1,0 +1,314 @@
+{
+  "title": "The lab, and why it is safe",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0
+  },
+  "lead_in": 1.0,
+  "gap": 0.5,
+  "tail": 1.0,
+  "lines": [
+    {
+      "id": "s1a",
+      "say": "This is a training lab where engineers learn from real software bugs."
+    },
+    {
+      "id": "s1b",
+      "say": "Every bug is a real, public vulnerability that someone found and fixed."
+    },
+    {
+      "id": "s1c",
+      "say": "Juniors and interns practice here, and managers can see how testing works."
+    },
+    {
+      "id": "s1d",
+      "say": "Everything runs in a closed lab, away from real systems."
+    },
+    {
+      "id": "s2a",
+      "say": "The lab has seven product categories, such as web, database and cloud."
+    },
+    {
+      "id": "s2b",
+      "say": "Inside them sit 24 products, each one a real public vulnerability."
+    },
+    {
+      "id": "s2c",
+      "say": "From these, 27 curated cycles are ready to study."
+    },
+    {
+      "id": "s2d",
+      "say": "Every product runs as a practice copy, with a patched twin beside it."
+    },
+    {
+      "id": "s3a",
+      "say": "Every cycle follows the same four steps."
+    },
+    {
+      "id": "s3b",
+      "say": "First, the engine proves the bug with one harmless test."
+    },
+    {
+      "id": "s3c",
+      "say": "Next, the patch upgrades the software to the fixed version."
+    },
+    {
+      "id": "s3d",
+      "say": "Then a re-scan runs again, and it finds nothing."
+    },
+    {
+      "id": "s3e",
+      "say": "The result is called negative, and negative means fixed."
+    },
+    {
+      "id": "s4a",
+      "say": "Safety comes first, so the lab stays on an internal network only."
+    },
+    {
+      "id": "s4b",
+      "say": "It has no internet access, and it publishes no ports."
+    },
+    {
+      "id": "s4c",
+      "say": "Each run is locked to one practice copy and touches nothing else."
+    },
+    {
+      "id": "s4d",
+      "say": "Raw evidence stays on the lab computer, never in the app."
+    },
+    {
+      "id": "s5a",
+      "say": "In the app, a planner hands each step to a worker."
+    },
+    {
+      "id": "s5b",
+      "say": "The worker acts only inside the lab, on the one practice copy."
+    },
+    {
+      "id": "s5c",
+      "say": "The AI brain sits outside the lab and sees only text."
+    },
+    {
+      "id": "s5d",
+      "say": "So the AI brain can never reach the target."
+    },
+    {
+      "id": "s6a",
+      "say": "A sanitizer hides what could be misused, such as payloads and host paths."
+    },
+    {
+      "id": "s6b",
+      "say": "Learners see the bug, the fix and the check."
+    },
+    {
+      "id": "s6c",
+      "say": "Evidence lists only file names and sizes, on purpose."
+    },
+    {
+      "id": "s6d",
+      "say": "A run is shown only if it passes a strict proof gate."
+    },
+    {
+      "id": "s7a",
+      "say": "This lab exists for defense education, not for attack."
+    },
+    {
+      "id": "s7b",
+      "say": "You learn how a bug is proven, fixed and checked."
+    },
+    {
+      "id": "s7c",
+      "say": "You do it with real software, in a safe place."
+    },
+    {
+      "id": "s7d",
+      "say": "That is how people learn to defend, one real bug at a time."
+    }
+  ],
+  "scenes": [
+    {
+      "block": "bigtext",
+      "kicker": "The lab",
+      "lines": [
+        "s1a",
+        "s1b",
+        "s1c",
+        "s1d"
+      ],
+      "data": {
+        "head": "ARTEX training lab",
+        "sub": "Learn from real bugs, safely",
+        "tag": "An education lab"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "What is inside",
+      "lines": [
+        "s2a",
+        "s2b",
+        "s2c",
+        "s2d"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "7 categories",
+            "b": "Product families"
+          },
+          {
+            "h": "24 products",
+            "b": "Real public CVEs"
+          },
+          {
+            "h": "27 cycles",
+            "b": "Curated lessons"
+          },
+          {
+            "h": "Patched twin",
+            "b": "Fixed version beside it"
+          }
+        ]
+      }
+    },
+    {
+      "block": "flow",
+      "kicker": "One cycle",
+      "lines": [
+        "s3a",
+        "s3b",
+        "s3c",
+        "s3d",
+        "s3e"
+      ],
+      "data": {
+        "nodes": [
+          {
+            "t": "Prove",
+            "s": "harmless test"
+          },
+          {
+            "t": "Patch",
+            "s": "fixed version"
+          },
+          {
+            "t": "Re-scan",
+            "s": "NEGATIVE"
+          },
+          {
+            "t": "Fixed",
+            "s": "proven"
+          }
+        ],
+        "back": "prove to fixed",
+        "notes": [
+          "NEGATIVE = fixed"
+        ]
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "Why it is safe",
+      "lines": [
+        "s4a",
+        "s4b",
+        "s4c",
+        "s4d"
+      ],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {
+            "h": "Internal",
+            "b": "No outside network"
+          },
+          {
+            "h": "No internet",
+            "b": "Targets stay closed"
+          },
+          {
+            "h": "No ports",
+            "b": "Nothing published"
+          },
+          {
+            "h": "Scope lock",
+            "b": "One practice copy"
+          }
+        ]
+      }
+    },
+    {
+      "block": "screen",
+      "kicker": "Where the AI sits",
+      "lines": [
+        "s5a",
+        "s5b",
+        "s5c",
+        "s5d"
+      ],
+      "data": {
+        "image": "watch-scope.png",
+        "marks": [
+          {
+            "x": 27.8,
+            "y": 27,
+            "label": "Planner"
+          },
+          {
+            "x": 63,
+            "y": 28,
+            "label": "Worker"
+          },
+          {
+            "x": 79,
+            "y": 70,
+            "label": "AI brain"
+          }
+        ],
+        "note": "The AI brain is outside the lab"
+      }
+    },
+    {
+      "block": "beforeafter",
+      "kicker": "What you see",
+      "lines": [
+        "s6a",
+        "s6b",
+        "s6c",
+        "s6d"
+      ],
+      "data": {
+        "before": {
+          "t": "Hidden",
+          "lines": [
+            "Payloads",
+            "Host paths"
+          ]
+        },
+        "after": {
+          "t": "Shown",
+          "lines": [
+            "The bug",
+            "The fix",
+            "The check"
+          ]
+        }
+      }
+    },
+    {
+      "block": "bigtext",
+      "kicker": "Remember",
+      "lines": [
+        "s7a",
+        "s7b",
+        "s7c",
+        "s7d"
+      ],
+      "data": {
+        "head": "An education lab",
+        "sub": "Defense education, not attack"
+      }
+    }
+  ]
+}

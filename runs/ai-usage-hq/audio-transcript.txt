@@ -1,0 +1,30 @@
+   0.0  This repository keeps one small registry of AI capacity — fallback readiness and
+   6.4  dictation aliases — with no secrets.
+   9.6  The registry is not a continuous monitor, and it does not switch providers by itself.
+  15.2  This film shows the state recorded on the 30th of November, 2026.
+  20.1  The capacity view shows what is left as a rounded whole percent, 100 minus the percent
+  25.6  used.
+  26.6  One AI provider's row stays empty since it shows a renewal date, not a confirmed quarter
+  32.2  reset.
+  33.2  A reset time is recorded with its time zone, or marked unknown when the screen does not
+  38.3  show it.
+  39.6  One scheduled job on a Mac reads usage at 9 in the morning, Singapore time.
+  45.0  If that Mac is off or logged out, do not count on the morning update.
+  49.4  When values change, the job commits two files, the registry and the capacity page and pushes
+  55.0  them.
+  56.0  The read that fails keeps the old value and marks it old on the page.
+  60.6  Worker runs start on a free model, then move to the paid flash model after the free limit.
+  66.0  The worker script does this by moving down a list — two free models, then the paid flash
+  70.8  model.
+  72.0  One account per host, never switch accounts when a limit is hit.
+  76.0  One workspace log, from the 20th to the 30th of November, shows where requests went.
+  81.4  The biggest free model served 7,819 requests, the paid flash model 6,120, a model that counts
+  90.3  four times, served 815 requests.
+  93.8  The paid plan has one $60 pool, counted at list price, and each model has a weight.
+ 100.0  That four times model, used about 38% of the pool in that workspace.
+ 105.0  The pool caps use at 20% per five hours and 50% per week, reset Monday at eight.
+ 111.4  The request log shows the paid flash model, capped at 50 requests a minute per workspace.
+ 117.2  The free models of one AI provider share one daily bucket of about 100 to 200 requests.
+ 124.1  On the 30th of November, one workspace hit that limit after 109 requests.
+ 129.8  A new agent reads three files in order.
+ 132.4  The agent rules, the provider registry, the dictation aliases.

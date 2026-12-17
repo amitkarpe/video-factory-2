@@ -1,0 +1,18 @@
+Scene 1: F1, F2, F3, F4
+Scene 2: F67, F66, F19, F65
+Scene 3: F68, F14, F8, F69
+Scene 4: F20, F25, F15, F26
+Scene 5: F17, F9, F10, F22, F69
+Scene 6: F18, F39, F40, F41, F42
+Scene 7: F38, F46, F13
+Scene 8: F43, F44, F46
+Scene 9: F4, F2, F11, F12
+Scene 10: F21, F22, F11
+Scene 11: F51, F18, F30, F29
+Scene 12: F52, F54, F55, F59, F57, F58
+Scene 13: F60, F62, F61
+Scene 14: F47, F48, F49, F50, F52, F53
+Scene 15: F33, F34, F35, F36, F37
+Scene 16: F63, F64, F32, F24
+Scene 17: F70, F23, F13
+Scene 18: F45, F38, F4

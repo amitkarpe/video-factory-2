@@ -1,0 +1,135 @@
+{
+  "title": "How AI capacity is tracked",
+  "voice": {"name": "af_heart", "speed": 1.0},
+  "lead_in": 1.0,
+  "gap": 0.5,
+  "tail": 1.0,
+  "lines": [
+    {"id": "s1a", "say": "This repository keeps one small registry of AI capacity, fallback readiness and dictation aliases, with no secrets."},
+    {"id": "s1b", "say": "The registry is not a continuous monitor, and it does not switch providers by itself."},
+    {"id": "s1c", "say": "This film shows the state recorded on the thirtieth of November, twenty twenty-six."},
+    {"id": "s2a", "say": "The capacity view shows what is left as a rounded whole percent: one hundred minus the percent used."},
+    {"id": "s2b", "say": "One AI provider's row stays empty, since it shows a renewal date, not a confirmed quota reset."},
+    {"id": "s2c", "say": "A reset time is recorded with its timezone, or marked unknown when the screen does not show it."},
+    {"id": "s3a", "say": "One scheduled job on a Mac reads usage at nine in the morning, Singapore time."},
+    {"id": "s3b", "say": "If that Mac is off or logged out, do not count on the morning update."},
+    {"id": "s3c", "say": "When values change, the job commits two files, the registry and the capacity page, and pushes them."},
+    {"id": "s3d", "say": "A read that fails keeps the old value and marks it old on the page."},
+    {"id": "s4a", "say": "Worker runs start on a free model, then move to the paid flash model after the free limit."},
+    {"id": "s4b", "say": "The worker script does this by moving down a list: two free models, then the paid flash model."},
+    {"id": "s4c", "say": "One account per host: never switch accounts when a limit is hit."},
+    {"id": "s5a", "say": "One workspace log, from the twentieth to the thirtieth of November, shows where requests went."},
+    {"id": "s5b", "say": "The biggest free model served seven thousand eight hundred nineteen requests; the paid flash model, six thousand one hundred twenty."},
+    {"id": "s5c", "say": "A model that counts four times served eight hundred fifteen requests."},
+    {"id": "s6a", "say": "The paid plan has one sixty dollar pool, counted at list price, and each model has a weight."},
+    {"id": "s6b", "say": "That four times model used about thirty-eight percent of the pool in that workspace."},
+    {"id": "s6c", "say": "The pool caps use at twenty percent per five hours and fifty percent per week, reset Monday at eight."},
+    {"id": "s6d", "say": "The request log shows the paid flash model capped at fifty requests a minute per workspace."},
+    {"id": "s7a", "say": "The free models of one AI provider share one daily bucket of about one hundred to two hundred requests."},
+    {"id": "s7b", "say": "On the thirtieth of November, one workspace hit that limit after one hundred nine requests."},
+    {"id": "s8a", "say": "A new agent reads three files in order: the agent rules, the provider registry, the dictation aliases."}
+  ],
+  "scenes": [
+    {
+      "block": "bigtext",
+      "kicker": "What it is",
+      "lines": ["s1a", "s1b", "s1c"],
+      "data": {
+        "head": "How AI capacity is tracked",
+        "sub": "providers.json",
+        "tag": "As of 30 Nov 2026"
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "What the view shows",
+      "lines": ["s2a", "s2b", "s2c"],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {"h": "100 − used", "b": "Whole percent, rounded"},
+          {"h": "1 provider: blank", "b": "Renewal date ≠ quota reset"},
+          {"h": "Reset + timezone", "b": "Not shown: unknown"}
+        ]
+      }
+    },
+    {
+      "block": "code",
+      "kicker": "The daily read",
+      "lines": ["s3a", "s3b", "s3c", "s3d"],
+      "data": {
+        "file": "scheduled capacity job",
+        "lines": [
+          "09:00 SGT  read usage",
+          "Mac off or logged out: no update",
+          "commit providers.json + docs/CAPACITY.md",
+          "push",
+          "on failure: old value, tagged old"
+        ],
+        "hl": [3]
+      }
+    },
+    {
+      "block": "flow",
+      "kicker": "Free first, then paid",
+      "lines": ["s4a", "s4b", "s4c"],
+      "data": {
+        "nodes": [
+          {"t": "1 · Free", "s": "start here"},
+          {"t": "2 · Free", "s": "next on the list"},
+          {"t": "3 · Paid flash", "s": "plan allowance", "gold": true}
+        ],
+        "notes": ["1 account per host"]
+      }
+    },
+    {
+      "block": "chart",
+      "kicker": "Three models, one workspace",
+      "lines": ["s5a", "s5b", "s5c"],
+      "data": {
+        "title": "Requests, 20 to 30 Nov",
+        "unit": "requests",
+        "bars": [
+          {"label": "Biggest free", "value": 7819},
+          {"label": "Paid flash", "value": 6120},
+          {"label": "4x model", "value": 815}
+        ]
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "The paid pool",
+      "lines": ["s6a", "s6b", "s6c", "s6d"],
+      "data": {
+        "layout": "stack",
+        "cards": [
+          {"h": "$60 · list price", "b": "Weight = 60 / monthly limit"},
+          {"h": "4x model: about 38%", "b": "Of the pool, 20 to 30 Nov"},
+          {"h": "20% per 5 h · 50% per week", "b": "Weekly reset Monday 08:00 SGT"},
+          {"h": "50 a minute", "b": "Paid flash, per workspace · request log"}
+        ]
+      }
+    },
+    {
+      "block": "cards",
+      "kicker": "The free bucket",
+      "lines": ["s7a", "s7b"],
+      "data": {
+        "layout": "grid",
+        "cards": [
+          {"h": "About 100–200 a day", "b": "Shared by the free models"},
+          {"h": "Limit after 109", "b": "One workspace, 30 Nov"}
+        ]
+      }
+    },
+    {
+      "block": "bigtext",
+      "kicker": "First step",
+      "lines": ["s8a"],
+      "data": {
+        "head": "AGENTS.md, providers.json",
+        "sub": "then dictation-aliases.json"
+      }
+    }
+  ]
+}
